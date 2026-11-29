@@ -10,4 +10,8 @@
     <string name="update_download">Scarica</string>
     <string name="update_later">Più tardi</string>
     <string name="update_ignore">Ignora questa versione</string>
+
+    <!-- Novità dopo un aggiornamento (WhatsNew) -->
+    <string name="whats_new_title">Novità della versione %1$s</string>
+    <string name="whats_new_ok">Ho capito</string>
 </resources>

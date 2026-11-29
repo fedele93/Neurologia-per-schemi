@@ -43,6 +43,8 @@ import java.io.InputStream;
  *    aprono nell'app di sistema appropriata.
  *  - All'avvio, al massimo una volta al giorno, UpdateChecker controlla se su
  *    GitHub c'e' una release piu' recente e propone di scaricarla.
+ *  - Alla prima apertura dopo un aggiornamento, WhatsNew mostra una finestra
+ *    con le novita' della versione installata.
  */
 public class MainActivity extends AppCompatActivity {
 
@@ -136,9 +138,12 @@ public class MainActivity extends AppCompatActivity {
             webView.loadUrl(ASSET_BASE + "index.html");
         }
 
-        // Una volta al giorno chiede a GitHub se c'e' una release piu' recente
-        // e, se si', propone di scaricarla (vedi UpdateChecker).
         if (savedInstanceState == null) {
+            // Alla prima apertura dopo un aggiornamento mostra le novita'
+            // della versione appena installata (vedi WhatsNew).
+            WhatsNew.showIfUpdated(this);
+            // Una volta al giorno chiede a GitHub se c'e' una release piu'
+            // recente e, se si', propone di scaricarla (vedi UpdateChecker).
             UpdateChecker.checkIfDue(this);
         }
     }
