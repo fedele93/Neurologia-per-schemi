@@ -43,6 +43,8 @@ jobs:
 
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # cronologia e tag: servono per l'elenco delle novita'
 
       - name: JDK 17
         uses: actions/setup-java@v5

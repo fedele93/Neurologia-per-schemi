@@ -73,6 +73,8 @@ android {
     sourceSets {
         getByName("main") {
             assets.srcDir(layout.buildDirectory.dir("generated/site"))
+            // Testo delle novità (novita.txt), dal task generateChangelog (sotto).
+            assets.srcDir(layout.buildDirectory.dir("generated/changelog"))
         }
     }
 }
@@ -98,8 +100,56 @@ val copySiteAssets by tasks.registering(Sync::class) {
     into(siteAssetsDir)
 }
 
+// ---- Novità della versione -------------------------------------------------
+// Scrive assets/novita.txt: il testo che l'app mostra una sola volta, alla
+// prima apertura dopo un aggiornamento (vedi WhatsNew.java).
+//   1. Se esiste android/novita/<versione>.txt (es. novita/1.7.0.txt) usa quel
+//      testo, scritto a mano.
+//   2. Altrimenti elenca i titoli dei commit (esclusi i merge) dalla release
+//      precedente, cioè dal tag v* più recente (per data) che non punta al
+//      commit corrente.
+// Senza git, o senza cronologia, il file resta vuoto e l'app non mostra nulla.
+val changelogDir = layout.buildDirectory.dir("generated/changelog")
+val manualChangelogDir = rootProject.file("novita")
+
+val generateChangelog by tasks.registering {
+    description = "Scrive novita.txt con le novità della versione."
+    outputs.dir(changelogDir)
+    outputs.upToDateWhen { false }   // dipende dalla cronologia git: si rifà sempre
+    doLast {
+        fun git(vararg args: String): String? = try {
+            val process = ProcessBuilder("git", *args)
+                .directory(siteRoot)
+                .redirectError(ProcessBuilder.Redirect.DISCARD)
+                .start()
+            val out = process.inputStream.bufferedReader().readText()
+            if (process.waitFor() == 0) out.trim() else null
+        } catch (e: Exception) {
+            null
+        }
+
+        val manual = File(manualChangelogDir, appVersionName.removeSuffix("-dev") + ".txt")
+        val text = if (manual.isFile) {
+            manual.readText().trim()
+        } else {
+            val head = git("rev-parse", "HEAD")
+            val previousTag = git("tag", "--list", "v*", "--merged", "HEAD", "--sort=-creatordate")
+                ?.lines()
+                ?.firstOrNull { it.isNotBlank() && git("rev-list", "-n", "1", it) != head }
+            val range = if (previousTag != null) "$previousTag..HEAD" else "HEAD"
+            val subjects = git("log", "--no-merges", "--max-count=40", "--pretty=format:%s", range)
+                ?.lines()?.filter { it.isNotBlank() } ?: emptyList()
+            logger.lifecycle("Novità: ${subjects.size} commit da ${previousTag ?: "inizio cronologia"}")
+            subjects.joinToString("\n") { "• $it" }
+        }
+        val out = changelogDir.get().asFile
+        out.mkdirs()
+        File(out, "novita.txt").writeText(text + "\n")
+    }
+}
+
 tasks.named("preBuild") {
-    dependsOn(copySiteAssets)
+    dependsOn(copySiteAssets, generateChangelog)
 }
 
 dependencies {

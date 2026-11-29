@@ -98,6 +98,28 @@ errore. Bozze e pre-release vengono ignorate. L'APK di debug (`-dev`) ha il
 successiva; se poi la si scarica, Android la rifiuta perché la chiave è
 diversa (vedi "Problemi comuni").
 
+### Finestra "Novità" dopo un aggiornamento
+
+Alla prima apertura dopo un aggiornamento l'app mostra, **una sola volta**,
+una finestra "Novità della versione X" con i cambiamenti rispetto alla
+release precedente (`WhatsNew.java`). Funziona anche senza rete, perché il
+testo è dentro l'APK.
+
+- **Da dove viene il testo.** A ogni build il task Gradle `generateChangelog`
+  (in `app/build.gradle.kts`) scrive `novita.txt` negli asset dell'APK. Di
+  norma contiene i titoli dei commit (esclusi i merge, al massimo 40) tra la
+  release precedente e quella che stai pubblicando: conviene quindi scrivere
+  titoli di commit comprensibili a chi usa l'app.
+- **Testo scritto a mano.** Se prima di creare il tag aggiungi il file
+  `android/novita/<versione>.txt` (es. `android/novita/1.7.0.txt` per il tag
+  `v1.7.0`), l'app mostra quello al posto dell'elenco dei commit. È testo
+  semplice, mostrato così com'è.
+- **Quando compare.** L'app ricorda il `versionCode` dell'ultima versione
+  per cui ha mostrato la finestra: se quello installato è diverso, la mostra
+  e aggiorna il numero. Alla prima installazione non compare (non c'è una
+  versione precedente). Chi salta una o più release vede solo le novità
+  dell'ultima.
+
 ### Numerazione delle versioni
 
 Usa `vMAJOR.MINOR.PATCH`:
