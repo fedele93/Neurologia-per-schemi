@@ -120,7 +120,7 @@ export function esportaBackup() {
 
 // Preferenze degli strumenti salvate a parte sul dispositivo (non legate a un paziente):
 // entrano nel backup così non si perdono cambiando telefono.
-const CHIAVI_STRUMENTI = ['sdo:cartella', 'sdo:preferiti', 'sdo:pacchetti']
+const CHIAVI_STRUMENTI = ['sdo:cartella', 'sdo:preferiti', 'sdo:pacchetti', 'impegnative:lista']
 function leggiStrumenti() {
   const out = {}
   for (const k of CHIAVI_STRUMENTI) {
@@ -190,6 +190,7 @@ const PREDEFINITI = {
     consegna: '', gravita: 0, rianimazione: null, allergie: '', consegna_il: null, consegna_da: null,
     data_ricovero: oggi(),
     sdo: null,          // codici della scheda di dimissione: { principale, secondarie, procedure }
+    impegnative: null,  // prestazioni da richiedere: { voci: [codici numerici], quesito }
   }),
   attivita: () => ({
     parent_id: null, urgente: false, fatta: false, creata_da: UTENTE_LOCALE, creata_il: adesso(),

@@ -527,6 +527,10 @@ a.btn { text-decoration: none; text-align: center; display: block; }
   background: var(--primary-soft); color: var(--text); border: 0; border-radius: 10px;
   padding: 8px 10px; margin: 6px 0; font: inherit; font-size: 14px; cursor: pointer;
 }
+.righe-strumenti { display: flex; gap: 6px; margin: 6px 0; }
+.righe-strumenti .riga-strumento { margin: 0; flex: 1 1 0; min-width: 0; }
+.righe-strumenti .riga-strumento.stretta { flex: 0 0 auto; width: auto; }
+.riga-strumento.stretta .rs-valore { flex: 0 0 auto; background: var(--primary); color: #fff; border-radius: 10px; padding: 0 7px; font-weight: 700; font-size: 12px; }
 .riga-strumento .rs-nome { font-weight: 700; flex: 0 0 auto; }
 .riga-strumento .rs-valore { flex: 1; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -649,3 +653,16 @@ a.btn { text-decoration: none; text-align: center; display: block; }
 .sdo .pacchetti select { width: 100%; min-height: 44px; font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 8px; margin-top: 8px; background: var(--card); color: var(--text); }
 .sdo .piede { font-size: 12px; color: var(--muted); text-align: center; margin-top: 16px; line-height: 1.5; }
 a.riga-admin { text-decoration: none; color: inherit; }
+
+/* --- Impegnative (usa anche gli stili comuni ".sdo") --- */
+.impegnative .selettori { display: flex; gap: 6px; margin-bottom: 8px; }
+.impegnative .selettori select { flex: 1 1 0; min-width: 0; min-height: 44px; font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); }
+.impegnative .titolo-prestazione { font-size: 15px; margin: 6px 0; }
+.impegnative .codici { font-size: 14px; line-height: 1.6; }
+.impegnative .codici b, .impegnative .prestazione-riga b { font-family: ui-monospace, monospace; color: var(--sdo-blu); }
+.impegnative .badge.prima_visita { background: var(--sdo-verde-bg); color: var(--sdo-verde); }
+.impegnative .badge.controllo { background: var(--sdo-giallo-bg); color: var(--sdo-giallo); }
+.impegnative .prestazione-riga { border-top: 1px dashed var(--line); padding: 8px 0; font-size: 14px; line-height: 1.5; }
+.impegnative .dove { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px; }
+.impegnative .dove h3 { margin: 0 0 4px; color: var(--muted); font-size: 13px; }
+.impegnative .struttura { font-size: 13px; line-height: 1.5; padding: 4px 0; }
