@@ -43,6 +43,10 @@ ricompilati da AOSP.
   solo nelle pagine locali dell'app. L'app non chiede permessi di accesso
   alla memoria: tocca solo il file che l'utente sceglie ogni volta. Lo usa la
   sezione Reparto per i backup (`reparto-src/src/dispositivo.js`).
+- **Nessun backup automatico su Google** (`allowBackup="false"` nel
+  manifest): i dati salvati dalle pagine (progressi delle flashcard, sezione
+  Reparto) restano solo sul telefono. Per portarli su un telefono nuovo si
+  usano i backup manuali delle singole pagine, prima di cambiare telefono.
 - I **PDF** (47 MB) restano fuori dall'APK: un link a `pdf/…` apre la copia
   online su GitHub Pages nel browser o nel lettore PDF del telefono.
 - I link esterni (Matrix, Mastodon, GitHub, `mailto:`) si aprono nelle app di
