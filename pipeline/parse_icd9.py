@@ -200,6 +200,11 @@ def leggi_procedure() -> tuple[list[dict], bool, str]:
                 voce["n"] = p["nota"]
             if p.get("gruppo"):
                 voce["g"] = p["gruppo"]
+            # parole che, se presenti nel testo di un'attività di reparto, impediscono di
+            # PROPORRE questo codice (es. "Holter pressorio" non è l'Holter ECG 89.50).
+            # Non influisce sulla ricerca: vale solo per le proposte dalle attività svolte.
+            if p.get("escludi"):
+                voce["x"] = p["escludi"]
             lista.append(voce)
         log(f"Procedure lette dal sottoinsieme neurologico curato: {len(lista)} "
             "(ELENCO PARZIALE: per l'elenco completo mettere icd9cm_procedure.csv in pipeline/sorgenti)")
@@ -300,7 +305,8 @@ def main() -> None:
             "completo": completo,
             "n_codici": len(procedure),
             "campi": {"c": "codice", "d": "descrizione", "s": "sinonimi", "n": "nota d'uso",
-                      "g": "gruppo", "t": "terminale"},
+                      "g": "gruppo", "t": "terminale",
+                      "x": "parole che escludono la proposta dalle attività di reparto"},
         },
         "procedure": procedure,
     }, ensure_ascii=False, separators=(",", ":"), indent=None), encoding="utf-8")

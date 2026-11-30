@@ -73,7 +73,9 @@ export function creaSdo({ diagnosi, procedure, sinonimi, scenari, regole }) {
     const v = { c: p.c, d: p.d, tipo: 'proc', t: p.t !== false, g: p.g || '', n: p.n || '',
       s: (p.s || []).concat(termPer[k] || []), note: (notePer[k] || []).slice(),
       // solo i nomi della procedura, senza i nomi di malattia che la richiamano (es. "ESA" → clipping)
-      nomi: [p.d.replace(/\(.*?\)/g, ' ')].concat(p.s || []) }
+      nomi: [p.d.replace(/\(.*?\)/g, ' ')].concat(p.s || []),
+      // parole che, se presenti nell'attività, impediscono di proporre questo codice (campo "x" dei dati)
+      escludi: (p.x || []).map(normalizza) }
     if (p.n) v.note.unshift(p.n)
     v.neuro = true
     v.testo = normalizza(p.c + ' ' + p.d + ' ' + v.s.join(' ') + ' ' + v.g)
@@ -318,6 +320,7 @@ export function procedureDaAttivita(sdo, attivita, cartella) {
     if (testo.length < 2) continue
     let migliore = null                                      // la procedura con il termine più lungo vince
     for (const v of procedure) {
+      if (v.escludi.some((x) => parolaIntera(x, testo))) continue
       for (const t of v.nomi) {
         const tn = normalizza(t).replace(/\s+/g, ' ').trim()
         if (tn.length < 2 || !parolaIntera(tn, testo)) continue
