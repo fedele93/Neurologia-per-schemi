@@ -518,3 +518,134 @@ textarea.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; fon
 /* --- sezione dentro "Neurologia per schemi" --- */
 a.icona.casa { text-decoration: none; color: inherit; display: inline-flex; align-items: center; justify-content: center; }
 a.btn { text-decoration: none; text-align: center; display: block; }
+
+/* ============================================================
+   STRUMENTI a tutto schermo (per ora: Codici SDO)
+   ============================================================ */
+.riga-strumento {
+  display: flex; align-items: center; gap: 8px; width: 100%; text-align: left;
+  background: var(--primary-soft); color: var(--text); border: 0; border-radius: 10px;
+  padding: 8px 10px; margin: 6px 0; font: inherit; font-size: 14px; cursor: pointer;
+}
+.riga-strumento .rs-nome { font-weight: 700; flex: 0 0 auto; }
+.riga-strumento .rs-valore { flex: 1; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.pagina { max-width: 820px; margin: 0 auto; padding: 0 12px 80px; min-height: 100vh; }
+.pagina-testa { display: flex; align-items: center; gap: 8px; padding: calc(10px + env(safe-area-inset-top)) 0 6px; }
+.pagina-testa h1 { margin: 0; font-size: 20px; }
+.pagina-testa p { margin: 0; }
+.pagina-testa .icona { font-size: 28px; }
+
+/* Colori dei codici: variabili proprie, con la versione per il tema scuro */
+.sdo {
+  --sdo-blu: #0066cc; --sdo-viola: #6f42c1; --sdo-giallo-bg: #fff3cd; --sdo-giallo: #856404;
+  --sdo-rosso-bg: #fdf2f2; --sdo-rosso: #b02a37; --sdo-verde-bg: #d4edda; --sdo-verde: #155724;
+  --sdo-azzurro-bg: #eef6ff; --sdo-azzurro: #1b3a5c;
+}
+@media (prefers-color-scheme: dark) {
+  .sdo {
+    --sdo-blu: #6cb0ff; --sdo-viola: #b79cf0; --sdo-giallo-bg: #3d3413; --sdo-giallo: #f0d98a;
+    --sdo-rosso-bg: #3a1f22; --sdo-rosso: #f19aa3; --sdo-verde-bg: #1c3523; --sdo-verde: #9bd8a8;
+    --sdo-azzurro-bg: #1c2c40; --sdo-azzurro: #bcd6f5;
+  }
+}
+.sdo h2 { font-size: 16px; margin: 14px 0 8px; }
+.sdo h3 { font-size: 14px; margin: 10px 0 4px; }
+.sdo .meta { font-size: 12px; color: var(--muted); font-weight: 400; }
+.sdo .disclaimer { background: var(--sdo-giallo-bg); color: var(--sdo-giallo); border-radius: 8px; padding: 10px 12px; font-size: 13px; margin-bottom: 12px; }
+.sdo .disclaimer.lieve { background: var(--sdo-azzurro-bg); color: var(--sdo-azzurro); }
+.sdo .tab-bar { position: sticky; top: 0; z-index: 5; background: var(--bg); display: flex; gap: 6px; padding: 6px 0 8px; }
+.sdo .tab-bar button {
+  flex: 1 1 0; min-height: 44px; font: inherit; font-size: 14px; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--card); color: var(--text); cursor: pointer; position: relative;
+}
+.sdo .tab-bar button.attivo { background: var(--primary); color: #fff; border-color: var(--primary); }
+.sdo .tab-bar .conta {
+  position: absolute; top: -6px; right: -4px; background: var(--sdo-blu); color: #fff; font-size: 11px;
+  min-width: 20px; height: 20px; line-height: 20px; border-radius: 10px; padding: 0 5px; font-weight: 700;
+}
+.sdo .tab-bar .conta.rosso { background: var(--danger); }
+.sdo .ricerca {
+  width: 100%; font: inherit; font-size: 16px; padding: 13px 12px; border: 2px solid var(--primary);
+  border-radius: 8px; margin-bottom: 8px; background: var(--card); color: var(--text); min-height: 48px; resize: vertical;
+}
+.sdo .filtri { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.sdo .filtri button {
+  flex: 1 1 auto; min-height: 40px; padding: 6px 10px; font: inherit; font-size: 13px;
+  border: 1px solid var(--line); border-radius: 20px; background: var(--card); color: var(--text); cursor: pointer;
+}
+.sdo .filtri button.attivo { background: var(--primary); color: #fff; border-color: var(--primary); }
+.sdo .contatore { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.sdo .scheda { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+.sdo .scheda.non-terminale { border-style: dashed; }
+.sdo .riga-cod { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.sdo .riga-cod.cliccabile { cursor: pointer; }
+.sdo .codice { font-family: ui-monospace, monospace; font-size: 1.2em; font-weight: 700; color: var(--sdo-blu); }
+.sdo .codice.proc { color: var(--sdo-viola); }
+.sdo .descr { font-size: 15px; margin: 4px 0 6px; }
+.sdo .badge {
+  display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px;
+  margin-right: 4px; vertical-align: middle; background: var(--primary-soft); color: var(--text); min-width: 0; height: auto; line-height: 1.4;
+}
+.sdo .badge.proc { background: color-mix(in srgb, var(--sdo-viola) 18%, transparent); color: var(--sdo-viola); }
+.sdo .badge.neuro { background: var(--sdo-verde-bg); color: var(--sdo-verde); }
+.sdo .badge.v, .sdo .badge.pref, .sdo .badge.cc { background: var(--sdo-giallo-bg); color: var(--sdo-giallo); }
+.sdo .badge.e, .sdo .badge.nt { background: var(--sdo-rosso-bg); color: var(--sdo-rosso); }
+.sdo .badge.in-cartella { background: var(--primary); color: #fff; }
+.sdo .nota { background: var(--sdo-azzurro-bg); color: var(--sdo-azzurro); border-left: 3px solid var(--sdo-blu); padding: 6px 10px; font-size: 13px; margin-top: 6px; border-radius: 4px; }
+.sdo .sinonimi-trovati { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.sdo .azioni { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.sdo .azioni button, .sdo .candidato .mini button, .sdo .opzione-principale button {
+  flex: 1 1 auto; min-height: 40px; font: inherit; font-size: 13px; border: 1px solid var(--sdo-blu);
+  border-radius: 8px; background: var(--card); color: var(--sdo-blu); cursor: pointer; padding: 0 10px;
+}
+.sdo .azioni button.primario, .sdo .opzione-principale button { background: var(--primary); border-color: var(--primary); color: #fff; }
+.sdo .azioni button.stella { flex: 0 0 48px; border-color: var(--line); color: var(--muted); font-size: 18px; }
+.sdo .azioni button.stella.on { color: #e0a800; border-color: #e0a800; }
+.sdo .azioni button.sotto { border-color: var(--muted); color: var(--muted); }
+.sdo button:disabled { opacity: 0.45; cursor: default; }
+.sdo .gruppo-tl { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--sdo-viola); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+.sdo .gruppo-tl h3 { color: var(--sdo-viola); margin: 0 0 6px; }
+.sdo .candidato { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px dashed var(--line); flex-wrap: wrap; }
+.sdo .candidato:first-of-type { border-top: none; }
+.sdo .candidato .testo { flex: 1 1 200px; font-size: 14px; }
+.sdo .candidato .mini { display: flex; gap: 4px; }
+.sdo .candidato .mini button { min-height: 36px; flex: 0 0 auto; }
+.sdo .candidato .mini button.proc { border-color: var(--sdo-viola); color: var(--sdo-viola); }
+.sdo .scheda-scenario { border-left: 4px solid var(--sdo-viola); }
+.sdo .quando { font-size: 13px; color: var(--muted); }
+.sdo .voce-check, .sdo .opzione-principale { display: flex; gap: 8px; align-items: flex-start; padding: 8px 6px; border-top: 1px dashed var(--line); font-size: 14px; }
+.sdo .opzione-principale { flex-wrap: wrap; }
+.sdo .opzione-principale .op-testo { flex: 1 1 200px; line-height: 1.45; }
+.sdo .opzione-principale button { flex: 0 0 auto; }
+.sdo .voce-check input { width: 22px; height: 22px; flex: 0 0 22px; margin-top: 2px; }
+.sdo .voce-check .vc-testo { flex: 1; line-height: 1.45; }
+.sdo .voce-check .vc-nota { color: var(--muted); font-size: 13px; }
+.sdo .note-scenario { background: var(--sdo-azzurro-bg); color: var(--sdo-azzurro); border-radius: 6px; padding: 8px 10px; font-size: 13px; margin-top: 8px; line-height: 1.5; }
+.sdo .note-scenario li { margin-left: 16px; }
+.sdo .note-scenario ul { margin: 4px 0 0; padding: 0; }
+.sdo .slot { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+.sdo .slot h2 { margin: 0 0 6px; }
+.sdo .vuoto-slot { font-size: 13px; color: var(--muted); font-style: italic; padding: 6px 0; }
+.sdo .riga-cartella { display: flex; gap: 6px; align-items: center; padding: 8px 0; border-top: 1px dashed var(--line); }
+.sdo .riga-cartella .pos { font-size: 12px; color: var(--muted); width: 18px; flex: 0 0 18px; }
+.sdo .riga-cartella .rc-testo { flex: 1; font-size: 14px; line-height: 1.4; }
+.sdo .riga-cartella .rc-azioni { display: flex; gap: 4px; flex: 0 0 auto; }
+.sdo .riga-cartella .rc-azioni button { width: 38px; height: 38px; border: 1px solid var(--line); background: var(--card); border-radius: 8px; cursor: pointer; font-size: 16px; color: var(--text); }
+.sdo .riga-cartella .rc-azioni button.x { color: var(--danger); border-color: var(--danger); }
+.sdo .controllo { border-radius: 8px; padding: 8px 10px; font-size: 13px; margin-bottom: 6px; line-height: 1.45; }
+.sdo .controllo.errore { background: var(--sdo-rosso-bg); border: 1px solid var(--danger); color: var(--sdo-rosso); }
+.sdo .controllo.avviso { background: var(--sdo-giallo-bg); color: var(--sdo-giallo); }
+.sdo .controllo.info { background: var(--sdo-azzurro-bg); color: var(--sdo-azzurro); }
+.sdo .controllo.ok { background: var(--sdo-verde-bg); color: var(--sdo-verde); }
+.sdo .controllo b { font-family: ui-monospace, monospace; }
+.sdo .btn-largo { display: block; width: 100%; min-height: 46px; margin-top: 8px; font: inherit; font-size: 15px; border: 1px solid var(--primary); border-radius: 8px; background: var(--primary); color: #fff; cursor: pointer; }
+.sdo .btn-largo.secondario { background: var(--card); color: var(--text); border-color: var(--line); }
+.sdo .btn-largo.pericolo { background: var(--card); color: var(--danger); border-color: var(--danger); }
+.sdo .btn-largo.copiato { background: var(--ok); border-color: var(--ok); color: #fff; }
+.sdo .output { font-family: ui-monospace, monospace; font-size: 12px; white-space: pre-wrap; background: var(--bg); border-radius: 6px; padding: 8px; margin-top: 8px; line-height: 1.5; }
+.sdo .messaggio { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; font-size: 14px; line-height: 1.6; margin-bottom: 10px; }
+.sdo .messaggio.errore { border-color: var(--danger); background: var(--sdo-rosso-bg); color: var(--sdo-rosso); }
+.sdo .pacchetti select { width: 100%; min-height: 44px; font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 8px; margin-top: 8px; background: var(--card); color: var(--text); }
+.sdo .piede { font-size: 12px; color: var(--muted); text-align: center; margin-top: 16px; line-height: 1.5; }
+a.riga-admin { text-decoration: none; color: inherit; }

@@ -194,7 +194,26 @@ chiave di localStorage come terzo e quarto argomento).
 
 ## Strumento "Codici SDO – ICD-9-CM per la neurologia"
 
-`strumenti/sdo.html` aiuta a compilare la parte clinica della Scheda di
+Lo strumento vive **dentro la sezione Reparto** (`strumenti/reparto/`,
+sorgenti in `reparto-src/src/sdo/`); la vecchia pagina `strumenti/sdo.html`
+è solo un rimando. Si apre in due modi:
+
+- **per un paziente**: riga "🏷 SDO" nella scheda del paziente. La cartella
+  dei codici è salvata con il paziente (campo `sdo`), entra nel backup e,
+  nella scheda "Cartella", il riquadro *Dalle attività svolte* propone le
+  procedure che corrispondono alle attività spuntate (es. "Rachicentesi" →
+  03.31). Sono proposte da confermare, mai aggiunte da sole. Disponibile
+  solo in modalità locale (il database online non ha questo campo);
+- **ricerca libera**: 🧰 Strumenti → Codici SDO, o il link nell'indice
+  (`reparto/index.html#sdo`). Nessun paziente: la cartella resta nel
+  `localStorage` (chiave `sdo:cartella`, la stessa di prima).
+
+Com'è diviso il codice: `sdo/motore.js` contiene la logica (ricerca, cartella,
+controlli) come funzioni senza interfaccia, portate dallo strumento originale
+senza cambiarne le regole; `sdo/Sdo.jsx` è l'interfaccia; `sdo/dati.js`
+carica i JSON di `data/`.
+
+Aiuta a compilare la parte clinica della Scheda di
 Dimissione Ospedaliera: cerca i codici ICD-9-CM 2007 (diagnosi e procedure)
 per termine clinico, sigla di reparto o codice, oppure a partire da una frase
 ("ictus ischemico con disfagia e FA") che viene spezzata in candidati per ogni
@@ -204,10 +223,11 @@ una checklist di secondarie (con l'indicazione CC) e procedure; tiene una
 (codice non terminale, codici E/V in principale, sintomo in principale,
 coppie incompatibili, codici di manifestazione senza la causa, ordine
 sbagliato, suggerimenti); produce il testo da copiare nel gestionale. Lo
-strumento è **non ufficiale** e **non tratta dati del paziente**: fanno fede il
-manuale ministeriale e le linee guida di codifica della Regione Puglia e
-dell'azienda. Cartella, preferiti e "pacchetti" restano nel `localStorage` del
-dispositivo.
+strumento è **non ufficiale**: fanno fede il manuale ministeriale e le linee
+guida di codifica della Regione Puglia e dell'azienda. Preferiti e
+"pacchetti" restano nel `localStorage` del dispositivo (`sdo:preferiti`,
+`sdo:pacchetti`) e sono inclusi nel backup della sezione Reparto. I codici
+legati a un paziente restano solo sul dispositivo, come gli altri suoi dati.
 
 ### Dati e pipeline
 

@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { supabase, configurato, locale, collega, scollega, serverSalvato, INDIRIZZO_APP } from './supabase'
 import { esportaBackup, importaBackup, riepilogoDati } from './locale'
 import { salvaFile, condividiFile, puoCondividere } from './dispositivo'
+import Sdo from './sdo/Sdo'
+import { contaCodici } from './sdo/motore'
 import * as push from './push'
 import Foglio from './Foglio'
 import Amministrazione from './Amministrazione'
@@ -264,6 +266,8 @@ function Principale({ session }) {
   const [live, setLive] = useState(false)
   const [caricato, setCaricato] = useState(false)
   const [modale, setModale] = useState(null)
+  // schermata a tutto schermo aperta sopra il reparto (strumenti): { tipo: 'sdo', paziente? }
+  const [vista, setVista] = useState(() => (location.hash === '#sdo' ? { tipo: 'sdo' } : null))
   const [toast, setToast] = useState(null)
   const [pacchetti, setPacchetti] = useState([])
   const [medici, setMedici] = useState([])          // profili completi (attivi e no)
@@ -634,6 +638,15 @@ function Principale({ session }) {
       })
     : lettiRep
 
+  if (vista?.tipo === 'sdo') {
+    // il paziente va riletto dall'elenco: così la cartella mostrata è sempre quella aggiornata
+    const paz = vista.paziente ? pazienti.find((p) => p.id === vista.paziente.id) ?? vista.paziente : null
+    return <VistaSdo paziente={paz} az={az} chiudi={() => {
+      if (location.hash === '#sdo') history.replaceState(null, '', location.pathname + location.search)
+      setVista(null)
+    }} />
+  }
+
   if (io && (!io.attivo || (io.scadenza && io.scadenza < T.oggiLocale()))) {
     return (
       <div className="centro">
@@ -663,6 +676,7 @@ function Principale({ session }) {
           )}
           {locale
             ? <>
+                <button className="btn" onClick={() => setVista({ tipo: 'sdo' })}>🏷 Codici SDO (ricerca libera)</button>
                 <button className="btn" onClick={() => setModale({ tipo: 'impostazioni' })}>⚙︎ Impostazioni (backup, server)</button>
                 <a className="btn link" href="../../index.html">‹ Neurologia per schemi</a>
               </>
@@ -682,12 +696,12 @@ function Principale({ session }) {
       <header className="testata">
         <div className="riga-titolo">
           <h1>{repId === GUARDIA ? '🌙 Guardia' : repCorrente?.nome ?? 'Neuro Reparto'}</h1>
-          <a className="icona casa" href="../../index.html" aria-label="Torna a Neurologia per schemi" title="Neurologia per schemi">⌂</a>
           {locale
             ? <span className="stato" title="I dati sono salvati solo su questo dispositivo">locale</span>
             : <span className={`stato ${live ? 'on' : ''}`} title={live ? 'Collegato in tempo reale' : 'Connessione…'}>
                 {live ? 'live' : '…'}
               </span>}
+          <button className="icona" aria-label="Strumenti" title="Strumenti" onClick={() => setModale({ tipo: 'strumenti' })}>🧰</button>
           <button className="icona" aria-label="Cerca paziente" onClick={() => setModale({ tipo: 'cerca' })}>🔍</button>
           <button className="icona impost" aria-label="Impostazioni" onClick={() => setModale({ tipo: 'impostazioni' })}>
             ⚙︎{admin && richiesteAttesa > 0 && <span className="pallino">{richiesteAttesa}</span>}
@@ -744,6 +758,7 @@ function Principale({ session }) {
             profili={profili}
             az={az}
             apri={setModale}
+            apriVista={setVista}
             evidenziato={evidenzia && pazPerLetto[l.id]?.id === evidenzia}
             forzaAperta={soloMie || Boolean(filtroStato)}
           />
@@ -769,6 +784,7 @@ function Principale({ session }) {
           session={session}
           mostraToast={mostraToast}
           apri={setModale}
+          apriVista={setVista}
           pacchetti={pacchetti}
           caricaPacchetti={caricaPacchetti}
           attivita={attivita}
@@ -792,8 +808,65 @@ function Principale({ session }) {
   )
 }
 
+// ---------------------------------------------------------------- STRUMENTI
+/** una riga: "434.91 · +2 diagnosi · 1 procedura" oppure l'invito a codificare */
+function riassuntoSdo(c) {
+  if (!contaCodici(c)) return 'Codifica diagnosi e procedure'
+  const parti = [c.principale || 'manca la principale']
+  if (c.secondarie?.length) parti.push(`+${c.secondarie.length} ${c.secondarie.length === 1 ? 'secondaria' : 'secondarie'}`)
+  if (c.procedure?.length) parti.push(`${c.procedure.length} ${c.procedure.length === 1 ? 'procedura' : 'procedure'}`)
+  return parti.join(' · ')
+}
+
+const CHIAVE_SDO_LIBERA = 'sdo:cartella' // la stessa chiave dello strumento SDO precedente: la cartella in corso non si perde
+
+/** Codici SDO a tutto schermo: per un paziente (la cartella sta nella sua scheda) o in ricerca libera */
+function VistaSdo({ paziente, az, chiudi }) {
+  const [attivita, setAttivita] = useState([])
+  const pid = paziente?.id
+  // per proporre le procedure servono TUTTE le attività eseguite del paziente, non solo quelle a schermo
+  useEffect(() => {
+    if (!pid) return
+    supabase.from('attivita').select('*').eq('paziente_id', pid).then(({ data }) =>
+      setAttivita((data || []).filter((a) => a.fatta || a.stato === 'da_scaricare')))
+  }, [pid])
+  const iniziale = useMemo(() => {
+    if (paziente) return paziente.sdo
+    try { return JSON.parse(localStorage.getItem(CHIAVE_SDO_LIBERA) || 'null') } catch { return null }
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  const pazRef = useRef(paziente)
+  pazRef.current = paziente
+  const salva = useCallback((cartella) => {
+    if (pazRef.current) az.modificaPaziente(pazRef.current, { sdo: cartella })
+    else { try { localStorage.setItem(CHIAVE_SDO_LIBERA, JSON.stringify(cartella)) } catch { /* ignora */ } }
+  }, [az])
+  return <Sdo paziente={paziente} cartellaIniziale={iniziale} salva={salva} attivita={attivita} chiudi={chiudi} />
+}
+
+function Strumenti({ chiudi, apriVista }) {
+  const apri = (v) => { chiudi(); apriVista(v) }
+  return (
+    <Foglio titolo="🧰 Strumenti" chiudi={chiudi}>
+      <div className="elenco-admin">
+        <button className="riga-admin cliccabile" onClick={() => apri({ tipo: 'sdo' })}>
+          <span className="num">🏷</span>
+          <div className="cresce"><b>Codici SDO</b><br />
+            <span className="grigio piccolo">Ricerca libera ICD-9-CM, scenari e controlli. Per un paziente: riga “SDO” nella sua scheda.</span></div>
+          <span className="freccia">›</span>
+        </button>
+        <a className="riga-admin cliccabile" href="../../index.html">
+          <span className="num">⌂</span>
+          <div className="cresce"><b>Neurologia per schemi</b><br />
+            <span className="grigio piccolo">Torna all'indice: schemi, flashcard e altri strumenti.</span></div>
+          <span className="freccia">›</span>
+        </a>
+      </div>
+    </Foglio>
+  )
+}
+
 // ---------------------------------------------------------------- scheda letto
-function Letto({ letto, paziente, attivita, profili, az, apri, evidenziato, forzaAperta }) {
+function Letto({ letto, paziente, attivita, profili, az, apri, apriVista, evidenziato, forzaAperta }) {
   const [testo, setTesto] = useState('')
   const [menuIndagini, setMenuIndagini] = useState(false)
   const [urgente, setUrgente] = useState(false)
@@ -865,6 +938,14 @@ function Letto({ letto, paziente, attivita, profili, az, apri, evidenziato, forz
         )}
         {paziente.note && (
           <p className="note" onClick={() => apri({ tipo: 'paziente', paziente, letto })}>{paziente.note}</p>
+        )}
+        {/* codici della scheda di dimissione: esistono solo nell'archivio locale */}
+        {locale && (
+          <button type="button" className="riga-strumento" onClick={() => apriVista({ tipo: 'sdo', paziente })}>
+            <span className="rs-nome">🏷 SDO</span>
+            <span className="rs-valore">{riassuntoSdo(paziente.sdo)}</span>
+            <span className="freccia">›</span>
+          </button>
         )}
         <ul className="attivita">
           {radici.map((a) => (
@@ -994,6 +1075,7 @@ function Modale(props) {
     case 'pacchetto': return <FormPacchetto {...props} paziente={m.paziente} letto={m.letto} iniziale={m.pacchettoId} />
     case 'gestionePacchetti': return <GestionePacchetti {...props} />
     case 'cerca': return <Cerca {...props} />
+    case 'strumenti': return <Strumenti {...props} />
     case 'stato': return <FormStato {...props} a={m.a} paziente={m.paziente} />
     case 'admin': return <Amministrazione {...props} iniziale={m.iniziale} aggiornaConteggio={props.setRichiesteAttesa} />
     default: chiudi(); return null

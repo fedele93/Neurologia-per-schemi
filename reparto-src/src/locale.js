@@ -115,7 +115,18 @@ function scrivi(db) {
 
 /** testo del backup (tutti i dati) */
 export function esportaBackup() {
-  return JSON.stringify({ app: 'neuro-reparto', esportato_il: adesso(), dati: leggi() }, null, 1)
+  return JSON.stringify({ app: 'neuro-reparto', esportato_il: adesso(), dati: leggi(), strumenti: leggiStrumenti() }, null, 1)
+}
+
+// Preferenze degli strumenti salvate a parte sul dispositivo (non legate a un paziente):
+// entrano nel backup così non si perdono cambiando telefono.
+const CHIAVI_STRUMENTI = ['sdo:cartella', 'sdo:preferiti', 'sdo:pacchetti']
+function leggiStrumenti() {
+  const out = {}
+  for (const k of CHIAVI_STRUMENTI) {
+    try { const v = localStorage.getItem(k); if (v != null) out[k] = JSON.parse(v) } catch { /* valore non leggibile: lo salto */ }
+  }
+  return out
 }
 
 /** sostituisce tutti i dati con quelli del backup; restituisce un riepilogo */
@@ -125,6 +136,9 @@ export function importaBackup(testo) {
   if (j?.app !== 'neuro-reparto' || !j.dati) throw errore('Il file non è un backup di questa app.')
   const db = controlla(j.dati)
   scrivi(db)
+  for (const k of CHIAVI_STRUMENTI) {
+    if (j.strumenti && k in j.strumenti) { try { localStorage.setItem(k, JSON.stringify(j.strumenti[k])) } catch { /* ignora */ } }
+  }
   return { reparti: db.reparti.length, pazienti: db.pazienti.filter((p) => !p.dimesso).length }
 }
 
@@ -175,6 +189,7 @@ const PREDEFINITI = {
     note: '', dimesso: false, creato_il: adesso(), aggiornato_il: adesso(), aggiornato_da: UTENTE_LOCALE,
     consegna: '', gravita: 0, rianimazione: null, allergie: '', consegna_il: null, consegna_da: null,
     data_ricovero: oggi(),
+    sdo: null,          // codici della scheda di dimissione: { principale, secondarie, procedure }
   }),
   attivita: () => ({
     parent_id: null, urgente: false, fatta: false, creata_da: UTENTE_LOCALE, creata_il: adesso(),
