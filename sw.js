@@ -1,4 +1,4 @@
-// Neurologia-per-schemi service worker (v8).
+// Neurologia-per-schemi service worker (v9).
 //
 // Strategia di caching — pensata per un sito di contenuti clinici dove la
 // FRESCHEZZA viene prima dell'offline:
@@ -21,7 +21,7 @@
 // aggiungi un nuovo schema HTML o un nuovo file in data/, NON devi più
 // modificare questo elenco: funzionerà in offline dopo la prima visita.
 
-const CACHE_NAME = 'neurologia-schemi-v8';
+const CACHE_NAME = 'neurologia-schemi-v9';
 const PRECACHE = [
   './',
   './index.html',
@@ -45,7 +45,15 @@ const PRECACHE = [
   // così i diagrammi renderizzano anche offline e senza dipendere da jsdelivr/cdnjs.
   './vendor/mermaid/mermaid-10.min.js',
   './vendor/mermaid/mermaid-10.6.1.min.js',
-  './vendor/mermaid/mermaid-11.min.js'
+  './vendor/mermaid/mermaid-11.min.js',
+  // Sezione "Reparto" (strumenti/reparto/, costruita da reparto-src/): pagina + programma,
+  // così funziona offline anche se non è mai stata aperta con la rete.
+  // NB: reparto-supabase.js (modalità online) non è in elenco: serve solo con la rete.
+  './strumenti/reparto/',
+  './strumenti/reparto/index.html',
+  './strumenti/reparto/assets/reparto.js',
+  './strumenti/reparto/icon-192.png',
+  './strumenti/reparto/manifest.webmanifest'
 ];
 
 // Estensioni considerate "asset immutabili" -> cache-first.
