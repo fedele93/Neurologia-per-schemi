@@ -14,7 +14,8 @@ export const UTENTE_LOCALE = 'locale'
 const VERSIONE = 1
 const TABELLE = ['profili', 'reparti', 'letti', 'pazienti', 'attivita', 'pacchetti',
   'impostazioni', 'richieste_accesso', 'notifiche_iscrizioni',
-  'consulenze'] // consulenze di guardia: esistono solo qui, non nel database online
+  'consulenze', // consulenze di guardia: esistono solo qui, non nel database online
+  'rubrica']    // numeri utili: in locale è una sola, online ce n'è una per ospedale
 
 // pacchetti iniziali di esempio (gli stessi dello schema online): da adattare ai propri protocolli
 const PACCHETTI_INIZIALI = [
@@ -204,6 +205,7 @@ const PREDEFINITI = {
   notifiche_iscrizioni: () => ({ user_id: UTENTE_LOCALE, reparti: null, creato_il: adesso() }),
   impostazioni: () => ({}),
   consulenze: () => ({ creata_il: adesso(), aggiornata_il: adesso(), chiusa: false, paziente_id: null }),
+  rubrica: () => ({ gruppo: '', numero: '', note: '', ordine: 0, aggiornato_il: adesso() }),
 }
 const STATI_AMMESSI = [null, 'da_richiedere', 'da_prenotare', 'da_eseguire', 'da_scaricare']
 

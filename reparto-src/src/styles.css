@@ -699,3 +699,14 @@ a.riga-admin { text-decoration: none; color: inherit; }
 }
 .consulenze .reparto-letti { margin-bottom: 8px; }
 .consulenze .reparto-letti h3 { margin: 6px 0 2px; }
+
+/* --- Rubrica (usa anche gli stili comuni ".sdo" e i campi delle consulenze) --- */
+.rubrica .gruppo-rubrica h2 { margin: 0 0 4px; font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.rubrica .voce-rubrica { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-top: 1px dashed var(--line); font-size: 15px; line-height: 1.4; }
+.rubrica .voce-rubrica:first-of-type { border-top: 0; }
+.rubrica .numero { font-family: ui-monospace, monospace; color: var(--sdo-blu); font-size: 16px; }
+.rubrica .chiama, .rubrica .matita {
+  flex: 0 0 46px; height: 46px; display: inline-flex; align-items: center; justify-content: center; font-size: 20px;
+  border: 1px solid var(--line); border-radius: 23px; background: var(--card); color: var(--text); text-decoration: none; cursor: pointer;
+}
+.rubrica .chiama { background: var(--primary); border-color: var(--primary); }

@@ -5,10 +5,11 @@ import { salvaFile, condividiFile, puoCondividere } from './dispositivo'
 import Sdo from './sdo/Sdo'
 import Impegnative from './impegnative/Impegnative'
 import Consulenze from './consulenze/Consulenze'
+import Rubrica from './rubrica/Rubrica'
 import { contaCodici } from './sdo/motore'
 import * as push from './push'
 import Foglio from './Foglio'
-import Amministrazione from './Amministrazione'
+import Amministrazione, { èAdmin, èSuper } from './Amministrazione'
 import { INDAGINI, èIndagine } from './indagini'
 import * as T from './tempi'
 
@@ -124,7 +125,12 @@ function spiegaErroreLogin(e) {
 }
 
 function RichiestaAccesso({ indietro }) {
-  const [v, setV] = useState({ nome: '', email: '', messaggio: '' })
+  const [v, setV] = useState({ nome: '', email: '', messaggio: '', ospedale_id: '' })
+  // elenco degli ospedali (i soli nomi sono leggibili anche senza login); vuoto se il database non li ha ancora
+  const [ospedali, setOspedali] = useState([])
+  useEffect(() => {
+    supabase.from('ospedali').select('id, nome').order('nome').then(({ data }) => setOspedali(data || []))
+  }, [])
   const [msg, setMsg] = useState('')
   const [inviata, setInviata] = useState(false)
   const [occupato, setOccupato] = useState(false)
@@ -134,6 +140,7 @@ function RichiestaAccesso({ indietro }) {
     setMsg('')
     const { error } = await supabase.from('richieste_accesso').insert({
       nome: v.nome.trim(), email: v.email.trim().toLowerCase(), messaggio: v.messaggio.trim(),
+      ...(ospedali.length ? { ospedale_id: v.ospedale_id || null } : {}),
     })
     setOccupato(false)
     if (!error) return setInviata(true)
@@ -162,6 +169,14 @@ function RichiestaAccesso({ indietro }) {
         <label>Email
           <input type="email" value={v.email} onChange={(e) => setV({ ...v, email: e.target.value })} required />
         </label>
+        {ospedali.length > 0 && (
+          <label>Ospedale
+            <select value={v.ospedale_id} onChange={(e) => setV({ ...v, ospedale_id: e.target.value })} required>
+              <option value="">— scegli —</option>
+              {ospedali.map((o) => <option key={o.id} value={o.id}>{o.nome}</option>)}
+            </select>
+          </label>
+        )}
         <label>Ruolo / reparto <span className="grigio">(facoltativo)</span>
           <input value={v.messaggio} onChange={(e) => setV({ ...v, messaggio: e.target.value })} maxLength={500}
             placeholder="es. Specializzando 2° anno" />
@@ -316,7 +331,7 @@ function Principale({ session }) {
   }, [])
 
   // amministratori: richieste di accesso in attesa (e apertura da notifica)
-  const admin = io?.ruolo === 'admin'
+  const admin = èAdmin(io)
   useEffect(() => {
     if (!admin) return
     supabase.from('richieste_accesso').select('id', { count: 'exact', head: true }).eq('stato', 'in_attesa')
@@ -328,6 +343,14 @@ function Principale({ session }) {
       history.replaceState(null, '', u)
     }
   }, [admin])
+
+  // nome del mio ospedale (solo online, e solo se il database ha già gli ospedali)
+  const [nomeOspedale, setNomeOspedale] = useState('')
+  const mioOspedale = io?.ospedale_id
+  useEffect(() => {
+    if (locale || !mioOspedale) return setNomeOspedale('')
+    supabase.from('ospedali').select('nome').eq('id', mioOspedale).maybeSingle().then(({ data }) => setNomeOspedale(data?.nome || ''))
+  }, [mioOspedale])
 
   // reparti: letti dal database (nomi e numero di letti non sono scritti nel codice)
   const caricaReparti = useCallback(async () => {
@@ -649,6 +672,14 @@ function Principale({ session }) {
     }
     if (vista.tipo === 'sdo') return <VistaSdo paziente={paz} az={az} chiudi={chiudiVista} />
     if (vista.tipo === 'impegnative') return <VistaImpegnative paziente={paz} az={az} chiudi={chiudiVista} />
+    if (vista.tipo === 'rubrica') {
+      return (
+        <>
+          <Rubrica puoModificare={admin} ospedale={nomeOspedale} mostraToast={mostraToast} chiudi={chiudiVista} />
+          {toast && <div className={`toast ${toast.tipo || ''}`} role="status"><span>{toast.testo}</span></div>}
+        </>
+      )
+    }
     if (vista.tipo === 'consulenze' && locale) {
       return (
         <>
@@ -669,6 +700,26 @@ function Principale({ session }) {
             Chiedi a un amministratore dell'app di riattivarlo.</p>
           <button className="btn" onClick={() => supabase.auth.signOut()}>Esci</button>
         </div>
+      </div>
+    )
+  }
+
+  // online con più ospedali: un account senza ospedale non può vedere nulla (lo assegna un amministratore)
+  if (!locale && io && 'ospedale_id' in io && !io.ospedale_id && modale?.tipo !== 'admin') {
+    return (
+      <div className="centro">
+        <div className="box">
+          <h1>Nessun ospedale</h1>
+          {èSuper(io) ? (
+            <>
+              <p>Sei super amministratore, ma il tuo account non è ancora assegnato a un ospedale. Crea gli ospedali e i loro amministratori;
+                per lavorare in reparto assegnati a un ospedale dalla tua scheda in Utenti.</p>
+              <button className="btn primario" onClick={() => setModale({ tipo: 'admin', iniziale: 'ospedali' })}>Gestisci gli ospedali</button>
+            </>
+          ) : <p>Il tuo account non è ancora assegnato a un ospedale. Chiedi all'amministratore del tuo ospedale di completare la registrazione.</p>}
+          <button className="btn" onClick={() => supabase.auth.signOut()}>Esci</button>
+        </div>
+        {toast && <div className={`toast ${toast.tipo || ''}`} role="status"><span>{toast.testo}</span></div>}
       </div>
     )
   }
@@ -824,7 +875,7 @@ function Principale({ session }) {
 
 // ---------------------------------------------------------------- STRUMENTI
 // schermate che si possono aprire direttamente dall'indirizzo: …/reparto/index.html#sdo
-const VISTE_DA_INDIRIZZO = ['sdo', 'impegnative', 'consulenze']
+const VISTE_DA_INDIRIZZO = ['sdo', 'impegnative', 'consulenze', 'rubrica']
 /** #sdo, #impegnative, #consulenze oppure #consulenze/<id della consulenza aperta> */
 function vistaDaIndirizzo() {
   const [tipo, id] = location.hash.slice(1).split('/')
@@ -907,6 +958,12 @@ function Strumenti({ chiudi, apriVista }) {
             <span className="freccia">›</span>
           </button>
         )}
+        <button className="riga-admin cliccabile" onClick={() => apri({ tipo: 'rubrica' })}>
+          <span className="num">☎</span>
+          <div className="cresce"><b>Rubrica</b><br />
+            <span className="grigio piccolo">Numeri utili dell'ospedale, da chiamare con un tocco.</span></div>
+          <span className="freccia">›</span>
+        </button>
         <a className="riga-admin cliccabile" href="../prontuario.html">
           <span className="num">💊</span>
           <div className="cresce"><b>Prontuario</b><br />
@@ -1479,7 +1536,7 @@ function Impostazioni({ chiudi, session, profili, setProfili, reparti, mostraToa
 
   return (
     <Foglio titolo="Impostazioni" chiudi={chiudi}>
-      {io?.ruolo === 'admin' && (
+      {èAdmin(io) && (
         <div className="sezione">
           <button className="btn primario" onClick={() => apri({ tipo: 'admin' })}>
             👥 Amministrazione{richiesteAttesa > 0 ? ` · ${richiesteAttesa} ${richiesteAttesa === 1 ? 'richiesta' : 'richieste'}` : ''}
@@ -1492,7 +1549,7 @@ function Impostazioni({ chiudi, session, profili, setProfili, reparti, mostraToa
           <input value={nome} onChange={(e) => setNome(e.target.value)} placeholder="Dr. Rossi" />
           <button className="btn" onClick={salvaNome}>Salva</button>
         </div>
-        <p className="grigio piccolo">{session.user.email}</p>
+        <p className="grigio piccolo">{session.user.email}{io?.ruolo === 'super' ? ' · super amministratore' : io?.ruolo === 'admin' ? ' · amministratore' : ''}</p>
       </div>
 
       <div className="sezione">
