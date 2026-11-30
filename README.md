@@ -105,11 +105,29 @@ preceduta da `*`; lasciato vuoto, la carta è una flashcard classica.
 
 ## Strumento "Impegnative e codici prestazioni – Puglia"
 
-`strumenti/impegnative.html` cerca nel Catalogo Regionale delle Prestazioni di
-Specialistica Ambulatoriale (Regione Puglia) la dicitura esatta e i codici da
-usare sull'impegnativa (es. "sonno" → PRIMA VISITA NEUROLOGICA - DISTURBI DEL
-SONNO, cod. 89.13.00.04 / 10244). È uno strumento **non ufficiale**: fanno
-sempre fede il catalogo regionale e il CUP.
+Lo strumento vive **dentro la sezione Reparto** (`strumenti/reparto/`, sorgenti
+in `reparto-src/src/impegnative/`); la vecchia pagina
+`strumenti/impegnative.html` è solo un rimando. Cerca nel Catalogo Regionale
+delle Prestazioni di Specialistica Ambulatoriale (Regione Puglia) la dicitura
+esatta e i codici da usare sull'impegnativa (es. "sonno" → PRIMA VISITA
+NEUROLOGICA - DISTURBI DEL SONNO, cod. 89.13.00.04 / 10244). È uno strumento
+**non ufficiale**: fanno sempre fede il catalogo regionale e il CUP.
+
+Oltre a ricerca, filtri e percorsi c'è la **lista**: le prestazioni scelte,
+con il quesito diagnostico e il testo pronto da copiare. Si apre:
+
+- **per un paziente**: pulsante "📝 Impegnative" nella sua scheda; la lista è
+  salvata con il paziente (campo `impegnative`) ed entra nel backup (solo in
+  modalità locale);
+- **in ricerca libera**: 🧰 Strumenti → Impegnative, o il link nell'indice
+  (`reparto/index.html#impegnative`); la lista resta nel `localStorage`
+  (`impegnative:lista`);
+- **da una consulenza**: "Controllo con impegnativa…" fa scegliere una
+  prestazione e ne scrive la dicitura esatta nelle indicazioni.
+
+`impegnative/motore.js` contiene la logica (ricerca, classificazione,
+percorsi, testo) portata dallo strumento originale senza cambiarne le regole;
+`impegnative/Impegnative.jsx` è l'interfaccia.
 
 ### Rigenerare il catalogo quando la Regione lo aggiorna
 
@@ -302,6 +320,41 @@ con le consegne, ricerca, trasferimento e dimissione.
   (`https://fedele93.github.io/Neurologia-per-schemi/strumenti/reparto/`) in
   *Authentication → URL Configuration → Redirect URLs*. Prima di usarla con
   pazienti reali valgono le avvertenze GDPR del README di MoNeuro.
+
+### Strumenti dentro il Reparto
+
+Dal pulsante 🧰 in alto (e dalla scheda del paziente) si aprono, a tutto
+schermo:
+
+| Strumento | Sorgenti | Per paziente | Indirizzo diretto |
+|---|---|---|---|
+| Codici SDO | `reparto-src/src/sdo/` | riga "🏷 SDO" | `#sdo` |
+| Impegnative | `reparto-src/src/impegnative/` | pulsante "📝 Impegnative" | `#impegnative` |
+| Consulenze | `reparto-src/src/consulenze/` | 🩺 (se il ricovero nasce da una consulenza) | `#consulenze` |
+| Prontuario | `strumenti/prontuario.html` (pagina cifrata, separata) | — | — |
+
+### Consulenze di guardia
+
+Dalla scheda 🌙 Guardia o da 🧰 Strumenti. Una consulenza è un modulo di
+appunti (sigla, età, richiedente, quesito, allergie, APR, terapia, storia,
+EON, esami, conclusione diagnostica, indicazioni) da cui il **testo della
+consulenza** si compone da solo, in un unico paragrafo da copiare nel
+gestionale. Il testo non contiene né nome né sigla.
+
+- **Tipo di consulenza**: mostra un promemoria di cosa chiedere e guardare e i
+  collegamenti alle schede del **prontuario** (`prontuario.html#id`) e agli
+  schemi del sito. Tornando indietro si riapre la stessa consulenza
+  (l'indirizzo diventa `#consulenze/<id>`).
+- **Frasi rapide** per l'EON normale e per le chiusure ricorrenti.
+- **Controllo con impegnativa…**: scelta della prestazione dal catalogo.
+- **Ricovera in un letto…**: crea il paziente nel letto scelto (nome = sigla,
+  nota = conclusione diagnostica, allergie se presenti); dalla sua scheda il
+  pulsante 🩺 riapre la consulenza.
+
+Promemoria, frasi e collegamenti stanno in un solo file di testi,
+`reparto-src/src/consulenze/modelli.js`, pensato per essere corretto a mano;
+la composizione del testo è in `consulenze/motore.js`. Le consulenze esistono
+solo nell'archivio locale (tabella `consulenze`) ed entrano nel backup.
 
 ### Come è fatta
 

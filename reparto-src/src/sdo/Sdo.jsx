@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { caricaSdo } from './dati'
 import * as M from './motore'
+import { BottoneCopia, TestataPagina, leggiLocale, scriviLocale } from '../strumenti/comuni'
 
 // =====================================================================
 //  Codici SDO (ICD-9-CM): interfaccia.
@@ -10,31 +11,7 @@ import * as M from './motore'
 // =====================================================================
 
 const CHIAVE_PREF = 'sdo:preferiti', CHIAVE_PACCH = 'sdo:pacchetti'
-const leggi = (k, vuoto) => { try { return JSON.parse(localStorage.getItem(k) || 'null') ?? vuoto } catch { return vuoto } }
-const scrivi = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch { /* ignora */ } }
-
-async function copiaNegliAppunti(testo) {
-  try { await navigator.clipboard.writeText(testo); return true } catch {
-    const a = document.createElement('textarea')
-    a.value = testo
-    a.style.position = 'fixed'
-    document.body.appendChild(a)
-    a.select()
-    const ok = document.execCommand('copy')
-    document.body.removeChild(a)
-    return ok
-  }
-}
-
-function BottoneCopia({ etichetta, testo, className }) {
-  const [esito, setEsito] = useState(null)
-  return (
-    <button className={`btn-largo ${className || ''} ${esito === true ? 'copiato' : ''}`} onClick={async () => {
-      setEsito(await copiaNegliAppunti(testo()))
-      setTimeout(() => setEsito(null), 1500)
-    }}>{esito === null ? etichetta : esito ? 'Copiato ✓' : 'Copia non riuscita'}</button>
-  )
-}
+const leggi = leggiLocale, scrivi = scriviLocale
 
 /**
  * @param paziente          paziente a cui appartiene la cartella (assente = ricerca libera)
@@ -225,13 +202,8 @@ export default function Sdo({ paziente, cartellaIniziale, salva, attivita = [], 
 
   return (
     <div className="pagina sdo">
-      <header className="pagina-testa" ref={cima}>
-        <button className="icona" onClick={chiudi} aria-label="Indietro">‹</button>
-        <div className="cresce">
-          <h1>Codici SDO</h1>
-          <p className="grigio piccolo">{paziente ? `Cartella di ${paziente.nome}` : 'Ricerca libera · ICD-9-CM'}</p>
-        </div>
-      </header>
+      <TestataPagina rif={cima} titolo="Codici SDO" chiudi={chiudi}
+        sotto={paziente ? `Cartella di ${paziente.nome}` : 'Ricerca libera · ICD-9-CM'} />
 
       {erroreDati && (
         <div className="messaggio errore"><strong>Impossibile caricare i codici.</strong><br />

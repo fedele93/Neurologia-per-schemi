@@ -3,6 +3,8 @@ import { supabase, configurato, locale, collega, scollega, serverSalvato, INDIRI
 import { esportaBackup, importaBackup, riepilogoDati } from './locale'
 import { salvaFile, condividiFile, puoCondividere } from './dispositivo'
 import Sdo from './sdo/Sdo'
+import Impegnative from './impegnative/Impegnative'
+import Consulenze from './consulenze/Consulenze'
 import { contaCodici } from './sdo/motore'
 import * as push from './push'
 import Foglio from './Foglio'
@@ -267,7 +269,7 @@ function Principale({ session }) {
   const [caricato, setCaricato] = useState(false)
   const [modale, setModale] = useState(null)
   // schermata a tutto schermo aperta sopra il reparto (strumenti): { tipo: 'sdo', paziente? }
-  const [vista, setVista] = useState(() => (location.hash === '#sdo' ? { tipo: 'sdo' } : null))
+  const [vista, setVista] = useState(vistaDaIndirizzo)
   const [toast, setToast] = useState(null)
   const [pacchetti, setPacchetti] = useState([])
   const [medici, setMedici] = useState([])          // profili completi (attivi e no)
@@ -638,13 +640,24 @@ function Principale({ session }) {
       })
     : lettiRep
 
-  if (vista?.tipo === 'sdo') {
-    // il paziente va riletto dall'elenco: così la cartella mostrata è sempre quella aggiornata
+  if (vista) {
+    // il paziente va riletto dall'elenco: così i dati mostrati sono sempre quelli aggiornati
     const paz = vista.paziente ? pazienti.find((p) => p.id === vista.paziente.id) ?? vista.paziente : null
-    return <VistaSdo paziente={paz} az={az} chiudi={() => {
-      if (location.hash === '#sdo') history.replaceState(null, '', location.pathname + location.search)
+    const chiudiVista = () => {
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search)
       setVista(null)
-    }} />
+    }
+    if (vista.tipo === 'sdo') return <VistaSdo paziente={paz} az={az} chiudi={chiudiVista} />
+    if (vista.tipo === 'impegnative') return <VistaImpegnative paziente={paz} az={az} chiudi={chiudiVista} />
+    if (vista.tipo === 'consulenze' && locale) {
+      return (
+        <>
+          <Consulenze idIniziale={vista.id} daPaziente={vista.daPaziente} mostraToast={mostraToast}
+            chiudi={() => { chiudiVista(); caricaRef.current() /* un ricovero da consulenza ha aggiunto un paziente */ }} />
+          {toast && <div className={`toast ${toast.tipo || ''}`} role="status"><span>{toast.testo}</span></div>}
+        </>
+      )
+    }
   }
 
   if (io && (!io.attivo || (io.scadenza && io.scadenza < T.oggiLocale()))) {
@@ -676,12 +689,13 @@ function Principale({ session }) {
           )}
           {locale
             ? <>
-                <button className="btn" onClick={() => setVista({ tipo: 'sdo' })}>🏷 Codici SDO (ricerca libera)</button>
+                <button className="btn" onClick={() => setModale({ tipo: 'strumenti' })}>🧰 Strumenti (codici SDO, impegnative…)</button>
                 <button className="btn" onClick={() => setModale({ tipo: 'impostazioni' })}>⚙︎ Impostazioni (backup, server)</button>
                 <a className="btn link" href="../../index.html">‹ Neurologia per schemi</a>
               </>
             : <button className="btn" onClick={() => supabase.auth.signOut()}>Esci</button>}
         </div>
+        {modale?.tipo === 'strumenti' && <Strumenti chiudi={() => setModale(null)} apriVista={setVista} />}
         {modale?.tipo === 'impostazioni' && (
           <Impostazioni chiudi={() => setModale(null)} session={session} profili={profili} setProfili={setProfili}
             reparti={reparti} mostraToast={mostraToast} apri={setModale} io={io} richiesteAttesa={0} />
@@ -740,7 +754,7 @@ function Principale({ session }) {
       {repId === GUARDIA ? (
         <Guardia
           reparti={reparti} letti={letti} pazienti={pazienti} attivita={attivita} profili={profili}
-          az={az} apri={setModale} caricato={caricato}
+          az={az} apri={setModale} apriVista={setVista} caricato={caricato}
           mostraFatte={mostraFatte} setMostraFatte={setMostraFatte}
         />
       ) : (
@@ -809,9 +823,17 @@ function Principale({ session }) {
 }
 
 // ---------------------------------------------------------------- STRUMENTI
-/** una riga: "434.91 · +2 diagnosi · 1 procedura" oppure l'invito a codificare */
+// schermate che si possono aprire direttamente dall'indirizzo: …/reparto/index.html#sdo
+const VISTE_DA_INDIRIZZO = ['sdo', 'impegnative', 'consulenze']
+/** #sdo, #impegnative, #consulenze oppure #consulenze/<id della consulenza aperta> */
+function vistaDaIndirizzo() {
+  const [tipo, id] = location.hash.slice(1).split('/')
+  return VISTE_DA_INDIRIZZO.includes(tipo) ? { tipo, id: id || undefined } : null
+}
+
+/** una riga: "434.91 · +2 secondarie · 1 procedura" oppure l'invito a codificare */
 function riassuntoSdo(c) {
-  if (!contaCodici(c)) return 'Codifica diagnosi e procedure'
+  if (!contaCodici(c)) return 'da codificare'
   const parti = [c.principale || 'manca la principale']
   if (c.secondarie?.length) parti.push(`+${c.secondarie.length} ${c.secondarie.length === 1 ? 'secondaria' : 'secondarie'}`)
   if (c.procedure?.length) parti.push(`${c.procedure.length} ${c.procedure.length === 1 ? 'procedura' : 'procedure'}`)
@@ -843,6 +865,23 @@ function VistaSdo({ paziente, az, chiudi }) {
   return <Sdo paziente={paziente} cartellaIniziale={iniziale} salva={salva} attivita={attivita} chiudi={chiudi} />
 }
 
+const CHIAVE_IMPEGNATIVE_LIBERA = 'impegnative:lista'
+
+/** Impegnative a tutto schermo: per un paziente (la lista sta nella sua scheda) o in ricerca libera */
+function VistaImpegnative({ paziente, az, chiudi }) {
+  const iniziale = useMemo(() => {
+    if (paziente) return paziente.impegnative
+    try { return JSON.parse(localStorage.getItem(CHIAVE_IMPEGNATIVE_LIBERA) || 'null') } catch { return null }
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  const pazRef = useRef(paziente)
+  pazRef.current = paziente
+  const salva = useCallback((lista) => {
+    if (pazRef.current) az.modificaPaziente(pazRef.current, { impegnative: lista })
+    else { try { localStorage.setItem(CHIAVE_IMPEGNATIVE_LIBERA, JSON.stringify(lista)) } catch { /* ignora */ } }
+  }, [az])
+  return <Impegnative paziente={paziente} listaIniziale={iniziale} salva={salva} chiudi={chiudi} />
+}
+
 function Strumenti({ chiudi, apriVista }) {
   const apri = (v) => { chiudi(); apriVista(v) }
   return (
@@ -854,6 +893,26 @@ function Strumenti({ chiudi, apriVista }) {
             <span className="grigio piccolo">Ricerca libera ICD-9-CM, scenari e controlli. Per un paziente: riga “SDO” nella sua scheda.</span></div>
           <span className="freccia">›</span>
         </button>
+        <button className="riga-admin cliccabile" onClick={() => apri({ tipo: 'impegnative' })}>
+          <span className="num">📝</span>
+          <div className="cresce"><b>Impegnative</b><br />
+            <span className="grigio piccolo">Dicitura e codici del catalogo regionale Puglia, percorsi, testo da copiare.</span></div>
+          <span className="freccia">›</span>
+        </button>
+        {locale && (
+          <button className="riga-admin cliccabile" onClick={() => apri({ tipo: 'consulenze' })}>
+            <span className="num">🩺</span>
+            <div className="cresce"><b>Consulenze</b><br />
+              <span className="grigio piccolo">Appunti di guardia con promemoria per scenario; il testo della consulenza si compone da solo.</span></div>
+            <span className="freccia">›</span>
+          </button>
+        )}
+        <a className="riga-admin cliccabile" href="../prontuario.html">
+          <span className="num">💊</span>
+          <div className="cresce"><b>Prontuario</b><br />
+            <span className="grigio piccolo">Terapie per indicazione clinica (pagina protetta da password).</span></div>
+          <span className="freccia">›</span>
+        </a>
         <a className="riga-admin cliccabile" href="../../index.html">
           <span className="num">⌂</span>
           <div className="cresce"><b>Neurologia per schemi</b><br />
@@ -941,11 +1000,22 @@ function Letto({ letto, paziente, attivita, profili, az, apri, apriVista, eviden
         )}
         {/* codici della scheda di dimissione: esistono solo nell'archivio locale */}
         {locale && (
-          <button type="button" className="riga-strumento" onClick={() => apriVista({ tipo: 'sdo', paziente })}>
-            <span className="rs-nome">🏷 SDO</span>
-            <span className="rs-valore">{riassuntoSdo(paziente.sdo)}</span>
-            <span className="freccia">›</span>
-          </button>
+          <div className="righe-strumenti">
+            <button type="button" className="riga-strumento" onClick={() => apriVista({ tipo: 'sdo', paziente })}>
+              <span className="rs-nome">🏷 SDO</span>
+              <span className="rs-valore">{riassuntoSdo(paziente.sdo)}</span>
+            </button>
+            <button type="button" className="riga-strumento stretta" onClick={() => apriVista({ tipo: 'impegnative', paziente })}>
+              <span className="rs-nome">📝 Impegnative</span>
+              {paziente.impegnative?.voci?.length > 0 && <span className="rs-valore">{paziente.impegnative.voci.length}</span>}
+            </button>
+            {paziente.consulenza_id && (
+              <button type="button" className="riga-strumento stretta" aria-label="Consulenza da cui è nato il ricovero" title="Consulenza"
+                onClick={() => apriVista({ tipo: 'consulenze', id: paziente.consulenza_id, daPaziente: true })}>
+                <span className="rs-nome">🩺</span>
+              </button>
+            )}
+          </div>
         )}
         <ul className="attivita">
           {radici.map((a) => (
@@ -1605,9 +1675,17 @@ function BoxConsegna({ paziente: p, compatto, onClick, profili = {} }) {
   )
 }
 
-function Guardia({ reparti, letti, pazienti, attivita, profili, az, apri, caricato, mostraFatte, setMostraFatte }) {
+function Guardia({ reparti, letti, pazienti, attivita, profili, az, apri, apriVista, caricato, mostraFatte, setMostraFatte }) {
   const [filtroRep, setFiltroRep] = useState(() => store.get('guardiaRep') || 'tutti')
   const [tutti, setTutti] = useState(false)
+
+  // quante consulenze sono ancora in corso (esistono solo nell'archivio locale)
+  const [consulenzeAperte, setConsulenzeAperte] = useState(0)
+  useEffect(() => {
+    if (!locale) return
+    supabase.from('consulenze').select('id', { count: 'exact', head: true }).eq('chiusa', false)
+      .then(({ count }) => setConsulenzeAperte(count || 0))
+  }, [])
 
   const ordRep = useMemo(() => Object.fromEntries(reparti.map((r) => [r.id, r.ordine])), [reparti])
   const nomeRep = useMemo(() => Object.fromEntries(reparti.map((r) => [r.id, r.nome])), [reparti])
@@ -1631,6 +1709,13 @@ function Guardia({ reparti, letti, pazienti, attivita, profili, az, apri, carica
 
   return (
     <>
+      {locale && (
+        <button type="button" className="riga-strumento consulenze-guardia" onClick={() => apriVista({ tipo: 'consulenze' })}>
+          <span className="rs-nome">🩺 Consulenze</span>
+          <span className="rs-valore">{consulenzeAperte > 0 ? `${consulenzeAperte} in corso` : 'Prendi appunti e componi il testo'}</span>
+          <span className="freccia">›</span>
+        </button>
+      )}
       <div className="barra-guardia">
         <span><b>{lista.length}</b> {tutti ? 'pazienti' : 'in consegna'}</span>
         {critici > 0 && <span className="rosso"><b>{critici}</b> {critici === 1 ? 'critico' : 'critici'}</span>}
