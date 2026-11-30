@@ -1,4 +1,4 @@
-== parse_icd9.py — 2026-10-29 ==
+== parse_icd9.py — 2026-11-30 ==
 Diagnosi lette: 16285 (righe scartate: 0)
   terminali (codificabili): 13566; non terminali: 2719
 Procedure lette dal sottoinsieme neurologico curato: 95 (ELENCO PARZIALE: per l'elenco completo mettere icd9cm_procedure.csv in pipeline/sorgenti)
