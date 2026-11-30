@@ -242,3 +242,71 @@ la scrittura. Il report è in `pipeline/report_icd9.txt`.
   codici si indicano anche per prefisso (`434.` = tutti i 434.xx).
 
 Ogni modifica ai file curati va seguita da `python pipeline/parse_icd9.py`.
+
+
+## Sezione "Reparto" (letti, attività, consegne per la guardia)
+
+`strumenti/reparto/` è l'app **Neuro Reparto** (progetto
+[MoNeuro](https://github.com/fedele93/MoNeuro)) portata dentro questo sito:
+reparti e letti configurabili, pazienti, attività e sotto-attività da
+spuntare, stati degli esami (da richiedere / prenotare / eseguire /
+scaricare), pacchetti di attività, scadenze e ripetizioni, scheda 🌙 Guardia
+con le consegne, ricerca, trasferimento e dimissione.
+
+> **Licenza diversa dal resto del sito.** Il codice di questa sezione
+> (`reparto-src/` e `strumenti/reparto/`) è © 2026 Paolo Roberto, con la
+> collaborazione di Domenico M. Mezzapesa, tutti i diritti riservati: **non**
+> è coperto dalla licenza CC BY-NC-SA del resto del repository.
+
+### Due modalità
+
+- **Locale (predefinita).** Nessun server e nessun login: i dati stanno solo
+  nel browser del dispositivo (`localStorage`, chiave `neuroReparto:db`) e
+  l'app funziona anche senza rete. Da ⚙︎ Impostazioni si salva e si ripristina
+  un **backup** (file JSON, oppure copia-incolla del testo: nell'app Android
+  il salvataggio su file non funziona). I dati non sono cifrati né protetti
+  da password: scrivere il minimo indispensabile (es. iniziali) e tenere il
+  dispositivo bloccato. Cancellare i dati del browser cancella anche questi.
+- **Online (facoltativa).** ⚙︎ Impostazioni → *Collega a un server*: si
+  inseriscono indirizzo e chiave **pubblica** (publishable/anon) di un
+  progetto Supabase preparato come descritto nel README di MoNeuro
+  (`supabase/schema.sql`, funzioni `admin` e `notifica`). Da quel momento
+  l'app si comporta come l'originale: login personale, dati condivisi in
+  tempo reale, notifiche. Indirizzo e chiave restano sul dispositivo (non nel
+  repository). I dati locali **non** vengono caricati sul server: restano sul
+  dispositivo e ricompaiono scollegando il server. Su Supabase va aggiunto
+  l'indirizzo della sezione
+  (`https://fedele93.github.io/Neurologia-per-schemi/strumenti/reparto/`) in
+  *Authentication → URL Configuration → Redirect URLs*. Prima di usarla con
+  pazienti reali valgono le avvertenze GDPR del README di MoNeuro.
+
+### Come è fatta
+
+| Cosa | Dove |
+|---|---|
+| Sorgenti (React) | `reparto-src/src/` |
+| Scelta locale/online | `reparto-src/src/supabase.js` |
+| "Database" locale: imita le chiamate Supabase usate dall'app e le regole di `schema.sql` (valori predefiniti, unicità, cancellazioni a cascata, trasferimento) | `reparto-src/src/locale.js` |
+| Versione pubblicata (generata, **non modificare a mano**) | `strumenti/reparto/` |
+
+Il resto del codice (`App.jsx`, `Amministrazione.jsx`…) è quello di MoNeuro e
+chiama sempre `supabase.from(...)`: in modalità locale dietro c'è
+`locale.js`, in modalità online il vero client Supabase. Per questo le due
+modalità hanno le stesse funzioni.
+
+### Modificare e ripubblicare
+
+GitHub Pages serve i file così come sono nel repository, quindi dopo ogni
+modifica ai sorgenti va rigenerata la cartella `strumenti/reparto/` (serve
+Node.js 20 o successivo):
+
+```
+cd reparto-src
+npm install        # solo la prima volta
+npm run dev        # prova in locale su http://localhost:5173
+npm run build      # rigenera ../strumenti/reparto/
+```
+
+poi si fa commit sia di `reparto-src/` sia di `strumenti/reparto/`. I file
+generati hanno nomi fissi (`assets/reparto.js`), elencati nel precache di
+`sw.js`: così la sezione funziona offline anche senza averla mai aperta.

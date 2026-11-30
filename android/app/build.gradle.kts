@@ -89,6 +89,8 @@ val copySiteAssets by tasks.registering(Sync::class) {
         // Cose che nell'APK non servono o non devono finirci.
         exclude(".git/**", ".github/**", "android/**", "pipeline/**")
         exclude(".gitignore", "README.md")
+        // Sorgenti della sezione "Reparto": nell'app serve solo la versione costruita (strumenti/reparto).
+        exclude("reparto-src/**")
         // Report delle revisioni editoriali: documentazione, non parte del sito.
         exclude("revisioni/**")
         // I PDF pesano ~47 MB: restano online, l'app li apre nel browser.

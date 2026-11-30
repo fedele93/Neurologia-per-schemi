@@ -6,3 +6,5 @@ __pycache__/
 pipeline/sorgenti/icd9cm_procedure.csv
 # Pagine riservate: la versione in chiaro resta solo in locale, nel repo va quella cifrata.
 *.chiaro.html
+# Sezione "Reparto": le librerie si riscaricano con "npm install" (vedi README).
+reparto-src/node_modules/
