@@ -1,4 +1,4 @@
-// Neurologia-per-schemi service worker (v9).
+// Neurologia-per-schemi service worker (v10).
 //
 // Strategia di caching — pensata per un sito di contenuti clinici dove la
 // FRESCHEZZA viene prima dell'offline:
@@ -21,7 +21,7 @@
 // aggiungi un nuovo schema HTML o un nuovo file in data/, NON devi più
 // modificare questo elenco: funzionerà in offline dopo la prima visita.
 
-const CACHE_NAME = 'neurologia-schemi-v9';
+const CACHE_NAME = 'neurologia-schemi-v10';
 const PRECACHE = [
   './',
   './index.html',
@@ -53,7 +53,9 @@ const PRECACHE = [
   './strumenti/reparto/index.html',
   './strumenti/reparto/assets/reparto.js',
   './strumenti/reparto/icon-192.png',
-  './strumenti/reparto/manifest.webmanifest'
+  './strumenti/reparto/manifest.webmanifest',
+  // Prontuario (pagina cifrata): si apre dalle consulenze, deve esserci anche senza rete.
+  './strumenti/prontuario.html'
 ];
 
 // Estensioni considerate "asset immutabili" -> cache-first.

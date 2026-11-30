@@ -4,6 +4,7 @@ import { esportaBackup, importaBackup, riepilogoDati } from './locale'
 import { salvaFile, condividiFile, puoCondividere } from './dispositivo'
 import Sdo from './sdo/Sdo'
 import Impegnative from './impegnative/Impegnative'
+import Consulenze from './consulenze/Consulenze'
 import { contaCodici } from './sdo/motore'
 import * as push from './push'
 import Foglio from './Foglio'
@@ -268,7 +269,7 @@ function Principale({ session }) {
   const [caricato, setCaricato] = useState(false)
   const [modale, setModale] = useState(null)
   // schermata a tutto schermo aperta sopra il reparto (strumenti): { tipo: 'sdo', paziente? }
-  const [vista, setVista] = useState(() => (VISTE_DA_INDIRIZZO.includes(location.hash.slice(1)) ? { tipo: location.hash.slice(1) } : null))
+  const [vista, setVista] = useState(vistaDaIndirizzo)
   const [toast, setToast] = useState(null)
   const [pacchetti, setPacchetti] = useState([])
   const [medici, setMedici] = useState([])          // profili completi (attivi e no)
@@ -648,6 +649,15 @@ function Principale({ session }) {
     }
     if (vista.tipo === 'sdo') return <VistaSdo paziente={paz} az={az} chiudi={chiudiVista} />
     if (vista.tipo === 'impegnative') return <VistaImpegnative paziente={paz} az={az} chiudi={chiudiVista} />
+    if (vista.tipo === 'consulenze' && locale) {
+      return (
+        <>
+          <Consulenze idIniziale={vista.id} daPaziente={vista.daPaziente} mostraToast={mostraToast}
+            chiudi={() => { chiudiVista(); caricaRef.current() /* un ricovero da consulenza ha aggiunto un paziente */ }} />
+          {toast && <div className={`toast ${toast.tipo || ''}`} role="status"><span>{toast.testo}</span></div>}
+        </>
+      )
+    }
   }
 
   if (io && (!io.attivo || (io.scadenza && io.scadenza < T.oggiLocale()))) {
@@ -744,7 +754,7 @@ function Principale({ session }) {
       {repId === GUARDIA ? (
         <Guardia
           reparti={reparti} letti={letti} pazienti={pazienti} attivita={attivita} profili={profili}
-          az={az} apri={setModale} caricato={caricato}
+          az={az} apri={setModale} apriVista={setVista} caricato={caricato}
           mostraFatte={mostraFatte} setMostraFatte={setMostraFatte}
         />
       ) : (
@@ -814,7 +824,12 @@ function Principale({ session }) {
 
 // ---------------------------------------------------------------- STRUMENTI
 // schermate che si possono aprire direttamente dall'indirizzo: …/reparto/index.html#sdo
-const VISTE_DA_INDIRIZZO = ['sdo', 'impegnative']
+const VISTE_DA_INDIRIZZO = ['sdo', 'impegnative', 'consulenze']
+/** #sdo, #impegnative, #consulenze oppure #consulenze/<id della consulenza aperta> */
+function vistaDaIndirizzo() {
+  const [tipo, id] = location.hash.slice(1).split('/')
+  return VISTE_DA_INDIRIZZO.includes(tipo) ? { tipo, id: id || undefined } : null
+}
 
 /** una riga: "434.91 · +2 secondarie · 1 procedura" oppure l'invito a codificare */
 function riassuntoSdo(c) {
@@ -884,6 +899,20 @@ function Strumenti({ chiudi, apriVista }) {
             <span className="grigio piccolo">Dicitura e codici del catalogo regionale Puglia, percorsi, testo da copiare.</span></div>
           <span className="freccia">›</span>
         </button>
+        {locale && (
+          <button className="riga-admin cliccabile" onClick={() => apri({ tipo: 'consulenze' })}>
+            <span className="num">🩺</span>
+            <div className="cresce"><b>Consulenze</b><br />
+              <span className="grigio piccolo">Appunti di guardia con promemoria per scenario; il testo della consulenza si compone da solo.</span></div>
+            <span className="freccia">›</span>
+          </button>
+        )}
+        <a className="riga-admin cliccabile" href="../prontuario.html">
+          <span className="num">💊</span>
+          <div className="cresce"><b>Prontuario</b><br />
+            <span className="grigio piccolo">Terapie per indicazione clinica (pagina protetta da password).</span></div>
+          <span className="freccia">›</span>
+        </a>
         <a className="riga-admin cliccabile" href="../../index.html">
           <span className="num">⌂</span>
           <div className="cresce"><b>Neurologia per schemi</b><br />
@@ -980,6 +1009,12 @@ function Letto({ letto, paziente, attivita, profili, az, apri, apriVista, eviden
               <span className="rs-nome">📝 Impegnative</span>
               {paziente.impegnative?.voci?.length > 0 && <span className="rs-valore">{paziente.impegnative.voci.length}</span>}
             </button>
+            {paziente.consulenza_id && (
+              <button type="button" className="riga-strumento stretta" aria-label="Consulenza da cui è nato il ricovero" title="Consulenza"
+                onClick={() => apriVista({ tipo: 'consulenze', id: paziente.consulenza_id, daPaziente: true })}>
+                <span className="rs-nome">🩺</span>
+              </button>
+            )}
           </div>
         )}
         <ul className="attivita">
@@ -1640,9 +1675,17 @@ function BoxConsegna({ paziente: p, compatto, onClick, profili = {} }) {
   )
 }
 
-function Guardia({ reparti, letti, pazienti, attivita, profili, az, apri, caricato, mostraFatte, setMostraFatte }) {
+function Guardia({ reparti, letti, pazienti, attivita, profili, az, apri, apriVista, caricato, mostraFatte, setMostraFatte }) {
   const [filtroRep, setFiltroRep] = useState(() => store.get('guardiaRep') || 'tutti')
   const [tutti, setTutti] = useState(false)
+
+  // quante consulenze sono ancora in corso (esistono solo nell'archivio locale)
+  const [consulenzeAperte, setConsulenzeAperte] = useState(0)
+  useEffect(() => {
+    if (!locale) return
+    supabase.from('consulenze').select('id', { count: 'exact', head: true }).eq('chiusa', false)
+      .then(({ count }) => setConsulenzeAperte(count || 0))
+  }, [])
 
   const ordRep = useMemo(() => Object.fromEntries(reparti.map((r) => [r.id, r.ordine])), [reparti])
   const nomeRep = useMemo(() => Object.fromEntries(reparti.map((r) => [r.id, r.nome])), [reparti])
@@ -1666,6 +1709,13 @@ function Guardia({ reparti, letti, pazienti, attivita, profili, az, apri, carica
 
   return (
     <>
+      {locale && (
+        <button type="button" className="riga-strumento consulenze-guardia" onClick={() => apriVista({ tipo: 'consulenze' })}>
+          <span className="rs-nome">🩺 Consulenze</span>
+          <span className="rs-valore">{consulenzeAperte > 0 ? `${consulenzeAperte} in corso` : 'Prendi appunti e componi il testo'}</span>
+          <span className="freccia">›</span>
+        </button>
+      )}
       <div className="barra-guardia">
         <span><b>{lista.length}</b> {tutti ? 'pazienti' : 'in consegna'}</span>
         {critici > 0 && <span className="rosso"><b>{critici}</b> {critici === 1 ? 'critico' : 'critici'}</span>}

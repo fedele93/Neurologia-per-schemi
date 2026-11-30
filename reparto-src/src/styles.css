@@ -527,9 +527,10 @@ a.btn { text-decoration: none; text-align: center; display: block; }
   background: var(--primary-soft); color: var(--text); border: 0; border-radius: 10px;
   padding: 8px 10px; margin: 6px 0; font: inherit; font-size: 14px; cursor: pointer;
 }
-.righe-strumenti { display: flex; gap: 6px; margin: 6px 0; }
+.righe-strumenti { display: flex; gap: 6px; margin: 6px 10px; }
 .righe-strumenti .riga-strumento { margin: 0; flex: 1 1 0; min-width: 0; }
 .righe-strumenti .riga-strumento.stretta { flex: 0 0 auto; width: auto; }
+.righe-strumenti .riga-strumento { padding: 8px; }
 .riga-strumento.stretta .rs-valore { flex: 0 0 auto; background: var(--primary); color: #fff; border-radius: 10px; padding: 0 7px; font-weight: 700; font-size: 12px; }
 .riga-strumento .rs-nome { font-weight: 700; flex: 0 0 auto; }
 .riga-strumento .rs-valore { flex: 1; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -666,3 +667,35 @@ a.riga-admin { text-decoration: none; color: inherit; }
 .impegnative .dove { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px; }
 .impegnative .dove h3 { margin: 0 0 4px; color: var(--muted); font-size: 13px; }
 .impegnative .struttura { font-size: 13px; line-height: 1.5; padding: 4px 0; }
+
+/* --- Consulenze (usa anche gli stili comuni ".sdo") --- */
+.riga-strumento.consulenze-guardia { margin: 8px 12px 0; width: calc(100% - 24px); }
+@media print { .riga-strumento, .righe-strumenti { display: none !important; } }
+.consulenze .campo { display: block; margin-bottom: 10px; }
+.consulenze .campo-nome { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+.consulenze .campo input, .consulenze .campo select, .consulenze .campo textarea {
+  width: 100%; font: inherit; font-size: 16px; padding: 10px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg); color: var(--text); min-height: 44px;
+}
+.consulenze .campo textarea { resize: vertical; line-height: 1.4; }
+.consulenze .riga-campi { display: flex; gap: 8px; }
+.consulenze .riga-campi .campo { flex: 1 1 0; min-width: 0; }
+.consulenze .riga-campi .campo.stretto { flex: 0 0 64px; }
+.consulenze .frasi { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.consulenze .frase {
+  font: inherit; font-size: 13px; text-align: left; padding: 7px 10px; border: 1px solid var(--line); border-radius: 16px;
+  background: var(--card); color: var(--text); cursor: pointer;
+}
+.consulenze .frase.usata { opacity: 0.45; }
+.consulenze .frase.tutte { border-color: var(--primary); color: var(--primary); font-weight: 700; }
+.consulenze .promemoria summary { font-weight: 700; cursor: pointer; }
+.consulenze .promemoria ul { margin: 8px 0; padding-left: 20px; font-size: 14px; line-height: 1.5; }
+.consulenze .collegamenti { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
+.consulenze .chip-link { font-size: 13px; padding: 6px 10px; border-radius: 16px; background: var(--primary-soft); color: var(--text); text-decoration: none; }
+.consulenze .testo-consulenza { font-family: inherit; font-size: 14px; }
+.consulenze .riga-consulenza {
+  display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; font: inherit; color: var(--text);
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer;
+}
+.consulenze .reparto-letti { margin-bottom: 8px; }
+.consulenze .reparto-letti h3 { margin: 6px 0 2px; }

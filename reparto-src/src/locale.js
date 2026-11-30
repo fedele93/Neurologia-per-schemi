@@ -13,7 +13,8 @@ export const CHIAVE_DB = 'neuroReparto:db'
 export const UTENTE_LOCALE = 'locale'
 const VERSIONE = 1
 const TABELLE = ['profili', 'reparti', 'letti', 'pazienti', 'attivita', 'pacchetti',
-  'impostazioni', 'richieste_accesso', 'notifiche_iscrizioni']
+  'impostazioni', 'richieste_accesso', 'notifiche_iscrizioni',
+  'consulenze'] // consulenze di guardia: esistono solo qui, non nel database online
 
 // pacchetti iniziali di esempio (gli stessi dello schema online): da adattare ai propri protocolli
 const PACCHETTI_INIZIALI = [
@@ -191,6 +192,7 @@ const PREDEFINITI = {
     data_ricovero: oggi(),
     sdo: null,          // codici della scheda di dimissione: { principale, secondarie, procedure }
     impegnative: null,  // prestazioni da richiedere: { voci: [codici numerici], quesito }
+    consulenza_id: null, // consulenza da cui è nato il ricovero, se c'è
   }),
   attivita: () => ({
     parent_id: null, urgente: false, fatta: false, creata_da: UTENTE_LOCALE, creata_il: adesso(),
@@ -201,6 +203,7 @@ const PREDEFINITI = {
   richieste_accesso: () => ({ messaggio: '', stato: 'in_attesa', creata_il: adesso(), gestita_da: null, gestita_il: null }),
   notifiche_iscrizioni: () => ({ user_id: UTENTE_LOCALE, reparti: null, creato_il: adesso() }),
   impostazioni: () => ({}),
+  consulenze: () => ({ creata_il: adesso(), aggiornata_il: adesso(), chiusa: false, paziente_id: null }),
 }
 const STATI_AMMESSI = [null, 'da_richiedere', 'da_prenotare', 'da_eseguire', 'da_scaricare']
 
