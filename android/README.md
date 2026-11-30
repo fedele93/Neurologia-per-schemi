@@ -33,6 +33,16 @@ ricompilati da AOSP.
   `app/build/generated/site/www`, escludendo `pdf/`, `pipeline/`, `sw.js`,
   `.git`, `.github` e questa cartella. Quando aggiungi uno schema o un dato,
   finisce nell'APK alla release successiva senza toccare nulla qui.
+- **File e finestre di conferma** (`FileBridge.java`): in una WebView non
+  funzionano da soli il download di un file creato dalla pagina, la scelta di
+  un file con `<input type="file">` e le finestre `confirm()`/`alert()`.
+  `FileBridge` li aggiunge: le pagine chiedono di **salvare** o
+  **condividere** un file di testo con
+  `AndroidApp.postMessage(JSON.stringify({id, azione: "salva" | "condividi", nome, mime, testo}))`
+  e ricevono l'esito su `AndroidApp.onmessage`. L'oggetto `AndroidApp` esiste
+  solo nelle pagine locali dell'app. L'app non chiede permessi di accesso
+  alla memoria: tocca solo il file che l'utente sceglie ogni volta. Lo usa la
+  sezione Reparto per i backup (`reparto-src/src/dispositivo.js`).
 - I **PDF** (47 MB) restano fuori dall'APK: un link a `pdf/…` apre la copia
   online su GitHub Pages nel browser o nel lettore PDF del telefono.
 - I link esterni (Matrix, Mastodon, GitHub, `mailto:`) si aprono nelle app di

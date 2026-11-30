@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { supabase, configurato, locale, collega, scollega, serverSalvato, INDIRIZZO_APP } from './supabase'
 import { esportaBackup, importaBackup, riepilogoDati } from './locale'
+import { salvaFile, condividiFile, puoCondividere } from './dispositivo'
 import * as push from './push'
 import Foglio from './Foglio'
 import Amministrazione from './Amministrazione'
@@ -1417,17 +1418,15 @@ function DatiLocali({ mostraToast }) {
   const file = useRef()
   const [incollato, setIncollato] = useState('')
   const r = riepilogoDati()
-  function esporta() {
+  const nomeFile = () => `neuro-reparto-backup-${T.oggiLocale()}.json`
+  async function esporta() {
     try {
-      const nome = `neuro-reparto-backup-${T.oggiLocale()}.json`
-      const url = URL.createObjectURL(new Blob([esportaBackup()], { type: 'application/json' }))
-      const a = Object.assign(document.createElement('a'), { href: url, download: nome })
-      document.body.appendChild(a)
-      a.click()
-      a.remove()
-      setTimeout(() => URL.revokeObjectURL(url), 5000)
-      mostraToast('Backup scaricato')
+      if ((await salvaFile(nomeFile(), esportaBackup())) === 'ok') mostraToast('Backup salvato')
     } catch (e) { mostraToast(e.message || String(e), null, 'errore') }
+  }
+  async function condividi() {
+    try { await condividiFile(nomeFile(), esportaBackup()) }
+    catch (e) { mostraToast(e.message || String(e), null, 'errore') }
   }
   function ripristina(testo) {
     if (!confirm('Ripristinare questo backup? I dati ora presenti su questo dispositivo verranno SOSTITUITI.')) return
@@ -1456,10 +1455,16 @@ function DatiLocali({ mostraToast }) {
         <button className="btn" onClick={esporta}>⬇ Salva backup</button>
         <button className="btn" onClick={() => file.current.click()}>⬆ Ripristina backup</button>
       </div>
-      <input ref={file} type="file" accept="application/json,.json" hidden onChange={importa} />
+      {puoCondividere && (
+        <>
+          <button className="btn largo" onClick={condividi}>📤 Condividi backup…</button>
+          <p className="grigio piccolo">Invia il file a un'altra app o a un altro telefono (Quick Share, Bluetooth, messaggi). Contiene i dati dei pazienti: mandalo solo a chi deve riceverlo.</p>
+        </>
+      )}
+      <input ref={file} type="file" hidden onChange={importa} />
       <details className="dettagli-tecnici sinistra">
         <summary>Senza file: copia e incolla il backup</summary>
-        <p>Utile nell'app Android, dove il salvataggio su file non funziona.</p>
+        <p>Alternativa di riserva, se il salvataggio su file non dovesse funzionare.</p>
         <button className="btn" onClick={copia}>Copia il backup come testo</button>
         <textarea rows={3} value={incollato} onChange={(e) => setIncollato(e.target.value)} placeholder="Incolla qui il testo di un backup…" />
         <button className="btn" disabled={!incollato.trim()} onClick={() => ripristina(incollato)}>Ripristina dal testo incollato</button>

@@ -45,6 +45,8 @@ import java.io.InputStream;
  *    GitHub c'e' una release piu' recente e propone di scaricarla.
  *  - Alla prima apertura dopo un aggiornamento, WhatsNew mostra una finestra
  *    con le novita' della versione installata.
+ *  - FileBridge permette alle pagine di salvare, condividere e scegliere file
+ *    (backup della sezione Reparto) e abilita confirm()/alert().
  */
 public class MainActivity extends AppCompatActivity {
 
@@ -117,6 +119,10 @@ public class MainActivity extends AppCompatActivity {
                 return handleNavigation(request.getUrl());
             }
         });
+
+        // Salvataggio, condivisione e scelta di file (backup), finestre confirm()/alert():
+        // vedi FileBridge. Va creato qui, in onCreate.
+        new FileBridge(this, webView, "https://" + ASSET_HOST);
 
         // Tasto "indietro": torna alla pagina precedente della WebView;
         // solo dalla home chiude l'app.

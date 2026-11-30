@@ -256,15 +256,18 @@ con le consegne, ricerca, trasferimento e dimissione.
 > **Licenza diversa dal resto del sito.** Il codice di questa sezione
 > (`reparto-src/` e `strumenti/reparto/`) è © 2026 Paolo Roberto, con la
 > collaborazione di Domenico M. Mezzapesa, tutti i diritti riservati: **non**
-> è coperto dalla licenza CC BY-NC-SA del resto del repository.
+> è coperto dalla licenza CC BY-NC-SA del resto del repository. È incluso
+> qui con il consenso dell'autore.
 
 ### Due modalità
 
 - **Locale (predefinita).** Nessun server e nessun login: i dati stanno solo
   nel browser del dispositivo (`localStorage`, chiave `neuroReparto:db`) e
   l'app funziona anche senza rete. Da ⚙︎ Impostazioni si salva e si ripristina
-  un **backup** (file JSON, oppure copia-incolla del testo: nell'app Android
-  il salvataggio su file non funziona). I dati non sono cifrati né protetti
+  un **backup** (file JSON) e lo si può inviare con **Condividi** a un'altra
+  app o a un altro telefono (Quick Share, Bluetooth…); di riserva c'è il
+  copia-incolla del testo. Nell'app Android queste funzioni passano da
+  `FileBridge.java` (vedi `android/README.md`). I dati non sono cifrati né protetti
   da password: scrivere il minimo indispensabile (es. iniziali) e tenere il
   dispositivo bloccato. Cancellare i dati del browser cancella anche questi.
 - **Online (facoltativa).** ⚙︎ Impostazioni → *Collega a un server*: si
@@ -286,6 +289,7 @@ con le consegne, ricerca, trasferimento e dimissione.
 |---|---|
 | Sorgenti (React) | `reparto-src/src/` |
 | Scelta locale/online | `reparto-src/src/supabase.js` |
+| Salvare e condividere file (browser o app Android) | `reparto-src/src/dispositivo.js` |
 | "Database" locale: imita le chiamate Supabase usate dall'app e le regole di `schema.sql` (valori predefiniti, unicità, cancellazioni a cascata, trasferimento) | `reparto-src/src/locale.js` |
 | Versione pubblicata (generata, **non modificare a mano**) | `strumenti/reparto/` |
 
