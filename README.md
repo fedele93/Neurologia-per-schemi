@@ -331,6 +331,7 @@ schermo:
 | Codici SDO | `reparto-src/src/sdo/` | riga "🏷 SDO" | `#sdo` |
 | Impegnative | `reparto-src/src/impegnative/` | pulsante "📝 Impegnative" | `#impegnative` |
 | Consulenze | `reparto-src/src/consulenze/` | 🩺 (se il ricovero nasce da una consulenza) | `#consulenze` |
+| Rubrica | `reparto-src/src/rubrica/` | — | `#rubrica` |
 | Prontuario | `strumenti/prontuario.html` (pagina cifrata, separata) | — | — |
 
 ### Consulenze di guardia
@@ -355,6 +356,29 @@ Promemoria, frasi e collegamenti stanno in un solo file di testi,
 `reparto-src/src/consulenze/modelli.js`, pensato per essere corretto a mano;
 la composizione del testo è in `consulenze/motore.js`. Le consulenze esistono
 solo nell'archivio locale (tabella `consulenze`) ed entrano nel backup.
+
+### Rubrica
+
+Numeri utili da chiamare con un tocco (☎ nel menu Strumenti). Ogni voce ha
+gruppo, nome, numero e note; si cerca per nome, gruppo o numero. Le voci si
+aggiungono una alla volta o incollando un elenco (`gruppo ; nome ; numero ;
+note`, anche copiato da un foglio di calcolo). Il pulsante 📞 compare solo sui
+numeri completi, non sugli interni di poche cifre.
+
+- In **modalità locale** la rubrica è una sola, sta nell'archivio del
+  dispositivo ed entra nel backup. I numeri non finiscono mai nel repository.
+- In **modalità online** ce n'è una per ospedale: la modifica l'amministratore
+  dell'ospedale, gli altri la leggono; l'ultima versione scaricata resta sul
+  dispositivo per l'uso senza rete.
+
+### Più ospedali (modalità online)
+
+Il backend può servire più ospedali, con tre ruoli: **super amministratore**
+(crea gli ospedali e i loro amministratori), **amministratore di ospedale**
+(utenti, reparti, letti e rubrica del proprio ospedale) e **medico**. La
+separazione dei dati è imposta dal database. Script, istruzioni di
+installazione e tabella dei permessi sono in
+[`reparto-src/supabase/LEGGIMI.md`](reparto-src/supabase/LEGGIMI.md).
 
 ### Come è fatta
 
