@@ -168,11 +168,16 @@ export function analizzaTestoLibero(sdo, testo) {
 // modificata) e il messaggio da mostrare. Se nulla cambia, "cartella" è la stessa di prima.
 export function pulisciCartella(sdo, c) {
   const x = c && typeof c === 'object' ? c : {}
-  return {
+  const pulita = {
     principale: x.principale && voceDi(sdo, 'diag', x.principale) ? x.principale : null,
     secondarie: (x.secondarie || []).filter((k) => voceDi(sdo, 'diag', k)),
     procedure: (x.procedure || []).filter((k) => voceDi(sdo, 'proc', k)),
   }
+  // ICD-10 scelto per ciascuna diagnosi: tengo solo quelli di diagnosi ancora in cartella
+  const diag = [pulita.principale].concat(pulita.secondarie)
+  const icd10 = Object.fromEntries(Object.entries(x.icd10 || {}).filter(([k, v]) => diag.indexOf(k) !== -1 && typeof v === 'string'))
+  if (Object.keys(icd10).length) pulita.icd10 = icd10
+  return pulita
 }
 export const contaCodici = (c) => (c?.principale ? 1 : 0) + (c?.secondarie?.length || 0) + (c?.procedure?.length || 0)
 
@@ -346,4 +351,109 @@ export function testoEsteso(sdo, cartella) {
 }
 export function testoCompatto(cartella) {
   return 'Dx: ' + [cartella.principale].concat(cartella.secondarie).filter(Boolean).join('; ') + ' | Proc: ' + cartella.procedure.join('; ')
+}
+
+// =====================================================================
+//  ICD-10
+//  La SDO si compila in ICD-9-CM, ma si può CERCARE in ICD-10 e vedere
+//  l'ICD-10 accanto a ogni diagnosi della cartella. Dati da data/icd10cm.json
+//  e data/icd9_a_icd10.json (vedi pipeline/parse_icd10.py): ICD-10-CM con
+//  descrizioni in inglese e corrispondenze ufficiali (GEM) riportate
+//  all'ICD-9-CM italiano. Le corrispondenze sono suggerimenti da verificare.
+// =====================================================================
+
+/** indice per la ricerca in ICD-10: ogni voce conosce i propri codici ICD-9 (voci dell'indice ICD-9) */
+export function creaIcd10(sdo, dati) {
+  const perCodice = {}
+  const indice = dati.codici.map(([c, d, i9, segnali]) => {
+    const voci9 = i9.map((k) => voceDi(sdo, 'diag', k)).filter(Boolean)
+    const v = {
+      c, d, i9: voci9,
+      approssimata: segnali.includes('a'),   // il concetto non coincide del tutto: verificare
+      combinazione: segnali.includes('k'),   // in ICD-9 servono più codici insieme
+      neuro: voci9.some((x) => x.neuro),
+      chiave: c.replace('.', '').toLowerCase(),
+      // si cerca nel codice, nella descrizione inglese e, per trovarlo anche in italiano,
+      // nelle descrizioni e nei sinonimi dei codici ICD-9 corrispondenti
+      testo: normalizza(c + ' ' + d + ' ' + voci9.map((x) => x.d + ' ' + x.s.join(' ')).join(' ')),
+    }
+    perCodice[c] = v
+    return v
+  })
+  return { meta: dati.meta, indice, perCodice }
+}
+
+/** un codice ICD-10 inizia con una lettera seguita da una cifra: "G35", "i63.9", "g4" */
+const sembraCodice10 = (q) => /^[a-z][0-9][0-9a-z.]*$/.test(q)
+
+export function cercaIcd10(icd10, query, soloNeuro = false) {
+  const q = normalizza(query).trim()
+  const tokens = q.split(/\s+/).filter(Boolean)
+  if (!tokens.length) return []
+  const eCodice = tokens.length === 1 && sembraCodice10(q)
+  const prefisso = q.replace(/\./g, '')
+  const out = []
+  for (const v of icd10.indice) {
+    if (soloNeuro && !v.neuro) continue
+    let punteggio = 0
+    if (eCodice) {
+      if (!v.chiave.startsWith(prefisso)) continue
+      punteggio = 100 - (v.chiave.length - prefisso.length)
+    } else {
+      if (!tokens.every((t) => v.testo.indexOf(t) !== -1)) continue
+      punteggio = 10
+      const dn = normalizza(v.d)
+      if (dn === q) punteggio += 40
+      else if (dn.startsWith(q)) punteggio += 15
+      if (dn.indexOf(q) !== -1) punteggio += 5
+      for (const x of v.i9) {
+        const sn = x.s.map(normalizza)
+        if (sn.some((s) => s === q)) { punteggio += 60; break }
+        if (normalizza(x.d) === q) { punteggio += 40; break }
+        if (sn.some((s) => s.indexOf(q) !== -1 || q.indexOf(s) !== -1) || normalizza(x.d).startsWith(q)) { punteggio += 20; break }
+      }
+      if (v.neuro) punteggio += 3
+      punteggio -= Math.max(0, v.d.length - 60) / 40
+      punteggio -= Math.max(0, v.chiave.length - 4)          // prima i codici più generici
+    }
+    if (!v.i9.length) punteggio -= 8                          // senza corrispondenza ICD-9: in fondo
+    out.push({ v, p: punteggio })
+  }
+  out.sort((a, b) => b.p - a.p || a.v.c.localeCompare(b.v.c))
+  return out.map((x) => x.v)
+}
+
+/**
+ * ICD-10 da mostrare accanto a una diagnosi ICD-9 della cartella.
+ * - "scelto": quello con cui la diagnosi è stata cercata (o scelto a mano), altrimenti il primo delle alternative;
+ * - "alternative": i codici ICD-10 che corrispondono a quell'ICD-9 (dal più diretto al più specifico).
+ * equivalenze = contenuto di data/icd9_a_icd10.json (può mancare: allora resta solo l'eventuale scelto).
+ */
+export function icd10Per(cartella, equivalenze, c9) {
+  const alternative = (equivalenze?.mappa?.[c9] || []).slice()
+  const memorizzato = cartella.icd10?.[c9]
+  if (memorizzato && alternative.indexOf(memorizzato) === -1) alternative.unshift(memorizzato)
+  return { scelto: memorizzato || alternative[0] || null, alternative, sceltoAMano: Boolean(memorizzato) }
+}
+/** ricorda quale ICD-10 accompagna una diagnosi ICD-9 della cartella */
+export function conIcd10(cartella, c9, c10) {
+  const icd10 = { ...(cartella.icd10 || {}) }
+  if (c10) icd10[c9] = c10; else delete icd10[c9]
+  return { ...cartella, icd10 }
+}
+
+/** testo con entrambe le classificazioni: ogni diagnosi ICD-9 seguita dal suo ICD-10 */
+export function testoDoppio(sdo, cartella, equivalenze, icd10) {
+  const riga = (c) => {
+    const v = voceDi(sdo, 'diag', c)
+    const { scelto } = icd10Per(cartella, equivalenze, c)
+    const d10 = scelto && icd10?.perCodice[scelto]?.d
+    return c + ' – ' + (v ? frase(v.d) : '?') + (scelto ? '  [ICD-10: ' + scelto + (d10 ? ' ' + d10 : '') + ']' : '')
+  }
+  const rigaProc = (c) => { const v = voceDi(sdo, 'proc', c); return c + ' – ' + (v ? frase(v.d) : '?') }
+  const parti = []
+  parti.push('DIAGNOSI PRINCIPALE: ' + (cartella.principale ? riga(cartella.principale) : '—'))
+  parti.push('DIAGNOSI SECONDARIE:' + (cartella.secondarie.length ? '\n' + cartella.secondarie.map((c, i) => '  ' + (i + 1) + '. ' + riga(c)).join('\n') : ' —'))
+  parti.push('PROCEDURE (ICD-9-CM):' + (cartella.procedure.length ? '\n' + cartella.procedure.map((c, i) => '  ' + (i === 0 ? 'P' : i) + '. ' + rigaProc(c)).join('\n') : ' —'))
+  return parti.join('\n')
 }

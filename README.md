@@ -247,6 +247,39 @@ guida di codifica della Regione Puglia e dell'azienda. Preferiti e
 `sdo:pacchetti`) e sono inclusi nel backup della sezione Reparto. I codici
 legati a un paziente restano solo sul dispositivo, come gli altri suoi dati.
 
+### ICD-10 accanto all'ICD-9
+
+La SDO si compila in ICD-9-CM, ma spesso si cerca e si ragiona in ICD-10. Per
+questo:
+
+- nella scheda **Cerca** un selettore sceglie se cercare **in ICD-9** o **in
+  ICD-10**. In ICD-10 si cerca per codice (`G35`, `I63.9`) o per termine, in
+  italiano o in inglese; ogni risultato mostra il codice **ICD-9-CM
+  corrispondente**, che è quello che entra in cartella. Le procedure si
+  cercano solo in ICD-9;
+- nella **Cartella** ogni diagnosi mostra entrambi i codici: l'ICD-9 e,
+  sotto, l'ICD-10 (quello con cui è stata cercata, altrimenti il
+  corrispondente dalle tabelle; se ce n'è più d'uno si sceglie da un menu). La
+  scelta è salvata con la cartella (campo `icd10`);
+- il testo da copiare esiste in tre forme: con ICD-9 e ICD-10, solo ICD-9 con
+  descrizioni, soli codici ICD-9.
+
+Dati: `python pipeline/parse_icd10.py` legge le sorgenti in
+`pipeline/sorgenti/icd10/` (non versionate, ~10 MB: l'elenco ufficiale
+ICD-10-CM del CDC e le *General Equivalence Mappings* di CMS, entrambe di
+pubblico dominio; le istruzioni per scaricarle sono in cima allo script) e
+scrive `data/icd10cm.json` (elenco completo con le corrispondenze, ~8 MB,
+caricato solo quando serve e non incluso nel precache) e
+`data/icd9_a_icd10.json` (ICD-9 → ICD-10, soli codici, sempre disponibile).
+
+Limiti, riportati anche nell'app: l'ICD-10-CM è la versione statunitense, con
+**descrizioni in inglese** (in Italia il riferimento è l'ICD-10-IM, che ne
+deriva e può differire in alcuni punti); le corrispondenze puntano
+all'ICD-9-CM statunitense e vengono riportate all'edizione italiana 2007
+risalendo al codice "padre" quando serve (segnate come approssimate); i
+codici ICD-10 successivi al 2018 ereditano la corrispondenza del codice più
+vicino. Sono **suggerimenti da verificare**, non una transcodifica ufficiale.
+
 ### Dati e pipeline
 
 ```

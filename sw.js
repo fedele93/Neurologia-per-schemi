@@ -1,4 +1,4 @@
-// Neurologia-per-schemi service worker (v10).
+// Neurologia-per-schemi service worker (v11).
 //
 // Strategia di caching — pensata per un sito di contenuti clinici dove la
 // FRESCHEZZA viene prima dell'offline:
@@ -21,7 +21,7 @@
 // aggiungi un nuovo schema HTML o un nuovo file in data/, NON devi più
 // modificare questo elenco: funzionerà in offline dopo la prima visita.
 
-const CACHE_NAME = 'neurologia-schemi-v10';
+const CACHE_NAME = 'neurologia-schemi-v11';
 const PRECACHE = [
   './',
   './index.html',
@@ -41,6 +41,10 @@ const PRECACHE = [
   './data/sdo_sinonimi.json',
   './data/sdo_scenari.json',
   './data/sdo_regole.json',
+  // ICD-9 → ICD-10 (soli codici, ~0,5 MB): per mostrare l'ICD-10 nella cartella SDO anche offline.
+  // NB: data/icd10cm.json (elenco completo, ~8 MB) NON è in precache per non farlo scaricare a tutti
+  // i visitatori: entra in cache la prima volta che si usa la ricerca in ICD-10.
+  './data/icd9_a_icd10.json',
   // Mermaid vendorizzato (prima da CDN): 3 versioni usate dai vari schemi,
   // così i diagrammi renderizzano anche offline e senza dipendere da jsdelivr/cdnjs.
   './vendor/mermaid/mermaid-10.min.js',

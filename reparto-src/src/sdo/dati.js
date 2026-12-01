@@ -1,6 +1,6 @@
 // Carica una sola volta i dati ICD-9-CM dalla cartella data/ del sito (gli stessi file
 // usati finora dallo strumento SDO; il service worker li tiene in cache per l'uso offline).
-import { creaSdo } from './motore'
+import { creaSdo, creaIcd10 } from './motore'
 
 // la sezione vive in strumenti/reparto/: i dati sono due cartelle più su
 const BASE_DATI = new URL('../../data/', new URL('./', location.href)).href
@@ -14,6 +14,23 @@ async function json(nome, facoltativo) {
     if (facoltativo) return null
     throw e
   }
+}
+
+// ---------- ICD-10 ----------
+let promessaEquivalenze = null
+/** ICD-9 → ICD-10 (soli codici): file piccolo, serve a mostrare l'ICD-10 nella cartella. Nullo se non disponibile. */
+export function caricaEquivalenze() {
+  if (!promessaEquivalenze) promessaEquivalenze = json('icd9_a_icd10.json', true)
+  return promessaEquivalenze
+}
+let promessaIcd10 = null
+/** elenco completo ICD-10-CM con le corrispondenze ICD-9: file grande, caricato solo quando serve */
+export function caricaIcd10(sdo) {
+  if (!promessaIcd10) {
+    promessaIcd10 = json('icd10cm.json').then((dati) => creaIcd10(sdo, dati))
+    promessaIcd10.catch(() => { promessaIcd10 = null })
+  }
+  return promessaIcd10
 }
 
 let promessa = null
