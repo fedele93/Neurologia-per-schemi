@@ -8,3 +8,5 @@ pipeline/sorgenti/icd9cm_procedure.csv
 *.chiaro.html
 # Sezione "Reparto": le librerie si riscaricano con "npm install" (vedi README).
 reparto-src/node_modules/
+# Sorgenti ICD-10 (elenco CDC e tabelle GEM di CMS, ~10 MB): si riscaricano, vedi pipeline/parse_icd10.py
+pipeline/sorgenti/icd10/

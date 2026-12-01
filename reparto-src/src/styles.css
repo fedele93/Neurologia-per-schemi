@@ -710,3 +710,16 @@ a.riga-admin { text-decoration: none; color: inherit; }
   border: 1px solid var(--line); border-radius: 23px; background: var(--card); color: var(--text); text-decoration: none; cursor: pointer;
 }
 .rubrica .chiama { background: var(--primary); border-color: var(--primary); }
+
+/* --- SDO: ricerca in ICD-9 o ICD-10, e ICD-10 accanto alle diagnosi della cartella --- */
+.sdo { --sdo-verde10: #0b7a5b; }
+@media (prefers-color-scheme: dark) { .sdo { --sdo-verde10: #5fd3b0; } }
+.sdo .classificazione { display: flex; margin-bottom: 8px; border: 2px solid var(--primary); border-radius: 10px; overflow: hidden; }
+.sdo .classificazione button { flex: 1 1 0; min-height: 42px; font: inherit; font-size: 14px; font-weight: 700; border: 0; background: var(--card); color: var(--primary); cursor: pointer; }
+.sdo .classificazione button.attivo { background: var(--primary); color: #fff; }
+.sdo .codice.icd10 { color: var(--sdo-verde10); }
+.sdo .badge.icd10 { background: color-mix(in srgb, var(--sdo-verde10) 18%, transparent); color: var(--sdo-verde10); }
+.sdo .scheda-icd10 { border-left: 4px solid var(--sdo-verde10); }
+.sdo .riga-icd10 { display: flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 13px; color: var(--muted); }
+.sdo .riga-icd10 .codice { font-size: 1em; }
+.sdo .riga-icd10 select { flex: 1 1 0; min-width: 0; font: inherit; font-size: 13px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--text); }

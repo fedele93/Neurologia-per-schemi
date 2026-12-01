@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { caricaSdo } from './dati'
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
+import { caricaSdo, caricaEquivalenze, caricaIcd10 } from './dati'
 import * as M from './motore'
 import { BottoneCopia, TestataPagina, leggiLocale, scriviLocale } from '../strumenti/comuni'
 
@@ -10,7 +10,7 @@ import { BottoneCopia, TestataPagina, leggiLocale, scriviLocale } from '../strum
 //  nella scheda di un paziente oppure nella ricerca libera.
 // =====================================================================
 
-const CHIAVE_PREF = 'sdo:preferiti', CHIAVE_PACCH = 'sdo:pacchetti'
+const CHIAVE_PREF = 'sdo:preferiti', CHIAVE_PACCH = 'sdo:pacchetti', CHIAVE_CLASSE = 'sdo:classificazione'
 const leggi = leggiLocale, scrivi = scriviLocale
 
 /**
@@ -25,6 +25,12 @@ export default function Sdo({ paziente, cartellaIniziale, salva, attivita = [], 
   const [tab, setTab] = useState(paziente && M.contaCodici(cartellaIniziale) > 0 ? 'cartella' : 'cerca')
   const [query, setQuery] = useState('')
   const [filtro, setFiltro] = useState('tutti')
+  // Classificazione con cui si CERCA: 'icd9' oppure 'icd10'. La cartella resta sempre in ICD-9-CM
+  // (è quello che va nella SDO) e mostra l'ICD-10 accanto a ogni diagnosi.
+  const [classe, setClasse] = useState(() => (leggi(CHIAVE_CLASSE, 'icd9') === 'icd10' ? 'icd10' : 'icd9'))
+  const [equivalenze, setEquivalenze] = useState(null) // ICD-9 → ICD-10, soli codici (file piccolo)
+  const [icd10, setIcd10] = useState(null)             // elenco completo ICD-10 (file grande, caricato quando serve)
+  const [erroreIcd10, setErroreIcd10] = useState(null)
   const [cartella, setCartella] = useState(M.CARTELLA_VUOTA)
   const [msg, setMsg] = useState('')
   const [preferiti, setPreferiti] = useState(() => new Set(leggi(CHIAVE_PREF, [])))
@@ -44,14 +50,32 @@ export default function Sdo({ paziente, cartellaIniziale, salva, attivita = [], 
     return () => { vivo = false }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
+  // ICD-10: le corrispondenze (piccole) subito; l'elenco completo quando si cerca in ICD-10 o si apre la cartella
+  useEffect(() => { caricaEquivalenze().then(setEquivalenze) }, [])
+  const serveIcd10 = Boolean(sdo) && (classe === 'icd10' || tab === 'cartella')
+  useEffect(() => {
+    if (!serveIcd10 || icd10) return
+    let vivo = true
+    setErroreIcd10(null)
+    caricaIcd10(sdo).then((x) => vivo && setIcd10(x)).catch((e) => vivo && setErroreIcd10(e))
+    return () => { vivo = false }
+  }, [serveIcd10, icd10, sdo])
+  function scegliClasse(c) { setClasse(c); scrivi(CHIAVE_CLASSE, c); setMsg('') }
+
   /** applica il risultato di una funzione del motore: { cartella, msg } */
   function applica(r) {
     if (r.msg) setMsg(r.msg)
     if (r.cartella !== cartella) { setCartella(r.cartella); salva(r.cartella) }
   }
+  /** come applica, ma se la diagnosi è entrata in cartella ricorda l'ICD-10 con cui è stata cercata */
+  function applicaDa10(r, c9, c10) {
+    const dentro = r.cartella.principale === c9 || r.cartella.secondarie.indexOf(c9) !== -1
+    applica(c10 && dentro ? { ...r, cartella: M.conIcd10(r.cartella, c9, c10) } : r)
+  }
   const az = {
-    principale: (c) => applica(M.impostaPrincipale(sdo, cartella, c)),
-    secondaria: (c) => applica(M.aggiungiSecondaria(sdo, cartella, c)),
+    principale: (c, da10) => applicaDa10(M.impostaPrincipale(sdo, cartella, c), c, da10),
+    secondaria: (c, da10) => applicaDa10(M.aggiungiSecondaria(sdo, cartella, c), c, da10),
+    icd10: (c9, c10) => applica({ cartella: M.conIcd10(cartella, c9, c10), msg: '' }),
     procedura: (c) => applica(M.aggiungiProcedura(sdo, cartella, c)),
     rimuovi: (tipo, c) => applica(M.rimuovi(cartella, tipo, c)),
     sposta: (tipo, c, d) => applica(M.sposta(cartella, tipo, c, d)),
@@ -70,6 +94,10 @@ export default function Sdo({ paziente, cartellaIniziale, salva, attivita = [], 
   }
 
   const trovate = useMemo(() => (sdo && query.trim() ? M.cerca(sdo, query, filtro) : []), [sdo, query, filtro])
+  // la ricerca in ICD-10 scorre 74.000 codici: la faccio su un valore "differito", così la tastiera non si impunta
+  const queryLenta = useDeferredValue(query)
+  const trovate10 = useMemo(() => (icd10 && classe === 'icd10' && queryLenta.trim() ? M.cercaIcd10(icd10, queryLenta, filtro === 'neuro') : []),
+    [icd10, classe, queryLenta, filtro])
   const testoLibero = useMemo(() => {
     if (!sdo) return []
     const q = query.trim()
@@ -120,6 +148,60 @@ export default function Sdo({ paziente, cartellaIniziale, salva, attivita = [], 
       </div>
     </div>
   )
+  /** risultato della ricerca in ICD-10: il codice ICD-10 e, sotto, i codici ICD-9-CM da mettere nella SDO */
+  const Scheda10 = ({ v }) => (
+    <div className="scheda scheda-icd10">
+      <div className="riga-cod"><span className="codice icd10">{v.c}</span>
+        <span>
+          <span className="badge icd10">ICD-10</span>
+          {v.approssimata && v.i9.length > 0 && <span className="badge v">corrispondenza approssimata</span>}
+          {v.combinazione && <span className="badge e">in ICD-9 servono più codici</span>}
+        </span>
+      </div>
+      <div className="descr">{v.d}</div>
+      {v.i9.length === 0 ? (
+        <div className="nota">Nessuna corrispondenza ICD-9-CM nelle tabelle: cerca la diagnosi in ICD-9.</div>
+      ) : (
+        <>
+          <div className="meta">{v.combinazione ? 'Codici ICD-9-CM da usare insieme:' : v.i9.length > 1 ? 'ICD-9-CM per la SDO (scegli il più adatto):' : 'ICD-9-CM per la SDO:'}</div>
+          {v.i9.map((x) => {
+            const st = M.statoInCartella(cartella, x)
+            return (
+              <div key={x.c} className="candidato">
+                <span className="codice diag">{x.c}</span>
+                <span className="testo">{M.frase(x.d)}{st && <> <span className="badge in-cartella">{st}</span></>}
+                  {!x.t && <> <span className="badge nt">serve altra cifra</span></>}</span>
+                <span className="mini">
+                  {x.t ? (
+                    <>
+                      <button disabled={x.e} onClick={() => az.principale(x.c, v.c)}>Princ.</button>
+                      <button onClick={() => az.secondaria(x.c, v.c)}>Sec.</button>
+                    </>
+                  ) : <button onClick={() => { scegliClasse('icd9'); az.sottoCodici(x.c) }}>Sotto-codici</button>}
+                </span>
+              </div>
+            )
+          })}
+        </>
+      )}
+    </div>
+  )
+  /** riga "ICD-10" sotto una diagnosi della cartella: il codice e, se ce n'è più d'uno possibile, la scelta */
+  const Riga10 = ({ c }) => {
+    const { scelto, alternative } = M.icd10Per(cartella, equivalenze, c)
+    if (!scelto) return <div className="riga-icd10"><span className="badge icd10">ICD-10</span> <span className="meta">nessuna corrispondenza nelle tabelle</span></div>
+    const descr = (k) => icd10?.perCodice[k]?.d || ''
+    return (
+      <div className="riga-icd10">
+        <span className="badge icd10">ICD-10</span>
+        {alternative.length > 1 ? (
+          <select aria-label={`ICD-10 per ${c}`} value={scelto} onChange={(e) => az.icd10(c, e.target.value)}>
+            {alternative.map((k) => <option key={k} value={k}>{k}{descr(k) ? ` – ${descr(k)}` : ''}</option>)}
+          </select>
+        ) : <span><span className="codice icd10">{scelto}</span> {descr(scelto)}</span>}
+      </div>
+    )
+  }
   const Candidato = ({ v }) => {
     const st = M.statoInCartella(cartella, v)
     return (
@@ -162,7 +244,8 @@ export default function Sdo({ paziente, cartellaIniziale, salva, attivita = [], 
     return (
       <div className="riga-cartella">
         <span className="pos">{tipo === 'principale' ? 'P' : i + 1}</span>
-        <span className="rc-testo"><span className={`codice ${tipo === 'procedura' ? 'proc' : ''}`}>{c}</span> {M.frase(v.d)}</span>
+        <span className="rc-testo"><span className={`codice ${tipo === 'procedura' ? 'proc' : ''}`}>{c}</span> {M.frase(v.d)}
+          {tipo !== 'procedura' && <Riga10 c={c} />}</span>
         <span className="rc-azioni">
           {tipo !== 'principale' && (
             <>
@@ -229,12 +312,36 @@ export default function Sdo({ paziente, cartellaIniziale, salva, attivita = [], 
               <textarea className="ricerca" rows={query.length > 40 ? 3 : 1} value={query} onChange={(e) => { setQuery(e.target.value); setMsg('') }}
                 placeholder="Cerca un termine, un codice o scrivi il caso: es. ictus ischemico con disfagia e FA"
                 autoComplete="off" autoCapitalize="off" />
+              <div className="classificazione" role="group" aria-label="Classificazione con cui cercare">
+                <button className={classe === 'icd9' ? 'attivo' : ''} onClick={() => scegliClasse('icd9')}>Cerca in ICD-9</button>
+                <button className={classe === 'icd10' ? 'attivo' : ''} onClick={() => scegliClasse('icd10')}>Cerca in ICD-10</button>
+              </div>
               <div className="filtri">
-                {[['tutti', 'Tutti'], ['diag', 'Diagnosi'], ['proc', 'Procedure'], ['neuro', 'Solo neuro']].map(([k, t]) => (
-                  <button key={k} className={filtro === k ? 'attivo' : ''} onClick={() => setFiltro(k)}>{t}</button>
+                {(classe === 'icd9' ? [['tutti', 'Tutti'], ['diag', 'Diagnosi'], ['proc', 'Procedure'], ['neuro', 'Solo neuro']]
+                  : [['tutti', 'Tutte le diagnosi'], ['neuro', 'Solo neuro']]).map(([k, t]) => (
+                  <button key={k} className={(classe === 'icd10' && filtro !== 'neuro' ? 'tutti' : filtro) === k ? 'attivo' : ''} onClick={() => setFiltro(k)}>{t}</button>
                 ))}
               </div>
-              {!query.trim() ? (
+              {classe === 'icd10' ? (
+                <>
+                  {erroreIcd10 && <div className="messaggio errore"><strong>Elenco ICD-10 non caricato.</strong><br />
+                    La prima volta serve la rete (pesa qualche MB); l'app Android lo contiene già.<br /><small>Dettaglio: {erroreIcd10.message}</small></div>}
+                  {!icd10 && !erroreIcd10 && <p className="vuoto">Caricamento dell'elenco ICD-10…</p>}
+                  {icd10 && !query.trim() && (
+                    <div className="messaggio">Scrivi un codice ICD-10 (<em>G35</em>, <em>I63.9</em>) o un termine, in italiano o in inglese
+                      (<em>sclerosi multipla</em>, <em>stroke</em>). Per ogni codice ICD-10 trovi il codice <strong>ICD-9-CM</strong> corrispondente,
+                      che è quello che entra nella cartella e nella SDO. Le procedure si cercano solo in ICD-9.
+                      <br /><span className="meta">ICD-10-CM {icd10.meta.versione?.replace('ICD-10-CM ', '')}: descrizioni in inglese; le corrispondenze sono indicative e vanno verificate.</span></div>
+                  )}
+                  {icd10 && query.trim() && (
+                    <>
+                      <div className="contatore">{trovate10.length === 0 ? 'Nessun codice ICD-10 trovato. Prova il codice, un sinonimo o il termine inglese.'
+                        : `${trovate10.length} codici ICD-10${trovate10.length > M.MAX_RISULTATI ? ` (mostrati i primi ${M.MAX_RISULTATI})` : ''}`}</div>
+                      {trovate10.slice(0, M.MAX_RISULTATI).map((v) => <Scheda10 key={v.c} v={v} />)}
+                    </>
+                  )}
+                </>
+              ) : !query.trim() ? (
                 <>
                   <div className="messaggio">Scrivi un termine (<em>disfagia</em>, <em>SLA</em>, <em>rachicentesi</em>), un codice (<em>434.9</em>)
                     o l'intero caso in una frase: lo strumento lo spezza e propone i codici per ogni parte. Poi aggiungi i codici alla{' '}
@@ -402,9 +509,12 @@ export default function Sdo({ paziente, cartellaIniziale, salva, attivita = [], 
 
               <div className="slot">
                 <h2>Testo da copiare nel gestionale</h2>
-                <div className="output">{M.testoEsteso(sdo, cartella)}</div>
-                <BottoneCopia etichetta="Copia elenco con descrizioni" testo={() => M.testoEsteso(sdo, cartella)} />
-                <BottoneCopia className="secondario" etichetta="Copia solo i codici" testo={() => M.testoCompatto(cartella)} />
+                <div className="output">{M.testoDoppio(sdo, cartella, equivalenze, icd10)}</div>
+                <BottoneCopia etichetta="Copia con ICD-9 e ICD-10" testo={() => M.testoDoppio(sdo, cartella, equivalenze, icd10)} />
+                <BottoneCopia className="secondario" etichetta="Copia solo ICD-9 con descrizioni" testo={() => M.testoEsteso(sdo, cartella)} />
+                <BottoneCopia className="secondario" etichetta="Copia solo i codici ICD-9" testo={() => M.testoCompatto(cartella)} />
+                <p className="meta">Nella SDO vanno i codici ICD-9-CM. L'ICD-10 accanto a ogni diagnosi è quello con cui l'hai cercata,
+                  oppure il corrispondente dalle tabelle (ICD-10-CM, descrizioni in inglese): è indicativo e si può cambiare.</p>
               </div>
 
               <div className="slot pacchetti">
@@ -430,6 +540,7 @@ export default function Sdo({ paziente, cartellaIniziale, salva, attivita = [], 
             della Regione Puglia e della propria azienda.<br />
             Diagnosi: {sdo.diagnosi.meta.n_codici} codici ({sdo.diagnosi.meta.versione}) · Procedure: {sdo.procedure.meta.n_codici}
             {sdo.procedure.meta.completo ? '' : ' (sottoinsieme neurologico, elenco parziale)'} · scenari e regole al {sdo.scenari.meta.aggiornato_il || '?'}
+            <br />ICD-10: elenco ICD-10-CM statunitense (descrizioni in inglese) con corrispondenze indicative verso l'ICD-9-CM; non è una transcodifica ufficiale.
           </p>
         </>
       )}
