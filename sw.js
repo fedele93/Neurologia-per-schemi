@@ -1,4 +1,4 @@
-// Neurologia-per-schemi service worker (v11).
+// Neurologia-per-schemi service worker (v12).
 //
 // Strategia di caching — pensata per un sito di contenuti clinici dove la
 // FRESCHEZZA viene prima dell'offline:
@@ -21,7 +21,7 @@
 // aggiungi un nuovo schema HTML o un nuovo file in data/, NON devi più
 // modificare questo elenco: funzionerà in offline dopo la prima visita.
 
-const CACHE_NAME = 'neurologia-schemi-v11';
+const CACHE_NAME = 'neurologia-schemi-v12';
 const PRECACHE = [
   './',
   './index.html',
@@ -50,9 +50,11 @@ const PRECACHE = [
   './vendor/mermaid/mermaid-10.min.js',
   './vendor/mermaid/mermaid-10.6.1.min.js',
   './vendor/mermaid/mermaid-11.min.js',
-  // Sezione "Reparto" (strumenti/reparto/, costruita da reparto-src/): pagina + programma,
-  // così funziona offline anche se non è mai stata aperta con la rete.
-  // NB: reparto-supabase.js (modalità online) non è in elenco: serve solo con la rete.
+  // Strumenti amministrativi (Codici SDO, Impegnative): strumenti/codici/, costruita da strumenti-src/.
+  './strumenti/codici/',
+  './strumenti/codici/index.html',
+  './strumenti/codici/assets/strumenti.js',
+  // Vecchia sezione "Reparto" (trasferita nell'app Neuro Reparto): resta finché serve a esportare i dati.
   './strumenti/reparto/',
   './strumenti/reparto/index.html',
   './strumenti/reparto/assets/reparto.js',

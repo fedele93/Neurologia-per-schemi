@@ -105,29 +105,22 @@ preceduta da `*`; lasciato vuoto, la carta è una flashcard classica.
 
 ## Strumento "Impegnative e codici prestazioni – Puglia"
 
-Lo strumento vive **dentro la sezione Reparto** (`strumenti/reparto/`, sorgenti
-in `reparto-src/src/impegnative/`); la vecchia pagina
-`strumenti/impegnative.html` è solo un rimando. Cerca nel Catalogo Regionale
+`strumenti/codici/index.html#impegnative` (sorgenti in
+`strumenti-src/src/impegnative/`; la vecchia pagina
+`strumenti/impegnative.html` è solo un rimando). Cerca nel Catalogo Regionale
 delle Prestazioni di Specialistica Ambulatoriale (Regione Puglia) la dicitura
 esatta e i codici da usare sull'impegnativa (es. "sonno" → PRIMA VISITA
 NEUROLOGICA - DISTURBI DEL SONNO, cod. 89.13.00.04 / 10244). È uno strumento
 **non ufficiale**: fanno sempre fede il catalogo regionale e il CUP.
 
 Oltre a ricerca, filtri e percorsi c'è la **lista**: le prestazioni scelte,
-con il quesito diagnostico e il testo pronto da copiare. Si apre:
-
-- **per un paziente**: pulsante "📝 Impegnative" nella sua scheda; la lista è
-  salvata con il paziente (campo `impegnative`) ed entra nel backup (solo in
-  modalità locale);
-- **in ricerca libera**: 🧰 Strumenti → Impegnative, o il link nell'indice
-  (`reparto/index.html#impegnative`); la lista resta nel `localStorage`
-  (`impegnative:lista`);
-- **da una consulenza**: "Controllo con impegnativa…" fa scegliere una
-  prestazione e ne scrive la dicitura esatta nelle indicazioni.
+con il quesito diagnostico e il testo pronto da copiare. Resta nel
+`localStorage` del browser (`impegnative:lista`); non contiene dati di
+pazienti.
 
 `impegnative/motore.js` contiene la logica (ricerca, classificazione,
-percorsi, testo) portata dallo strumento originale senza cambiarne le regole;
-`impegnative/Impegnative.jsx` è l'interfaccia.
+percorsi, testo) come funzioni senza interfaccia; `impegnative/Impegnative.jsx`
+è l'interfaccia.
 
 ### Rigenerare il catalogo quando la Regione lo aggiorna
 
@@ -212,24 +205,14 @@ chiave di localStorage come terzo e quarto argomento).
 
 ## Strumento "Codici SDO – ICD-9-CM per la neurologia"
 
-Lo strumento vive **dentro la sezione Reparto** (`strumenti/reparto/`,
-sorgenti in `reparto-src/src/sdo/`); la vecchia pagina `strumenti/sdo.html`
-è solo un rimando. Si apre in due modi:
-
-- **per un paziente**: riga "🏷 SDO" nella scheda del paziente. La cartella
-  dei codici è salvata con il paziente (campo `sdo`), entra nel backup e,
-  nella scheda "Cartella", il riquadro *Dalle attività svolte* propone le
-  procedure che corrispondono alle attività spuntate (es. "Rachicentesi" →
-  03.31). Sono proposte da confermare, mai aggiunte da sole. Disponibile
-  solo in modalità locale (il database online non ha questo campo);
-- **ricerca libera**: 🧰 Strumenti → Codici SDO, o il link nell'indice
-  (`reparto/index.html#sdo`). Nessun paziente: la cartella resta nel
-  `localStorage` (chiave `sdo:cartella`, la stessa di prima).
+`strumenti/codici/index.html#sdo` (sorgenti in `strumenti-src/src/sdo/`; la
+vecchia pagina `strumenti/sdo.html` è solo un rimando). Qui lavora in
+**ricerca libera**: nessun paziente, la cartella dei codici in compilazione
+resta nel `localStorage` (chiave `sdo:cartella`).
 
 Com'è diviso il codice: `sdo/motore.js` contiene la logica (ricerca, cartella,
-controlli) come funzioni senza interfaccia, portate dallo strumento originale
-senza cambiarne le regole; `sdo/Sdo.jsx` è l'interfaccia; `sdo/dati.js`
-carica i JSON di `data/`.
+controlli) come funzioni senza interfaccia; `sdo/Sdo.jsx` è l'interfaccia;
+`sdo/dati.js` carica i JSON di `data/`.
 
 Aiuta a compilare la parte clinica della Scheda di
 Dimissione Ospedaliera: cerca i codici ICD-9-CM 2007 (diagnosi e procedure)
@@ -241,11 +224,10 @@ una checklist di secondarie (con l'indicazione CC) e procedure; tiene una
 (codice non terminale, codici E/V in principale, sintomo in principale,
 coppie incompatibili, codici di manifestazione senza la causa, ordine
 sbagliato, suggerimenti); produce il testo da copiare nel gestionale. Lo
-strumento è **non ufficiale**: fanno fede il manuale ministeriale e le linee
-guida di codifica della Regione Puglia e dell'azienda. Preferiti e
-"pacchetti" restano nel `localStorage` del dispositivo (`sdo:preferiti`,
-`sdo:pacchetti`) e sono inclusi nel backup della sezione Reparto. I codici
-legati a un paziente restano solo sul dispositivo, come gli altri suoi dati.
+strumento è **non ufficiale** e in questo sito **non tratta dati del
+paziente**: fanno fede il manuale ministeriale e le linee guida di codifica
+della Regione Puglia e dell'azienda. Preferiti e "pacchetti" restano nel
+`localStorage` del dispositivo (`sdo:preferiti`, `sdo:pacchetti`).
 
 ### ICD-10 accanto all'ICD-9
 
@@ -315,148 +297,58 @@ la scrittura. Il report è in `pipeline/report_icd9.txt`.
 Ogni modifica ai file curati va seguita da `python pipeline/parse_icd9.py`.
 
 
-## Sezione "Reparto" (letti, attività, consegne per la guardia)
+## Gli strumenti amministrativi: come sono fatti
 
-`strumenti/reparto/` è l'app **Neuro Reparto** (progetto
-[MoNeuro](https://github.com/fedele93/MoNeuro)) portata dentro questo sito:
-reparti e letti configurabili, pazienti, attività e sotto-attività da
-spuntare, stati degli esami (da richiedere / prenotare / eseguire /
-scaricare), pacchetti di attività, scadenze e ripetizioni, scheda 🌙 Guardia
-con le consegne, ricerca, trasferimento e dimissione.
-
-> **Licenza diversa dal resto del sito.** Il codice di questa sezione
-> (`reparto-src/` e `strumenti/reparto/`) è © 2026 Paolo Roberto, con la
-> collaborazione di Domenico M. Mezzapesa, tutti i diritti riservati: **non**
-> è coperto dalla licenza CC BY-NC-SA del resto del repository. È incluso
-> qui con il consenso dell'autore.
-
-### Due modalità
-
-- **Locale (predefinita).** Nessun server e nessun login: i dati stanno solo
-  nel browser del dispositivo (`localStorage`, chiave `neuroReparto:db`) e
-  l'app funziona anche senza rete. Da ⚙︎ Impostazioni si salva e si ripristina
-  un **backup** (file JSON) e lo si può inviare con **Condividi** a un'altra
-  app o a un altro telefono (Quick Share, Bluetooth…); di riserva c'è il
-  copia-incolla del testo. Nell'app Android queste funzioni passano da
-  `FileBridge.java` (vedi `android/README.md`). I dati non sono cifrati né protetti
-  da password: scrivere il minimo indispensabile (es. iniziali) e tenere il
-  dispositivo bloccato. Cancellare i dati del browser cancella anche questi.
-- **Online (facoltativa).** ⚙︎ Impostazioni → *Collega a un server*: si
-  inseriscono indirizzo e chiave **pubblica** (publishable/anon) di un
-  progetto Supabase preparato come descritto nel README di MoNeuro
-  (`supabase/schema.sql`, funzioni `admin` e `notifica`). Da quel momento
-  l'app si comporta come l'originale: login personale, dati condivisi in
-  tempo reale, notifiche. Indirizzo e chiave restano sul dispositivo (non nel
-  repository). I dati locali **non** vengono caricati sul server: restano sul
-  dispositivo e ricompaiono scollegando il server. Su Supabase va aggiunto
-  l'indirizzo della sezione
-  (`https://fedele93.github.io/Neurologia-per-schemi/strumenti/reparto/`) in
-  *Authentication → URL Configuration → Redirect URLs*. Prima di usarla con
-  pazienti reali valgono le avvertenze GDPR del README di MoNeuro.
-
-### Strumenti dentro il Reparto
-
-Dal pulsante 🧰 in alto (e dalla scheda del paziente) si aprono, a tutto
-schermo:
-
-| Strumento | Sorgenti | Per paziente | Indirizzo diretto |
-|---|---|---|---|
-| Codici SDO | `reparto-src/src/sdo/` | riga "🏷 SDO" | `#sdo` |
-| Impegnative | `reparto-src/src/impegnative/` | pulsante "📝 Impegnative" | `#impegnative` |
-| Consulenze | `reparto-src/src/consulenze/` | 🩺 (se il ricovero nasce da una consulenza) | `#consulenze` |
-| Rubrica | `reparto-src/src/rubrica/` | — | `#rubrica` |
-| Prontuario | `strumenti/prontuario.html` (pagina cifrata, separata) | — | — |
-
-### Consulenze di guardia
-
-Dalla scheda 🌙 Guardia o da 🧰 Strumenti. Una consulenza è un modulo di
-appunti (sigla, età, richiedente, quesito, allergie, APR, terapia, storia,
-EON, esami, conclusione diagnostica, indicazioni) da cui il **testo della
-consulenza** si compone da solo, in un unico paragrafo da copiare nel
-gestionale. Il testo non contiene né nome né sigla.
-
-- **Tipo di consulenza**: mostra un promemoria di cosa chiedere e guardare e i
-  collegamenti alle schede del **prontuario** (`prontuario.html#id`) e agli
-  schemi del sito. Tornando indietro si riapre la stessa consulenza
-  (l'indirizzo diventa `#consulenze/<id>`).
-- **Frasi rapide** per l'EON normale e per le chiusure ricorrenti.
-- **Controllo con impegnativa…**: scelta della prestazione dal catalogo.
-- **Ricovera in un letto…**: crea il paziente nel letto scelto (nome = sigla,
-  nota = conclusione diagnostica, allergie se presenti); dalla sua scheda il
-  pulsante 🩺 riapre la consulenza.
-
-Promemoria, frasi e collegamenti stanno in un solo file di testi,
-`reparto-src/src/consulenze/modelli.js`, pensato per essere corretto a mano;
-la composizione del testo è in `consulenze/motore.js`. Le consulenze esistono
-solo nell'archivio locale (tabella `consulenze`) ed entrano nel backup.
-
-### Rubrica
-
-Numeri utili da chiamare con un tocco (☎ nel menu Strumenti). Ogni voce ha
-gruppo, nome, numero e note; si cerca per nome, gruppo o numero. Le voci si
-aggiungono una alla volta o incollando un elenco (`gruppo ; nome ; numero ;
-note`, anche copiato da un foglio di calcolo). Il pulsante 📞 compare solo sui
-numeri completi, non sugli interni di poche cifre.
-
-- In **modalità locale** la rubrica è una sola, sta nell'archivio del
-  dispositivo ed entra nel backup. I numeri non finiscono mai nel repository.
-- In **modalità online** ce n'è una per ospedale: la modifica l'amministratore
-  dell'ospedale, gli altri la leggono; l'ultima versione scaricata resta sul
-  dispositivo per l'uso senza rete.
-
-### Più ospedali (modalità online)
-
-Il backend può servire più ospedali, con tre ruoli: **super amministratore**
-(crea gli ospedali e i loro amministratori), **amministratore di ospedale**
-(utenti, reparti, letti e rubrica del proprio ospedale) e **medico**. La
-separazione dei dati è imposta dal database. Script, istruzioni di
-installazione e tabella dei permessi sono in
-[`reparto-src/supabase/LEGGIMI.md`](reparto-src/supabase/LEGGIMI.md).
-
-### Riuso da parte dell'app "Neuro Reparto"
-
-L'app [Neuro Reparto](https://github.com/fedele93/MoNeuro) (repository MoNeuro)
-riusa **tali e quali** Codici SDO e Impegnative: a ogni sua costruzione copia da
-qui `reparto-src/src/{sdo,impegnative,strumenti}`, i file di `data/` e
-`strumenti/prontuario.html`. Questo repository resta quindi l'unica fonte di
-quei pezzi. Due accorgimenti lo rendono possibile:
-
-- gli stili dei due strumenti stanno in un file a parte,
-  `reparto-src/src/strumenti/strumenti.css`;
-- la cartella dei dati è configurabile con la variabile `VITE_DATI` (qui vale
-  il predefinito `../../data/`).
-
-Attenzione quindi a non rinominare o spostare quelle cartelle senza aggiornare
-`scripts/prendi-strumenti.mjs` nell'altro repository.
-
-### Come è fatta
+Codici SDO e Impegnative sono una piccola applicazione (React + Vite) nella
+cartella `strumenti-src/`, pubblicata già costruita in `strumenti/codici/`:
 
 | Cosa | Dove |
 |---|---|
-| Sorgenti (React) | `reparto-src/src/` |
-| Scelta locale/online | `reparto-src/src/supabase.js` |
-| Salvare e condividere file (browser o app Android) | `reparto-src/src/dispositivo.js` |
-| "Database" locale: imita le chiamate Supabase usate dall'app e le regole di `schema.sql` (valori predefiniti, unicità, cancellazioni a cascata, trasferimento) | `reparto-src/src/locale.js` |
-| Versione pubblicata (generata, **non modificare a mano**) | `strumenti/reparto/` |
-
-Il resto del codice (`App.jsx`, `Amministrazione.jsx`…) è quello di MoNeuro e
-chiama sempre `supabase.from(...)`: in modalità locale dietro c'è
-`locale.js`, in modalità online il vero client Supabase. Per questo le due
-modalità hanno le stesse funzioni.
+| Sorgenti | `strumenti-src/src/` (`sdo/`, `impegnative/`, `strumenti/` per i pezzi e gli stili comuni, `main.jsx`, `base.css`) |
+| Dati | `data/*.json` (prodotti dagli script di `pipeline/`) |
+| Versione pubblicata (generata, **non modificare a mano**) | `strumenti/codici/` |
 
 ### Modificare e ripubblicare
 
 GitHub Pages serve i file così come sono nel repository, quindi dopo ogni
-modifica ai sorgenti va rigenerata la cartella `strumenti/reparto/` (serve
+modifica ai sorgenti va rigenerata la cartella `strumenti/codici/` (serve
 Node.js 20 o successivo):
 
 ```
-cd reparto-src
+cd strumenti-src
 npm install        # solo la prima volta
 npm run dev        # prova in locale su http://localhost:5173
-npm run build      # rigenera ../strumenti/reparto/
+npm run build      # rigenera ../strumenti/codici/
 ```
 
-poi si fa commit sia di `reparto-src/` sia di `strumenti/reparto/`. I file
-generati hanno nomi fissi (`assets/reparto.js`), elencati nel precache di
-`sw.js`: così la sezione funziona offline anche senza averla mai aperta.
+poi si fa commit sia di `strumenti-src/` sia di `strumenti/codici/`. Il file
+generato ha un nome fisso (`assets/strumenti.js`), elencato nel precache di
+`sw.js`: così gli strumenti funzionano offline anche senza averli mai aperti.
+Se cambiano solo i dati (`data/*.json`) non serve ricostruire nulla.
+
+### Riuso da parte dell'app "Neuro Reparto"
+
+L'app [Neuro Reparto](https://github.com/fedele93/MoNeuro) (repository
+MoNeuro: letti, attività, consegne, consulenze, rubrica) riusa **tali e
+quali** questi strumenti, legandoli ai pazienti: a ogni sua costruzione copia
+da qui `strumenti-src/src/{sdo,impegnative,strumenti}`, i file di `data/` e
+`strumenti/prontuario.html`. Questo repository resta l'unica fonte di quei
+pezzi; una correzione fatta qui arriva là alla pubblicazione successiva.
+
+- Gli stili dei due strumenti stanno in `strumenti-src/src/strumenti/strumenti.css`
+  e usano i colori di base dell'app che li ospita.
+- La cartella dei dati è configurabile con `VITE_DATI` (qui vale il
+  predefinito `../../data/`).
+- I componenti accettano un paziente e una funzione di salvataggio: qui non
+  vengono passati (ricerca libera), nell'app sì.
+
+Attenzione a non rinominare o spostare quelle cartelle senza aggiornare
+`scripts/prendi-strumenti.mjs` nell'altro repository.
+
+### La vecchia sezione "Reparto"
+
+Per un breve periodo l'app di reparto è stata una sezione di questo sito
+(`strumenti/reparto/`). Ora vive solo nel repository MoNeuro. La cartella
+`strumenti/reparto/` contiene l'ultima versione costruita, **non più
+aggiornata**, con un avviso che invita a esportare i dati (⚙︎ → Salva backup)
+e a ripristinarli nella nuova app: verrà rimossa.
