@@ -2,8 +2,9 @@
 // usati finora dallo strumento SDO; il service worker li tiene in cache per l'uso offline).
 import { creaSdo, creaIcd10 } from './motore'
 
-// la sezione vive in strumenti/reparto/: i dati sono due cartelle più su
-const BASE_DATI = new URL('../../data/', new URL('./', location.href)).href
+// Dove sono i dati: di norma due cartelle sopra la pagina (sito: strumenti/reparto/ → data/).
+// Un'app che riusa questi strumenti altrove indica la propria cartella con VITE_DATI (es. "./data/").
+const BASE_DATI = new URL(import.meta.env.VITE_DATI || '../../data/', new URL('./', location.href)).href
 
 async function json(nome, facoltativo) {
   try {
