@@ -413,6 +413,22 @@ separazione dei dati è imposta dal database. Script, istruzioni di
 installazione e tabella dei permessi sono in
 [`reparto-src/supabase/LEGGIMI.md`](reparto-src/supabase/LEGGIMI.md).
 
+### Riuso da parte dell'app "Neuro Reparto"
+
+L'app [Neuro Reparto](https://github.com/fedele93/MoNeuro) (repository MoNeuro)
+riusa **tali e quali** Codici SDO e Impegnative: a ogni sua costruzione copia da
+qui `reparto-src/src/{sdo,impegnative,strumenti}`, i file di `data/` e
+`strumenti/prontuario.html`. Questo repository resta quindi l'unica fonte di
+quei pezzi. Due accorgimenti lo rendono possibile:
+
+- gli stili dei due strumenti stanno in un file a parte,
+  `reparto-src/src/strumenti/strumenti.css`;
+- la cartella dei dati è configurabile con la variabile `VITE_DATI` (qui vale
+  il predefinito `../../data/`).
+
+Attenzione quindi a non rinominare o spostare quelle cartelle senza aggiornare
+`scripts/prendi-strumenti.mjs` nell'altro repository.
+
 ### Come è fatta
 
 | Cosa | Dove |

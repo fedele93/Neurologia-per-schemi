@@ -4,7 +4,10 @@ import App from './App.jsx'
 import { avvia, locale, scollega } from './supabase'
 // gli stili viaggiano dentro il file JavaScript: così la pagina è fatta di soli due file
 // (index.html + reparto.js) e si aggiorna tutta insieme, senza restare con stili vecchi in cache
-import stili from './styles.css?inline'
+import stiliApp from './styles.css?inline'
+import stiliStrumenti from './strumenti/strumenti.css?inline'
+
+const stili = stiliApp + stiliStrumenti
 
 const foglio = document.createElement('style')
 foglio.textContent = stili

@@ -2,7 +2,9 @@
 // (gli stessi usati finora dallo strumento Impegnative; il service worker li tiene in cache).
 import { creaImp } from './motore'
 
-const BASE_DATI = new URL('../../data/', new URL('./', location.href)).href
+// Dove sono i dati: di norma due cartelle sopra la pagina (sito: strumenti/reparto/ → data/).
+// Un'app che riusa questi strumenti altrove indica la propria cartella con VITE_DATI (es. "./data/").
+const BASE_DATI = new URL(import.meta.env.VITE_DATI || '../../data/', new URL('./', location.href)).href
 
 async function json(nome, facoltativo) {
   try {
