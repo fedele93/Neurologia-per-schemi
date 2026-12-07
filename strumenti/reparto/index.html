@@ -1,30 +1,98 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="it">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#1f5fa8" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="Neuro" />
-    <meta name="robots" content="noindex, nofollow" />
-    <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="icon" href="./icon-192.png" />
-    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-    <title>Neuro Reparto – Neurologia per schemi</title>
-    <script type="module" crossorigin src="./assets/reparto.js"></script>
-  </head>
-  <body>
-    <!-- La sezione Reparto si è trasferita nell'app "Neuro Reparto" (repository MoNeuro).
-         Questa copia non viene più aggiornata e verrà rimossa: resta per esportare i dati. -->
-    <div style="background:#fff3cd;color:#664d03;border-bottom:1px solid #ffe69c;padding:10px 14px;font:14px/1.45 -apple-system,'Segoe UI',Roboto,Arial,sans-serif">
-      <b>Questa sezione si è trasferita nell'app Neuro Reparto.</b>
-      Qui non viene più aggiornata e sarà rimossa. Per portare i tuoi dati nella nuova app:
-      ⚙︎ Impostazioni → <b>Salva backup</b> (o Condividi backup), poi nella nuova app ⚙︎ → <b>Ripristina backup</b>.
-      <a href="https://github.com/fedele93/MoNeuro/releases/latest" style="color:#664d03;font-weight:700">Scarica Neuro Reparto</a> ·
-      <a href="../../index.html" style="color:#664d03;font-weight:700">Torna a Neurologia per schemi</a>
-    </div>
-    <div id="root"></div>
-  </body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Reparto – trasferito nell'app Neuro Reparto</title>
+<!-- La sezione "Reparto" non fa più parte di questo sito: l'app vive nel repository MoNeuro
+     (Neuro Reparto). Questa pagina resta per chi arriva da un vecchio collegamento e, se nel
+     browser sono rimasti dati inseriti nella vecchia sezione, permette di scaricarli (nel formato
+     di backup che la nuova app sa ripristinare) e di cancellarli. Nessun dato lascia il dispositivo. -->
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.5 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; padding: 24px 16px; max-width: 640px; margin-inline: auto; }
+  h1 { font-size: 1.3em; }
+  a { color: #0066cc; font-weight: bold; }
+  .riquadro { border: 1px solid #8884; border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+  button { font: inherit; padding: 10px 14px; border-radius: 10px; border: 1px solid #0066cc; background: #0066cc; color: #fff; margin: 6px 6px 0 0; cursor: pointer; }
+  button.pericolo { background: transparent; color: #c62828; border-color: #c62828; }
+  .piccolo { font-size: .88em; opacity: .8; }
+  #esito { font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>La sezione Reparto si è trasferita</h1>
+<p>La gestione del reparto (letti, attività, consegne, consulenze, rubrica) non fa più parte di
+  <em>Neurologia per schemi</em>: ora è un'app a sé, <strong>Neuro Reparto</strong>.</p>
+<p><a href="https://github.com/fedele93/MoNeuro/releases/latest">Scarica Neuro Reparto (Android)</a><br>
+   <a href="https://fedele93.github.io/MoNeuro/">Apri la versione web</a></p>
+<p>Qui restano i <a href="../codici/index.html#sdo">Codici SDO</a> e le
+   <a href="../codici/index.html#impegnative">Impegnative</a>, in ricerca libera.</p>
+
+<div class="riquadro" id="dati" hidden>
+  <strong>Su questo dispositivo ci sono ancora dati della vecchia sezione.</strong>
+  <p id="quanti" class="piccolo"></p>
+  <p>Puoi scaricarli come backup e ripristinarli nella nuova app (⚙︎ Impostazioni → Ripristina backup),
+     poi cancellarli da qui.</p>
+  <button id="scarica">Scarica il backup</button>
+  <button id="copia">Copia il backup come testo</button>
+  <button id="cancella" class="pericolo">Cancella i dati da questo dispositivo</button>
+  <p id="esito" role="status"></p>
+</div>
+
+<p><a href="../../index.html">← Torna a Neurologia per schemi</a></p>
+
+<script>
+"use strict";
+(function () {
+  var CHIAVE = "neuroReparto:db";
+  var ALTRE = ["neuroReparto:server"];   // impostazioni della vecchia sezione, da togliere insieme ai dati
+  var grezzo = null;
+  try { grezzo = localStorage.getItem(CHIAVE); } catch (e) { /* archivio non accessibile */ }
+  if (!grezzo) return;
+  var dati;
+  try { dati = JSON.parse(grezzo); } catch (e) { return; }
+  var pazienti = (dati.pazienti || []).length, attivita = (dati.attivita || []).length,
+      consulenze = (dati.consulenze || []).length, rubrica = (dati.rubrica || []).length;
+  if (!pazienti && !attivita && !consulenze && !rubrica) return;   // archivio mai usato: niente da mostrare
+
+  document.getElementById("dati").hidden = false;
+  document.getElementById("quanti").textContent =
+    pazienti + " pazienti, " + attivita + " attività, " + consulenze + " consulenze, " + rubrica + " voci di rubrica.";
+  var esito = function (t) { document.getElementById("esito").textContent = t; };
+
+  // stesso formato del backup dell'app: { app, esportato_il, dati }
+  function backup() { return JSON.stringify({ app: "neuro-reparto", esportato_il: new Date().toISOString(), dati: dati }, null, 1); }
+  var nome = "neuro-reparto-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+
+  document.getElementById("scarica").onclick = function () {
+    var testo = backup();
+    // nell'app Android il download normale non funziona: si passa dal ponte dell'app (FileBridge)
+    if (window.AndroidApp && window.AndroidApp.postMessage) {
+      window.AndroidApp.onmessage = function (e) {
+        try { var r = JSON.parse(e.data); esito(r.esito === "ok" ? "Backup salvato." : r.esito === "annullato" ? "" : "Salvataggio non riuscito."); } catch (x) { /* ignora */ }
+      };
+      window.AndroidApp.postMessage(JSON.stringify({ id: "1", azione: "salva", nome: nome, mime: "application/json", testo: testo }));
+      return;
+    }
+    var url = URL.createObjectURL(new Blob([testo], { type: "application/json" }));
+    var a = document.createElement("a"); a.href = url; a.download = nome;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+    esito("Backup scaricato.");
+  };
+  document.getElementById("copia").onclick = function () {
+    navigator.clipboard.writeText(backup()).then(function () { esito("Backup copiato: incollalo in una nota, poi nella nuova app usa “Ripristina dal testo incollato”."); },
+      function () { esito("Copia non riuscita su questo dispositivo."); });
+  };
+  document.getElementById("cancella").onclick = function () {
+    if (!confirm("Cancellare da questo dispositivo tutti i dati della vecchia sezione Reparto? Non si può annullare: scarica prima il backup.")) return;
+    try { localStorage.removeItem(CHIAVE); ALTRE.forEach(function (k) { localStorage.removeItem(k); }); } catch (e) { /* ignora */ }
+    document.getElementById("dati").hidden = true;
+    alert("Dati cancellati da questo dispositivo.");
+  };
+})();
+</script>
+</body>
 </html>

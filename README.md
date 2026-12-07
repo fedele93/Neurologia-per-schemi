@@ -348,7 +348,8 @@ Attenzione a non rinominare o spostare quelle cartelle senza aggiornare
 ### La vecchia sezione "Reparto"
 
 Per un breve periodo l'app di reparto è stata una sezione di questo sito
-(`strumenti/reparto/`). Ora vive solo nel repository MoNeuro. La cartella
-`strumenti/reparto/` contiene l'ultima versione costruita, **non più
-aggiornata**, con un avviso che invita a esportare i dati (⚙︎ → Salva backup)
-e a ripristinarli nella nuova app: verrà rimossa.
+(`strumenti/reparto/`). Ora vive solo nel repository MoNeuro. In
+`strumenti/reparto/index.html` resta una pagina di cortesia: spiega dove si è
+trasferita e, se nel browser sono rimasti dati inseriti allora, permette di
+scaricarli come backup (nel formato che la nuova app ripristina) e di
+cancellarli dal dispositivo.

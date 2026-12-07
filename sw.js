@@ -1,4 +1,4 @@
-// Neurologia-per-schemi service worker (v12).
+// Neurologia-per-schemi service worker (v13).
 //
 // Strategia di caching — pensata per un sito di contenuti clinici dove la
 // FRESCHEZZA viene prima dell'offline:
@@ -21,7 +21,7 @@
 // aggiungi un nuovo schema HTML o un nuovo file in data/, NON devi più
 // modificare questo elenco: funzionerà in offline dopo la prima visita.
 
-const CACHE_NAME = 'neurologia-schemi-v12';
+const CACHE_NAME = 'neurologia-schemi-v13';
 const PRECACHE = [
   './',
   './index.html',
@@ -54,12 +54,6 @@ const PRECACHE = [
   './strumenti/codici/',
   './strumenti/codici/index.html',
   './strumenti/codici/assets/strumenti.js',
-  // Vecchia sezione "Reparto" (trasferita nell'app Neuro Reparto): resta finché serve a esportare i dati.
-  './strumenti/reparto/',
-  './strumenti/reparto/index.html',
-  './strumenti/reparto/assets/reparto.js',
-  './strumenti/reparto/icon-192.png',
-  './strumenti/reparto/manifest.webmanifest',
   // Prontuario (pagina cifrata): si apre dalle consulenze, deve esserci anche senza rete.
   './strumenti/prontuario.html'
 ];
