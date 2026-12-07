@@ -3,9 +3,15 @@ import react from '@vitejs/plugin-react'
 import fs from 'node:fs'
 import path from 'node:path'
 
-// Solo per "npm run dev": gli strumenti leggono i dati da ../../data/ rispetto alla
-// pagina pubblicata (strumenti/reparto/). In sviluppo quella cartella non esiste,
-// quindi servo qui i file della cartella data/ del sito all'indirizzo /data/.
+// Gli strumenti "Codici SDO" e "Impegnative" vengono costruiti dentro il sito statico,
+// in strumenti/codici/.
+// - base './' : percorsi relativi, quindi funziona su GitHub Pages, nell'app Android
+//   (file locali) e in qualunque sottocartella.
+// - nome del file fisso (assets/strumenti.js): il service worker del sito lo tiene in
+//   cache per l'uso offline senza cambiare elenco a ogni costruzione.
+
+// Solo per "npm run dev": gli strumenti leggono i dati da ../../data/ rispetto alla pagina
+// pubblicata. In sviluppo quella cartella non esiste: servo qui data/ all'indirizzo /data/.
 const datiDelSito = {
   name: 'dati-del-sito',
   configureServer(server) {
@@ -18,22 +24,17 @@ const datiDelSito = {
   },
 }
 
-// La sezione "Reparto" viene costruita dentro il sito statico, in strumenti/reparto/.
-// - base './' : tutti i percorsi sono relativi, quindi funziona su GitHub Pages,
-//   nell'app Android (file locali) e in qualunque sottocartella.
-// - nomi dei file fissi (reparto.js): il service worker del sito può tenerli in
-//   cache per l'uso offline senza dover cambiare elenco a ogni build.
 export default defineConfig({
   base: './',
   plugins: [react(), datiDelSito],
   server: { host: true },
   build: {
-    outDir: '../strumenti/reparto',
+    outDir: '../strumenti/codici',
     emptyOutDir: true,
     rollupOptions: {
       output: {
-        entryFileNames: 'assets/reparto.js',
-        chunkFileNames: 'assets/reparto-supabase.js',
+        entryFileNames: 'assets/strumenti.js',
+        chunkFileNames: 'assets/strumenti-[name].js',
         assetFileNames: 'assets/[name][extname]',
       },
     },
