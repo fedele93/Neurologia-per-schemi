@@ -103,6 +103,26 @@ indovinata non viene rinviata di 4 giorni. Il progresso è in
 aggiunta il campo "Opzioni" accetta una riga per opzione, con la corretta
 preceduta da `*`; lasciato vuoto, la carta è una flashcard classica.
 
+## Pagina "Psicofarmaci in neurologia"
+
+`Schemi1/psicofarmaci.html` è lo schema di scelta di antidepressivi e
+antipsicotici nel paziente neurologico (scelta rapida, schede dei singoli
+farmaci, agitazione acuta, demenza e Parkinson, interazioni). È la **fonte
+unica** per dosi e prescrizioni di questi farmaci: le altre pagine (demenze,
+dolore neuropatico, Parkinson) vi rimandano con un link invece di ripetere i
+dati.
+
+- Ogni farmaco è un blocco `<details class="card" id="...">`: il link
+  `psicofarmaci.html#clozapina` apre direttamente quella scheda.
+- Le righe di prescrizione sono `<li class="rx">`: lo script in fondo alla
+  pagina aggiunge a ciascuna il pulsante "Copia".
+- Il campo di ricerca filtra le righe della "Scelta rapida" e le schede.
+- `Schemi1/psicofarmaci_fonti.html` è la traccia della revisione: ogni
+  affermazione dello schema originale con l'esito del confronto con le fonti
+  (UpToDate, RCP). Non è nell'indice: vi si arriva dalla sezione "Fonti".
+
+Le pagine si modificano a mano, come gli altri schemi.
+
 ## Strumento "Impegnative e codici prestazioni – Puglia"
 
 `strumenti/codici/index.html#impegnative` (sorgenti in

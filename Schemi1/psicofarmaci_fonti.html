@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Psicofarmaci in neurologia – verifica sulle fonti</title>
+<meta name="theme-color" content="#1B365D">
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5f8,#11131a);--card:light-dark(#fff,#1a1d27);--ink:light-dark(#1a1c22,#e8e9ef);
+--mute:light-dark(#5b6070,#a2a7b8);--line:light-dark(#dcdfe8,#2e3242);--acc:light-dark(#1b365d,#9db9e8);
+--accbg:light-dark(#e8eef8,#1f2a40);--warn:light-dark(#9a3412,#fdba74);--warnbg:light-dark(#fff4e8,#33241a);
+--rx:light-dark(#14532d,#86efac);--rxbg:light-dark(#edf8f0,#16271d);--head:light-dark(#eef0f5,#222636)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 48px}
+header.top{padding:22px 0 6px}
+h1{font-size:1.7rem;line-height:1.2;margin:0 0 6px;color:var(--acc);letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 12px;font-size:.95rem}
+.avviso{background:var(--warnbg);color:var(--warn);border-left:4px solid var(--warn);padding:10px 12px;border-radius:6px;font-size:.92rem;margin:0 0 6px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.bar input{width:100%;font-size:16px;padding:11px 12px;border:2px solid var(--acc);border-radius:10px;background:var(--card);color:var(--ink)}
+.bar input:focus{outline:3px solid var(--accbg)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:thin}
+.chips a,.chips button{flex:none;font:inherit;font-size:.85rem;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap}
+.chips a.urg{background:var(--warnbg);color:var(--warn);border-color:var(--warn);font-weight:600}
+section{margin-top:26px}
+h2{font-size:1.25rem;margin:0 0 10px;color:var(--acc);border-bottom:2px solid var(--line);padding-bottom:6px}
+h3{font-size:1.05rem;margin:18px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:6px 0;padding-left:1.25em}
+li{margin:5px 0}
+a{color:var(--acc)}
+.tw{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--head);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+details.card{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:8px 0}
+details.card>summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::after{content:"+";color:var(--mute);font-weight:400;font-size:1.3rem;line-height:1}
+details.card[open]>summary::after{content:"\2212"}
+details.card[open]>summary{border-bottom:1px solid var(--line)}
+details.card>.in{padding:6px 14px 12px}
+details.card.urg{border:2px solid var(--warn)}
+details.card.urg>summary{color:var(--warn)}
+li.rx{list-style:none;margin:10px 0 4px -1.25em;background:var(--rxbg);border-left:4px solid var(--rx);border-radius:6px;padding:9px 11px;font-size:.95rem}
+li.rx button{float:right;margin:0 0 4px 8px;font:inherit;font-size:.78rem;padding:3px 9px;border-radius:6px;border:1px solid var(--rx);background:transparent;color:var(--rx);cursor:pointer}
+.vuoto{display:none;color:var(--mute);padding:20px 0;text-align:center}
+.hid{display:none!important}
+.b{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.02em;padding:1px 6px;border-radius:4px;vertical-align:1px;margin-right:2px}
+.b-ok{background:light-dark(#dcfce7,#14351f);color:light-dark(#166534,#86efac)}
+.b-corr{background:light-dark(#fee2e2,#3b1a1a);color:light-dark(#991b1b,#fca5a5)}
+.b-agg{background:light-dark(#dbeafe,#1a2a45);color:light-dark(#1e40af,#93c5fd)}
+.b-nv{background:light-dark(#fef3c7,#3a2f12);color:light-dark(#92400e,#fcd34d)}
+.b-rcp{background:light-dark(#ede9fe,#2a2145);color:light-dark(#5b21b6,#c4b5fd)}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:.9rem;color:var(--mute);text-align:center}
+footer a{font-weight:600}
+@media (max-width:600px){h1{font-size:1.4rem}table{font-size:.85rem}th,td{padding:7px 8px}}
+@media print{.bar,.chips,li.rx button{display:none}details.card>.in{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+<h1>Psicofarmaci in neurologia – verifica sulle fonti</h1>
+<p class="sub">Confronto punto per punto tra lo schema originale e le fonti (UpToDate, RCP). Documento di lavoro del 30 novembre 2026, aggiornato il 7 dicembre 2026.</p>
+<p class="avviso">Questa è la traccia della revisione. Lo schema da consultare è <a href="psicofarmaci.html">Psicofarmaci in neurologia</a>.</p>
+</header>
+<nav class="chips" aria-label="Sezioni">
+<a href="#come-leggere-il-documento">Come leggere il documento</a>
+<a href="#ssri">SSRI</a>
+<a href="#snri">SNRI</a>
+<a href="#modulatori-della-serotonina-vortioxetina-e-trazodone">Modulatori della serotonina</a>
+<a href="#antidepressivi-atipici-mirtazapina-bupropione-agomelatina">Antidepressivi atipici</a>
+<a href="#triciclici-e-pregabalin">Triciclici e pregabalin</a>
+<a href="#antipsicotici-atipici">Antipsicotici atipici</a>
+<a href="#antipsicotici-tipici-e-agitazione-acuta">Antipsicotici tipici e agitazione acuta</a>
+<a href="#psicofarmaci-nella-demenza">Psicofarmaci nella demenza</a>
+<a href="#psicofarmaci-nel-parkinson">Psicofarmaci nel Parkinson</a>
+<a href="#stato-della-verifica">Stato della verifica</a>
+</nav>
+<section id="come-leggere-il-documento">
+<h2>Come leggere il documento</h2>
+<p>Versione rivista dello schema "Come scegliere" (antidepressivi e antipsicotici), verificata un capitolo alla volta su articoli UpToDate. Ogni punto porta un'etichetta:</p>
+<div class="tw"><table><thead><tr>
+<th>Etichetta</th>
+<th>Significato</th>
+</tr></thead><tbody>
+<tr><td data-l="Etichetta"><span class="b b-ok">OK</span></td><td data-l="Significato">Confermato dalla fonte</td></tr>
+<tr><td data-l="Etichetta"><span class="b b-corr">CORRETTO</span></td><td data-l="Significato">Il testo originale era errato o impreciso; qui la versione corretta</td></tr>
+<tr><td data-l="Etichetta"><span class="b b-agg">AGGIUNTO</span></td><td data-l="Significato">Informazione assente nello schema originale, presa dalla fonte</td></tr>
+<tr><td data-l="Etichetta"><span class="b b-nv">NON VERIFICATO</span></td><td data-l="Significato">Affermazione dello schema che la fonte non tratta: resta, ma va controllata altrove</td></tr>
+<tr><td data-l="Etichetta"><span class="b b-rcp">RCP</span></td><td data-l="Significato">Dato regolatorio italiano/UE da controllare sull'RCP AIFA (UpToDate segue l'FDA)</td></tr>
+</tbody></table></div>
+<p><strong>Fonti consultate</strong></p>
+<ol>
+<li>UpToDate – <em>Selective serotonin reuptake inhibitors: Pharmacology, administration, and side effects</em> (Hirsch, Birnbaum; topic aggiornato al 3 dic 2025, letteratura fino a ott 2026). Usata per la sezione SSRI.
+</li>
+<li>UpToDate – <em>Serotonin-norepinephrine reuptake inhibitors: Pharmacology, administration, and side effects</em> (Nelson; topic aggiornato al 5 gen 2026). Usata per la sezione SNRI.
+</li>
+<li>UpToDate – <em>Serotonin modulators: Pharmacology, administration, and side effects</em> (Hirsch, Birnbaum; topic aggiornato al 13 ott 2025). Usata per vortioxetina e trazodone.
+</li>
+<li>UpToDate – <em>Atypical antidepressants: Pharmacology, administration, and side effects</em> (Hirsch, Birnbaum; topic aggiornato al 5 mag 2026). Usata per mirtazapina, bupropione e agomelatina.
+</li>
+<li>UpToDate – <em>Second-generation and other antipsychotic medications: Pharmacology, administration, and side effects</em> (Jibson; topic aggiornato al 7 lug 2026). Usata per gli antipsicotici atipici.
+</li>
+<li>UpToDate – <em>Schizophrenia in adults: Guidelines for prescribing clozapine</em> (Freudenreich, McEvoy; topic aggiornato al 9 lug 2025). Usata per la clozapina.
+</li>
+<li>UpToDate – <em>First-generation antipsychotic medications: Pharmacology, administration, and comparative side effects</em> (Jibson; topic aggiornato al 4 dic 2025). Usata per aloperidolo e clorpromazina.
+</li>
+<li>UpToDate – <em>The acutely agitated or violent adult: Pharmacologic management</em> (Moore, Im; topic aggiornato al 26 ott 2026). Usata per l'agitazione acuta.
+</li>
+<li>UpToDate – <em>Management of neuropsychiatric symptoms of dementia</em> (Press; topic aggiornato al 17 mar 2025). Usata per la sezione sulla demenza.
+</li>
+<li>UpToDate – <em>Tricyclic and tetracyclic drugs: Pharmacology, administration, and side effects</em> (Hirsch, Birnbaum; topic aggiornato al 26 set 2025). Usata per l'amitriptilina.
+</li>
+<li>UpToDate/Lexicomp – <em>Pregabalin: Drug information</em> (aggiornato al 20 nov 2026). Usata per il pregabalin.
+</li>
+<li>UpToDate – <em>Management of nonmotor symptoms in Parkinson disease</em> (Chahine; topic aggiornato al 23 feb 2026). Usata per la sezione sul Parkinson e per la quetiapina nel parkinsoniano.
+</li>
+<li>UpToDate – <em>Preventive treatment of episodic migraine in adults</em> (Schwedt, Garza). Usata per amitriptilina e venlafaxina nell'emicrania.
+</li>
+<li>UpToDate/Lexicomp – <em>Quetiapine: Drug information</em>. Usata per le dosi della quetiapina.
+</li>
+<li>UpToDate/Lexicomp – <em>Trazodone: Drug information</em>. Usata per trazodone nell'agitazione, nell'anziano e nell'insonnia.
+</li></ol>
+<p>Tutti gli articoli riportano la letteratura aggiornata a ottobre 2026.</p>
+<p><strong>RCP e note regolatorie consultati</strong> (1 dicembre 2026). Le schede di torrinomedica.it riportano il testo AIFA; per alcuni farmaci è stato usato l'RCP armonizzato europeo di un altro Paese.</p>
+<ul>
+<li><a href="https://www.aifa.gov.it/documents/20142/2695701/2025.09.08_NII_clozapina_IT.pdf" target="_blank" rel="noopener">Nota AIFA/EMA sulla clozapina, 8 settembre 2025</a>
+</li>
+<li><a href="https://www.torrinomedica.it/schede-farmaci/leponex/" target="_blank" rel="noopener">Leponex (clozapina), RCP</a>
+</li>
+<li><a href="https://www.aifa.gov.it:443/documents/20142/241044/20111021_it_aprroved_citalopram_sito_dhpc_0.pdf" target="_blank" rel="noopener">Nota AIFA sul citalopram, 2011</a>
+</li>
+<li><a href="https://ansm.sante.fr/uploads/2026/05/06/20260506-aac-trittico-angelini-50-rcp.pdf" target="_blank" rel="noopener">Trittico (trazodone), RCP europeo</a>
+</li>
+<li><a href="https://www.lundbeck.com/content/dam/lundbeck-com/europe/italy/rcp/RCP_Brintellix_FCT_Gocce.pdf" target="_blank" rel="noopener">Brintellix (vortioxetina), RCP italiano</a>
+</li>
+<li><a href="https://www.ema.europa.eu/it/documents/product-information/duloxetine-lilly-epar-product-information_it.pdf" target="_blank" rel="noopener">Duloxetina, RCP EMA</a>
+</li>
+<li><a href="https://static.neuraxpharm.com/wp-content/uploads/sites/5/2022/11/13093642/rcp-faxilex-webpage-nuova-1.pdf" target="_blank" rel="noopener">Faxilex (desvenlafaxina), RCP</a>
+</li>
+<li><a href="https://www.medicines.org.uk/emc/product/101458/smpc/print" target="_blank" rel="noopener">Aloperidolo iniettabile, RCP armonizzato UE</a>
+</li>
+<li><a href="https://www.torrinomedica.it/schede-farmaci/abilify-soluzione-iniettabile/" target="_blank" rel="noopener">Abilify soluzione iniettabile, RCP</a>
+</li>
+<li><a href="https://www.torrinomedica.it/schede-farmaci/entumin/" target="_blank" rel="noopener">Entumin (clotiapina), RCP</a>
+</li>
+<li><a href="https://www.torrinomedica.it/schede-farmaci/Talofen/" target="_blank" rel="noopener">Talofen (promazina), RCP</a>
+</li>
+<li><a href="https://www.torrinomedica.it/schede-farmaci/en_soluzione_iniettabile/" target="_blank" rel="noopener">En soluzione iniettabile (delorazepam), RCP</a>
+</li>
+<li><a href="https://www.teofarmasrl.it/wp-content/uploads/2021/01/IT_Largactil_Fiale_RCP.pdf" target="_blank" rel="noopener">Largactil (clorpromazina), RCP</a>
+</li></ul>
+</section>
+<section id="ssri">
+<h2>SSRI</h2>
+<p>Lo schema regge nell'impostazione, ma ha due errori sostanziali: l'idea che l'escitalopram non interagisca col warfarin e l'effetto antistaminico del citalopram. Manca inoltre la parte su sanguinamento e ictus, la più rilevante per un neurologo.</p>
+<h3 id="ssri-principi-di-classe">Principi di classe</h3>
+<ul>
+<li><span class="b b-ok">OK</span> Effetti avversi più frequenti: nausea (il più comune), secchezza delle fauci, cefalea, insonnia o sonnolenza, diarrea, disfunzione sessuale, sudorazione, tremore, variazioni di peso. Possibili anche ansia iniziale, astenia, capogiri, iponatriemia.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Altri effetti di classe: sanguinamento, fratture, sintomi extrapiramidali (acatisia, distonia, parkinsonismo).
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Tendenze tra molecole: nausea e sedazione più probabili con paroxetina e fluvoxamina; diarrea con sertralina; attivazione con fluoxetina e sertralina; disfunzione sessuale, aumento di peso ed effetti anticolinergici soprattutto con paroxetina.
+</li>
+<li><span class="b b-corr">CORRETTO</span> Selettività: nessun SSRI ha un'azione significativa su recettori alfa-adrenergici, istaminici o colinergici, tranne un debole effetto anticolinergico della paroxetina. L'idea che il citalopram sia più sedativo per blocco H1 non è supportata da questa fonte.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Tempi: qualche risposta già in 1–2 settimane, effetto pieno fino a 8–12 settimane. Prima di cambiare dose o farmaco, mantenere la dose minima efficace per 2–6 settimane (di solito 4). Aumenti ogni 1–4 settimane.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Controindicazioni: ipersensibilità e IMAO nelle 2 settimane precedenti. Cautela con altri serotoninergici (es. litio, SNRI). Dopo la sospensione di un SSRI, attendere almeno 5 emivite (del farmaco o del metabolita attivo) prima di un altro serotoninergico.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Sindrome da sospensione se interrotto bruscamente: disforia, capogiri, disturbi gastrointestinali, astenia, brividi, mialgie. Va spiegata al paziente.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Non servono esami prima di iniziare. Dosaggio plasmatico raramente utile.
+</li>
+<li><span class="b b-ok">OK</span> Gli effetti iniziali spesso si attenuano. La nausea si riduce partendo bassi e assumendo il farmaco col cibo.
+</li></ul>
+<h3 id="ssri-confronto-tra-molecole">Confronto tra molecole</h3>
+<div class="tw"><table><thead><tr>
+<th>Farmaco</th>
+<th>Inibizione CYP rilevante</th>
+<th>Emivita</th>
+<th>Dose iniziale (anziano)</th>
+<th>Range nella depressione</th>
+</tr></thead><tbody>
+<tr><td data-l="Farmaco">Escitalopram</td><td data-l="Inibizione CYP rilevante">Nessuna</td><td data-l="Emivita">36 h</td><td data-l="Dose iniziale (anziano)">10 mg (5 mg)</td><td data-l="Range nella depressione">10–20 mg</td></tr>
+<tr><td data-l="Farmaco">Citalopram</td><td data-l="Inibizione CYP rilevante">Nessuna</td><td data-l="Emivita">36 h</td><td data-l="Dose iniziale (anziano)">20 mg (10 mg)</td><td data-l="Range nella depressione">20–40 mg; max 20 mg se &gt;60 anni</td></tr>
+<tr><td data-l="Farmaco">Sertralina</td><td data-l="Inibizione CYP rilevante">Nessuna</td><td data-l="Emivita">26–32 h</td><td data-l="Dose iniziale (anziano)">50 mg (25 mg)</td><td data-l="Range nella depressione">50–200 mg</td></tr>
+<tr><td data-l="Farmaco">Paroxetina</td><td data-l="Inibizione CYP rilevante">CYP2D6 potente</td><td data-l="Emivita">24 h</td><td data-l="Dose iniziale (anziano)">20 mg (10 mg)</td><td data-l="Range nella depressione">20–40 mg; max 50 mg</td></tr>
+<tr><td data-l="Farmaco">Fluvoxamina</td><td data-l="Inibizione CYP rilevante">CYP1A2 potente, 2C19 moderata</td><td data-l="Emivita">15 h</td><td data-l="Dose iniziale (anziano)">50 mg la sera (25 mg)</td><td data-l="Range nella depressione">100–200 mg; in 2 dosi se &gt;100 mg</td></tr>
+<tr><td data-l="Farmaco">Fluoxetina</td><td data-l="Inibizione CYP rilevante">CYP2D6 potente, 2C19 moderata</td><td data-l="Emivita">4–6 giorni (norfluoxetina fino a 16)</td><td data-l="Dose iniziale (anziano)">20 mg (10 mg)</td><td data-l="Range nella depressione">20–60 mg</td></tr>
+</tbody></table></div>
+<p>Citalopram ed escitalopram sono la prima scelta quando le interazioni sono un problema; la sertralina è un'alternativa ragionevole. Le dosi sono quelle FDA: <span class="b b-rcp">RCP</span> in UE il limite per l'anziano è &gt;65 anni (citalopram max 20 mg, escitalopram max 10 mg). Confermato dalla nota AIFA del 2011: citalopram massimo 40 mg, 20 mg nell'anziano e nell'insufficienza epatica; controindicato con QT lungo noto o congenito e con altri farmaci che allungano il QT.</p>
+<h3 id="ssri-escitalopram-e-citalopram">Escitalopram e citalopram</h3>
+<ul>
+<li><span class="b b-ok">OK</span> L'escitalopram è l'S-enantiomero del citalopram, il più potente sulla ricaptazione della serotonina.
+</li>
+<li><span class="b b-corr">CORRETTO</span> "Non interagisce con il Coumadin": errato. Non c'è interazione farmacocinetica rilevante, ma vale per entrambi (nessuno dei due inibisce i CYP in modo significativo). Il rischio emorragico farmacodinamico è di classe: con anticoagulanti orali il rischio di emorragia intracranica sale (RR circa 1,6) e nessun SSRI risulta meno emorragico degli altri.
+</li>
+<li><span class="b b-ok">OK</span> Citalopram e QTc: allungamento dose-dipendente (circa 8 ms a 20 mg, 18 ms a 60 mg). Evitarlo con QT lungo congenito, QTc &gt;500 ms, bradicardia, ipokaliemia, ipomagnesiemia, IMA recente, scompenso, altri farmaci che allungano il QT. ECG di base se si superano le dosi raccomandate o con farmaci QT-attivi.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Anche l'escitalopram allunga il QTc in modo dose-dipendente (circa 4,5 ms a 10 mg, 11 ms a 30 mg). L'FDA non lo considera clinicamente significativo sotto i 30 mg, ma ci sono segnalazioni di casi.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> In sovradosaggio il citalopram è l'SSRI più letale (rischio di morte circa 5 volte quello di escitalopram e sertralina).
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Nei dati di registro, l'escitalopram ha il rischio di iponatriemia più basso tra gli SSRI.
+</li>
+<li><span class="b b-ok">OK</span> Titolazione dello schema (5 mg per 6–10 giorni, poi 10 mg): coerente con la dose iniziale ridotta nell'anziano o nel paziente sensibile. Uniformare la durata: Cipralex ed Entact sono la stessa molecola.
+</li>
+<li><span class="b b-ok">OK</span> La sera va bene se dà sonnolenza. Il consiglio di assumere gli SSRI al mattino per l'insonnia non ha prove a supporto.
+</li></ul>
+<h3 id="ssri-sertralina">Sertralina</h3>
+<ul>
+<li><span class="b b-ok">OK</span> Attivante; la diarrea è tipica; nessuna inibizione CYP rilevante, quindi poche interazioni. Gli SSRI sono gli antidepressivi più sicuri nel cardiopatico, senza prove di allungamento del QT per la sertralina.
+</li>
+<li><span class="b b-ok">OK</span> "Dopo colazione": corretto. È l'unico SSRI il cui assorbimento aumenta col cibo.
+</li>
+<li><span class="b b-ok">OK</span> Dosi: 25 mg per 7 giorni, poi 50 mg, massimo 200 mg (usati fino a 300).
+</li>
+<li><span class="b b-corr">CORRETTO</span> "Parkinsonizzante ad alte dosi": i sintomi extrapiramidali sono un effetto di classe, la fonte non li lega alla dose né alla sola sertralina.
+</li>
+<li><span class="b b-nv">NON VERIFICATO</span> Antagonismo sigma, "neutro sul peso", indicazione specifica in ipersonnia/iperfagia e nella FTD: non trattati in questa fonte.
+</li></ul>
+<h3 id="ssri-paroxetina">Paroxetina</h3>
+<ul>
+<li><span class="b b-ok">OK</span> È l'unico SSRI con effetto anticolinergico (debole). Ha il profilo peggiore per aumento di peso, disfunzione sessuale e sedazione.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Potente inibitore del CYP2D6. Riduce l'attivazione di tamoxifene e dei profarmaci oppioidi (codeina, tramadolo, idrocodone): analgesia post-operatoria peggiore.
+</li>
+<li><span class="b b-rcp">RCP</span> Massimo 50 mg secondo la fonte (lo schema dice 40). La formulazione a rilascio controllato da 12,5 mg equivale a 10 mg di quella standard.
+</li>
+<li><span class="b b-ok">OK</span> Titolazione lenta da 5 mg: ragionevole nell'anziano o nel paziente ansioso, che tollera meglio partendo da metà dose.
+</li></ul>
+<h3 id="ssri-fluvoxamina">Fluvoxamina (assente nello schema)</h3>
+<ul>
+<li><span class="b b-agg">AGGIUNTO</span> Potente inibitore del CYP1A2 e moderato del 2C19: attenzione a clozapina, olanzapina, teofillina, caffeina.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Emivita breve (15 h): si parte con 50 mg la sera (25 mg nell'anziano), in due dosi sopra i 100 mg. Nausea e sedazione frequenti. Non ha metaboliti attivi.
+</li></ul>
+<h3 id="ssri-effetti-avversi-rilevanti-in-neurologia">Effetti avversi rilevanti in neurologia</h3>
+<ul>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Emorragia intracranica:</strong> rischio relativo aumentato (circa 1,2–1,7), ma assoluto molto basso: circa 1 emorragia in più ogni 10.000 pazienti trattati per un anno. Il rischio sembra maggiore nei primi 30 giorni. Gli SSRI si associano anche a nuovi microbleed alla RM (OR 2,4), forse per causalità inversa.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Dopo un'emorragia cerebrale:</strong> recidiva modestamente più frequente con SSRI (HR 1,3), maggiore ad alte dosi e nei pazienti già ad alto rischio. Valutare dose e indicazione.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Dopo un ictus:</strong> negli RCT gli SSRI non aumentano la mortalità.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Associazioni:</strong> con FANS il rischio di emorragia intracranica sale (HR 1,6). Con FANS il rischio di sanguinamento digestivo alto si moltiplica (OR circa 4), ma un IPP lo riporta circa al basale. Non serve sospendere gli SSRI prima di un intervento.
+</li>
+<li><strong><span class="b b-ok">OK</span> Iponatriemia (SIADH):</strong> fattori di rischio età &gt;65 anni, diuretici, iponatriemia pregressa, ACE-inibitori. Insorge presto (mediana circa 11 giorni). <span class="b b-agg">AGGIUNTO</span> In chi ha avuto iponatriemia: sodio al basale e dopo 2 settimane.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Convulsioni:</strong> rischio basso, forse inferiore al placebo; aumenta solo in sovradosaggio massivo o per interazioni.
+</li>
+<li><strong><span class="b b-ok">OK</span> Sindrome serotoninergica:</strong> ansia, agitazione, delirium, sudorazione, tachicardia, ipertensione, ipertermia, tremore, rigidità, mioclono, iperreflessia. Può comparire anche con un solo farmaco, all'avvio o a un aumento di dose.
+</li></ul>
+</section>
+<section id="snri">
+<h2>SNRI</h2>
+<p>Lo schema contiene tre errori principali. La duloxetina è indicata anche nei disturbi d'ansia. La venlafaxina diventa noradrenergica solo a dosi alte (circa 225 mg). Le controindicazioni epatiche e pressorie riguardano singole molecole, non l'intera classe: in particolare la duloxetina è l'unico SNRI che quasi non alza la pressione.</p>
+<h3 id="snri-principi-di-classe">Principi di classe</h3>
+<ul>
+<li><span class="b b-corr">CORRETTO</span> Indicazioni: depressione e anche disturbi d'ansia (ansia generalizzata, panico, ansia sociale), oltre a dolore cronico (neuropatia diabetica, fibromialgia, dolore muscoloscheletrico). Sono quindi utilizzabili anche nel paziente ansioso.
+</li>
+<li><span class="b b-corr">CORRETTO</span> "Più forti degli SSRI": il vantaggio c'è ma è piccolo. In un'analisi di 93 RCT la risposta è stata del 64% con i farmaci a doppia azione e del 59% con gli SSRI.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Nessuna azione rilevante su recettori alfa-1, colinergici, dopaminergici o istaminici. Secchezza delle fauci, stipsi e ritenzione urinaria sono effetti "pseudo-anticolinergici": derivano dal prevalere del tono simpatico, non da un blocco muscarinico.
+</li>
+<li><span class="b b-ok">OK</span> Effetti avversi più comuni: nausea (la più frequente, si riduce assumendo il farmaco col cibo e tende a calare nel tempo), capogiri, sudorazione, stipsi, secchezza delle fauci, cefalea, disfunzione sessuale. <span class="b b-agg">AGGIUNTO</span> Nell'uso prolungato (6 mesi o più) possibile aumento di peso importante, circa 5 kg.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Come gli SSRI: sanguinamento (cautela con anticoagulanti), riassorbimento osseo (attenzione nell'osteoporosi) e iponatriemia. Rispetto agli SSRI, rischio di ictus non fatale lievemente maggiore (HR 1,2; il dato riguarda quasi solo la venlafaxina). Possibile associazione con cardiomiopatia takotsubo, ma il nesso causale non è dimostrato.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Iponatriemia: rischio maggiore oltre i 65 anni, nel sesso femminile, con iponatriemia pregressa. Diuretici, ACE-inibitori, sartani e IPP moltiplicano il rischio di 10–40 volte. In chi ha avuto iponatriemia: sodio al basale e dopo 1–2 settimane.
+</li>
+<li><span class="b b-corr">CORRETTO</span> Ipertensione: tutti gli SNRI tranne la duloxetina possono alzare la pressione. Se la pressione è alta va corretta prima di iniziare, oppure si sceglie un altro farmaco. Controlli ogni 1–2 settimane nel primo mese, ogni 1–2 mesi nei 6 mesi successivi, poi ogni 3–6 mesi. <span class="b b-rcp">RCP</span> L'RCP UE della duloxetina vieta comunque di iniziarla in caso di ipertensione non controllata (confermato, paragrafo 4.3). Lo stesso paragrafo la controindica nell'epatopatia con alterata funzione epatica, con ClCr &lt;30 e in associazione con fluvoxamina o ciprofloxacina.
+</li>
+<li><span class="b b-corr">CORRETTO</span> Glaucoma ad angolo chiuso: per duloxetina e venlafaxina la fonte indica cautela, non una controindicazione assoluta.
+</li>
+<li><span class="b b-corr">CORRETTO</span> Insufficienza epatica e renale: le indicazioni cambiano da molecola a molecola (vedi sotto), non valgono per tutta la classe. La duloxetina ha eliminazione epatica; venlafaxina e desvenlafaxina dipendono di più dal rene.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> IMAO: servono 2 settimane di intervallo in entrambe le direzioni (rischio di sindrome serotoninergica e di crisi ipertensiva).
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Sindrome da sospensione (brividi, capogiri, disforia, astenia, disturbi gastrointestinali, mialgie): frequente soprattutto con la venlafaxina. Ridurre sempre la dose gradualmente.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Tempi: dopo aver raggiunto la dose minima efficace, valutare la risposta in 2–4 settimane. Un tentativo completo dura 6–12 settimane: metà delle remissioni arriva tra la 6ª e la 12ª settimana.
+</li></ul>
+<h3 id="snri-confronto-tra-molecole">Confronto tra molecole</h3>
+<div class="tw"><table><thead><tr>
+<th>Farmaco</th>
+<th>Avvio → target (depressione)</th>
+<th>Massimo</th>
+<th>Rene/fegato</th>
+<th>CYP</th>
+<th>Pressione</th>
+</tr></thead><tbody>
+<tr><td data-l="Farmaco">Duloxetina</td><td data-l="Avvio → target (depressione)">30 mg per 1 settimana → 60 mg</td><td data-l="Massimo">120 mg (beneficio oltre 60 incerto)</td><td data-l="Rene/fegato">Evitare con ClCr &lt;30, insufficienza epatica, epatopatia cronica, abuso alcolico</td><td data-l="CYP">Inibitore moderato del 2D6</td><td data-l="Pressione">Effetto trascurabile (&lt;1 mmHg)</td></tr>
+<tr><td data-l="Farmaco">Venlafaxina RP</td><td data-l="Avvio → target (depressione)">37,5 mg → 75 mg in 4–7 giorni</td><td data-l="Massimo">225 mg (forma IR 375 mg)</td><td data-l="Rene/fegato">Fegato o ClCr &lt;30: massimo 112,5 mg</td><td data-l="CYP">Nessuna inibizione rilevante</td><td data-l="Pressione">Aumento dose-dipendente, soprattutto &gt;300 mg</td></tr>
+<tr><td data-l="Farmaco">Desvenlafaxina</td><td data-l="Avvio → target (depressione)">50 mg (25 mg se ansia o panico)</td><td data-l="Massimo">100 mg</td><td data-l="Rene/fegato">ClCr &lt;30: 25 mg/die o 50 mg a giorni alterni; fegato: massimo 100 mg</td><td data-l="CYP">Nessuna inibizione rilevante</td><td data-l="Pressione">+2–4 mmHg sistolica</td></tr>
+</tbody></table></div>
+<h3 id="snri-duloxetina">Duloxetina</h3>
+<ul>
+<li><span class="b b-ok">OK</span> Titolazione dello schema (30 mg per 7 giorni, poi 60 mg dopo colazione): coincide con quella suggerita dalla fonte.
+</li>
+<li><span class="b b-corr">CORRETTO</span> "Sì per la depressione, no per l'ansia": errato, gli SNRI sono indicati anche nei disturbi d'ansia. L'insonnia (10%) è frequente, ma lo è anche la sonnolenza (7%).
+</li>
+<li><span class="b b-ok">OK</span> Dolore neuropatico (soprattutto neuropatia diabetica), fibromialgia, dolore cronico.
+</li>
+<li><span class="b b-nv">NON VERIFICATO</span> "Blocca anche la captazione di DA": la fonte descrive solo l'inibizione del trasportatore della serotonina e di quello della noradrenalina, più potente sulla serotonina. L'aumento di dopamina in corteccia prefrontale citato in letteratura è un effetto indiretto, mediato dal trasportatore della noradrenalina.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Inibisce il CYP2D6 in modo moderato: riduce l'attivazione di codeina, idrocodone e ossicodone. Chi passa da fluoxetina o paroxetina deve ripartire da 30 mg, perché questi farmaci ne alzano i livelli. Da altri SSRI si può passare direttamente a 60 mg.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Effetti avversi rispetto al placebo: nausea 20%, secchezza delle fauci 15%, stipsi 11%, insonnia 10%, capogiri 9%. Disfunzione sessuale 46% contro 29%. Calo di peso nel breve periodo; nel lungo periodo un aumento di peso ≥7% nel 9–13% dei pazienti.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Sospensione: sintomi nel 44% dei casi se interrotta bruscamente. Ridurre la dose in 2–4 settimane.
+</li></ul>
+<h3 id="snri-venlafaxina">Venlafaxina</h3>
+<ul>
+<li><span class="b b-corr">CORRETTO</span> "A 75 mg SSRI, a 150 anche noradrenergico": a 75 mg è di fatto un SSRI, ma un effetto noradrenergico significativo si vede a dosi più alte, intorno a 225 mg e oltre.
+</li>
+<li><span class="b b-ok">OK</span> Avvio con 37,5 mg e passaggio a 75 mg dopo circa una settimana. <span class="b b-agg">AGGIUNTO</span> Proseguire 4–6 settimane a 75 mg, poi 150 mg per 4 settimane, poi al massimo 225 mg (forma a rilascio prolungato). Le capsule RP non vanno masticate, ma si possono aprire e mescolare i granuli al cibo.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> È l'SNRI meno tollerato: in media 1 paziente ogni 8 trattati sospende per effetti avversi (con la duloxetina 1 ogni 25). Nausea 24%.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Pressione: diastolica ≥90 mmHg nell'11% dei pazienti contro il 6% col placebo. Sopra i 300 mg/die il rischio sale chiaramente (9% contro 2%). Lieve aumento della frequenza cardiaca, nessun effetto sulla conduzione.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Emorragia digestiva alta: OR 2,9, rischio assoluto basso, maggiore con i FANS senza gastroprotezione. Cautela con gli anticoagulanti.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Sindrome da sospensione marcata per l'emivita breve: ridurre di 37,5–75 mg a settimana. In sovradosaggio è forse più letale degli SSRI.
+</li>
+<li><span class="b b-nv">NON VERIFICATO</span> "Depressione con spossatezza" e "utile in combinazione con mirtazapina": non trattati in questa fonte.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Emicrania:</strong> la venlafaxina è un farmaco di prima linea nella profilassi dell'emicrania episodica: 37,5 mg/die, poi 75–150 mg/die. Utile soprattutto se coesistono ansia generalizzata, panico, ansia sociale o vertigine posturale-percettiva persistente (PPPD).
+</li></ul>
+<h3 id="snri-desvenlafaxina">Desvenlafaxina</h3>
+<ul>
+<li><span class="b b-ok">OK</span> È il metabolite attivo della venlafaxina (O-desmetilvenlafaxina), con effetto noradrenergico relativamente maggiore. Non inibisce i CYP in modo rilevante.
+</li>
+<li><span class="b b-corr">CORRETTO</span> "Non ha bisogno dell'attivazione epatica": anche la venlafaxina è attiva di per sé. Il vantaggio reale è non dipendere dal polimorfismo del CYP2D6; negli studi diretti, comunque, l'efficacia delle due molecole è sovrapponibile.
+</li>
+<li><span class="b b-corr">CORRETTO</span> "Meno effetti GI": non supportato. La nausea (22%) è l'effetto più frequente e il primo motivo di sospensione, soprattutto nella prima settimana. I vantaggi documentati sono altri: disfunzione sessuale simile al placebo, effetto modesto sulla pressione, nessun effetto sulla conduzione cardiaca.
+</li>
+<li><span class="b b-ok">OK</span> 50 mg una volta al giorno (Faxilex): è la dose di partenza e di mantenimento. <span class="b b-agg">AGGIUNTO</span> Sono compresse a rilascio prolungato: non vanno divise. Si può salire a 100 mg dopo 6 settimane senza risposta; dosi maggiori aggiungono soprattutto effetti avversi. <span class="b b-rcp">RCP</span> In Italia (Faxilex) l'intervallo terapeutico va da 50 a 200 mg/die; con ClCr &lt;30 l'RCP indica 50 mg a giorni alterni. Ridurre la dose in 2–4 settimane prima di sospendere.
+</li>
+<li><span class="b b-nv">NON VERIFICATO</span> "Più usato", "da preferire nel depresso non demente", scelta tra escitalopram e vortioxetina nel paziente demente: non trattati in questa fonte.
+</li></ul>
+<p>La fonte tratta anche milnacipran e levomilnacipran, che non compaiono nello schema.</p>
+</section>
+<section id="modulatori-della-serotonina-vortioxetina-e-trazodone">
+<h2>Modulatori della serotonina: vortioxetina e trazodone</h2>
+<p>Per la vortioxetina lo schema attribuisce alle dosi effetti che la fonte non conferma: "10 mg antidepressivo, 20 mg ansiolitico" e "più ansiolitico che antidepressivo" vanno tolti. Per il trazodone le dosi dello schema (25–75 mg) sono da ipnotico, non da antidepressivo. Manca inoltre il priapismo.</p>
+<h3 id="modulatori-della-serotonina-vortioxetina-e-trazodone-vortioxetina">Vortioxetina (Brintellix)</h3>
+<ul>
+<li><span class="b b-corr">CORRETTO</span> Il meccanismo principale è l'inibizione della ricaptazione della serotonina. Si aggiungono effetti su vari recettori: antagonista potente 5-HT3, antagonista più debole 5-HT7 e 5-HT1D, agonista parziale 5-HT1B, agonista pieno 5-HT1A. Ne deriva un aumento di serotonina, acetilcolina, dopamina e noradrenalina in alcune aree cerebrali. Istamina e glutammato, citati nello schema, non compaiono nella fonte.
+</li>
+<li><span class="b b-corr">CORRETTO</span> "Più ansiolitico che antidepressivo" e "10 mg antidepressivo, 20 mg ansiolitico": non supportati. È un antidepressivo: 5, 10, 15 e 20 mg sono tutti superiori al placebo nella depressione maggiore, e 20 mg è la dose target.
+</li>
+<li><span class="b b-ok">OK</span> Effetto sulla cognitività: nella depressione maggiore il miglioramento cognitivo sembra maggiore rispetto ad altri antidepressivi (es. duloxetina), forse indipendentemente dall'umore. <span class="b b-corr">CORRETTO</span> Attribuirlo al recettore 5-HT7 è un'ipotesi: il significato clinico dei singoli effetti recettoriali non è noto.
+</li>
+<li><span class="b b-nv">NON VERIFICATO</span> Efficacia sui sintomi depressivi nella demenza: non trattata in questa fonte.
+</li>
+<li><span class="b b-ok">OK</span> Partire da 5 mg è un'alternativa accettata. <span class="b b-agg">AGGIUNTO</span> Lo schema standard è 10 mg, poi 20 mg dalla seconda settimana se tollerato. In alternativa: 5 mg la 1ª settimana, 10 mg la 2ª, poi 15 o 20 mg. Si può valutare ogni dose per 2–4 settimane prima di salire. <span class="b b-rcp">RCP</span> Gocce: 1 goccia = 1 mg (soluzione 20 mg/ml), confermato dall'RCP. La titolazione di +1 goccia al giorno è più lenta del necessario, ma non scorretta.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Secondo UpToDate non serve aggiustare la dose nell'anziano, nell'insufficienza renale né in quella epatica lieve-moderata. <span class="b b-rcp">RCP</span> L'RCP europeo invece prevede di partire sempre da 5 mg dopo i 65 anni, con cautela sopra i 10 mg. Non è studiata nell'insufficienza epatica grave.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Interazioni rilevanti per il neurologo: è metabolizzata dal CYP2D6. Nei metabolizzatori lenti la dose massima è 10 mg; con inibitori forti del 2D6 (es. bupropione, fluoxetina, paroxetina) può servire ridurre la dose. Gli induttori enzimatici (carbamazepina, fenitoina) ne riducono i livelli e possono richiedere un aumento di dose.
+</li>
+<li><span class="b b-ok">OK</span> La nausea è l'effetto più frequente e il primo motivo di sospensione. È dose-dipendente (21–31% contro 8% col placebo), compare soprattutto nella prima settimana e dura in mediana 9–16 giorni. <span class="b b-agg">AGGIUNTO</span> Vomito e stipsi nel 3–6%.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Molto ben tollerata: un paziente in più rispetto al placebo sospende ogni 43 trattati. Effetti avversi meno frequenti che con la duloxetina. Nessuna modifica di ECG, esami di laboratorio o parametri vitali rispetto al placebo.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Emivita lunga, quindi nessuna sindrome da sospensione. Per prudenza: da 15–20 mg scendere a 10 mg per una settimana, poi sospendere.
+</li></ul>
+<h3 id="modulatori-della-serotonina-vortioxetina-e-trazodone-trazodone">Trazodone (Trittico)</h3>
+<ul>
+<li><span class="b b-ok">OK</span> Indicato nella depressione e molto usato come ipnotico nell'insonnia associata a depressione o ad altri antidepressivi. <span class="b b-agg">AGGIUNTO</span> Nell'insonnia senza depressione l'efficacia sembra di breve durata.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Meccanismo: agisce sui recettori 5-HT2A e 5-HT2C e inibisce debolmente la ricaptazione della serotonina. A basse dosi è antagonista serotoninergico, ad alte dosi agonista. Il blocco alfa-1 spiega ipotensione ortostatica e priapismo; il blocco H1 spiega la sedazione. Nessun effetto anticolinergico.
+</li>
+<li><span class="b b-corr">CORRETTO</span> Dosi: 25–75 mg la sera (titolazione dello schema col Trittico 75 RP) sono dosi da ipnotico. Come antidepressivo il trazodone a rilascio immediato parte da 50 mg due volte al giorno e arriva a 150–300 mg/die, fino a un massimo di 600 mg; sopra i 400 mg serve cautela, soprattutto nell'anziano e nel cardiopatico. Si può dare una dose più alta la sera e una minore al mattino.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Come ipnotico: 50–100 mg la sera nell'insonnia da SSRI; nell'insonnia della depressione 50–300 mg, raramente servono più di 200 mg.
+</li>
+<li><span class="b b-rcp">RCP</span> Gocce (verificato sull'RCP): Trittico 60 mg/ml, 1 goccia ≈ 2 mg; Trittico 25 mg/ml, 1 goccia = 1 mg. Con la soluzione da 60 mg/ml le 7 gocce dello schema sono circa 14 mg e le 30 gocce circa 60 mg: dosi da ipnotico. Come antidepressivo l'RCP parte da 75–150 mg/die e arriva a 300 mg (600 mg in ospedale); nell'anziano 100 mg/die all'inizio, massimo 300 mg. In caso di priapismo va sospeso subito.
+</li>
+<li><span class="b b-ok">OK</span> Effetti avversi: sedazione (61%), capogiri (36%), secchezza delle fauci (27%), nausea (19%), ipotensione ortostatica, cefalea. Peso neutro.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Priapismo:</strong> emergenza urologica, da valutare subito. Colpisce da 1 paziente su 1.000 a 1 su 10.000, a dosi tra 50 e 400 mg. Di solito compare nel primo mese, ma è possibile fino a 18 mesi. Un'erezione prolungata durante la terapia è un campanello d'allarme: va spiegato al paziente.
+</li>
+<li><span class="b b-corr">CORRETTO</span> Aritmie: segnalate aritmie sia atriali sia ventricolari, non solo la bradicardia sinusale. Cautela nel cardiopatico.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> È metabolizzato dal CYP3A4: con inibitori forti (es. claritromicina, antifungini azolici) ridurre la dose; con induttori (carbamazepina, fenitoina, rifampicina) può servire aumentarla.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Ridurre la dose in 2–4 settimane prima di sospendere: l'interruzione brusca può dare disturbi gastrointestinali, ansia, insonnia.
+</li>
+<li><span class="b b-nv">NON VERIFICATO</span> Edema e tremore tra gli effetti avversi: non trattati nelle fonti. Per l'agitazione vedi la voce seguente.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO – Lexicomp</span> Agitazione:</strong> il trazodone è un'alternativa off-label per l'aggressività o l'agitazione nella demenza, con dati limitati: 25–50 mg la sera, poi aumenti graduali fino a 300 mg/die in 1–3 dosi; nella pratica raramente si superano 100–150 mg/die. Non ci sono dati sull'agitazione acuta in emergenza.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO – Lexicomp</span> Anziano:</strong> nella depressione 25–50 mg la sera, dose abituale 75–150 mg/die. Le cadute e le fratture sono frequenti quanto con antipsicotici e benzodiazepine; i criteri STOPP lo sconsigliano in chi cade spesso. Ipotensione ortostatica e sincope da blocco alfa-1.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO – Lexicomp</span> Insonnia:</strong> 50–100 mg la sera (12,5–50 mg nei pazienti fragili); oltre le 4 settimane solo se le terapie non farmacologiche non funzionano.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO – Lexicomp</span> Altro:</strong> oltre al QT lungo, segnalati blocchi atrioventricolari e bradicardia; da evitare nella fase acuta dopo un infarto. Raramente epatite acuta, anche grave. Possibile crisi di glaucoma ad angolo chiuso. Aumenta un poco il rischio di sanguinamento (meno degli SSRI). Nessun aggiustamento per la funzione renale; va assunto dopo un pasto o uno spuntino.
+</li></ul>
+</section>
+<section id="antidepressivi-atipici-mirtazapina-bupropione-agomelatina">
+<h2>Antidepressivi atipici: mirtazapina, bupropione, agomelatina</h2>
+<p>Sulla mirtazapina lo schema è corretto quasi in tutto. L'unica imprecisione è che 15 mg non è una dose "solo sedativa": è già la dose antidepressiva di partenza. Il bupropione, nello schema citato solo con un rimando, va aggiunto: è il farmaco più rilevante per un neurologo per il rischio di convulsioni.</p>
+<h3 id="antidepressivi-atipici-mirtazapina-bupropione-agomelatina-mirtazapina">Mirtazapina (Remeron)</h3>
+<ul>
+<li><span class="b b-ok">OK</span> Meccanismo: antagonista alfa-2 presinaptico, quindi aumenta il rilascio di noradrenalina e serotonina. Antagonista 5-HT2 e 5-HT3, quindi favorisce la trasmissione 5-HT1. Alta affinità H1 (sedazione); bassa per recettori colinergici, alfa-1 e dopaminergici.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Indicazioni: depressione, ansia generalizzata e anche cefalea di tipo tensivo.
+</li>
+<li><span class="b b-ok">OK</span> Sedazione (54% contro 18% col placebo) e aumento dell'appetito: utile nella depressione con insonnia e inappetenza.
+</li>
+<li><span class="b b-corr">CORRETTO</span> "15–30 mg più sedativo, 30–45 mg antidepressivo": è vero che la sedazione è più marcata a 15 mg che da 30 mg in su, per il maggior effetto noradrenergico alle dosi alte. Per questo si può anche partire da 30 mg se si vuole meno sedazione. Però 15 mg è già la dose antidepressiva iniziale, e 30 mg è la dose con il miglior equilibrio tra efficacia e tollerabilità.
+</li>
+<li><span class="b b-ok">OK</span> 15 mg la sera, poi 30 mg. <span class="b b-agg">AGGIUNTO</span> Normalmente si sale ogni 2–4 settimane se non c'è risposta (30, poi 45 mg; alcuni pazienti arrivano a 60 mg). Lo scatto dopo 7 giorni dello schema è il ritmo accelerato previsto nei casi urgenti.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> La formulazione orodispersibile è utile in caso di disfagia o disturbi gastrointestinali.
+</li>
+<li><span class="b b-ok">OK</span> Effetti avversi: secchezza delle fauci (25%), aumento dell'appetito (17%), stipsi (13%), aumento di peso (12%), capogiri (7%). Sospende per effetti avversi il 16% dei pazienti contro il 7% col placebo.
+</li>
+<li><span class="b b-ok">OK</span> Agranulocitosi e neutropenia: rare e possibili, per cui i sintomi simil-influenzali vanno indagati. <span class="b b-agg">AGGIUNTO</span> UpToDate non suggerisce il controllo routinario dei globuli bianchi. Segnalati anche casi di DRESS, di frequenza ignota.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Poche interazioni: non inibisce i CYP in modo rilevante. È controindicata con IMAO nelle 2 settimane precedenti. La sospensione brusca dà sindrome da sospensione. In sovradosaggio è di solito benigna.
+</li>
+<li><span class="b b-nv">NON VERIFICATO</span> "Non adatta ai quadri anergici", potenziamento con SNRI, minore disfunzione erettile, ipotensione, sogni anomali, confusione: non trattati in questa fonte.
+</li></ul>
+<h3 id="antidepressivi-atipici-mirtazapina-bupropione-agomelatina-bupropione">Bupropione (assente nello schema)</h3>
+<ul>
+<li><span class="b b-agg">AGGIUNTO</span> Inibisce la ricaptazione di dopamina e noradrenalina (più la dopamina) ed è antagonista dei recettori nicotinici. Ha struttura simile all'anfetamina. Indicato in depressione, depressione stagionale, disassuefazione dal fumo.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Convulsioni:</strong> il rischio è dose-dipendente ed è il più alto tra 17 antidepressivi. Con la formulazione a rilascio prolungato fino a 450 mg è circa 0,1%; con quella a rilascio immediato a 600 mg sale a quasi il 4%.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Controindicazioni:</strong> epilessia o altri disturbi convulsivi, bulimia e anoressia nervosa, IMAO nelle 2 settimane precedenti, sospensione brusca di alcol, benzodiazepine o altri sedativi. Cautela con altri farmaci che abbassano la soglia convulsiva. Gli inibitori del CYP2B6 ne aumentano i livelli e quindi il rischio di crisi.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Inibitore forte del CYP2D6: attenzione con vortioxetina, codeina, tramadolo, tamoxifene.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Dose (formulazione a rilascio prolungato): 150 mg al mattino, poi 300 mg dopo 2–4 settimane (o anche dopo 3–4 giorni se tollerato). <span class="b b-rcp">RCP</span> In Europa il massimo è 300 mg/die (450 mg negli USA). Le compresse non vanno divise né frantumate. Nell'insufficienza renale o epatica ridurre la dose di almeno il 50%.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Effetto lievemente stimolante: utile nella depressione con astenia, ipersonnia o difficoltà di concentrazione. Può dare ansia o insonnia se assunto la sera; possibile uso improprio.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Perdita di peso modesta (circa 1 kg) e rischio minimo di disfunzione sessuale. Aggiunto a un SSRI (300 mg) può migliorarne la disfunzione sessuale.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Effetti avversi frequenti: secchezza delle fauci, insonnia, nausea, agitazione, ansia, tremore, palpitazioni, sudorazione, acufeni, rash. Nessuna sindrome da sospensione significativa; ridurre comunque in 1–2 settimane. In sovradosaggio: convulsioni, ipertensione, tachicardia, aritmie, morte.
+</li></ul>
+<h3 id="antidepressivi-atipici-mirtazapina-bupropione-agomelatina-agomelatina">Agomelatina (assente nello schema)</h3>
+<ul>
+<li><span class="b b-agg">AGGIUNTO</span> Agonista dei recettori della melatonina MT1/MT2 e antagonista 5-HT2C. Non agisce sulla ricaptazione delle monoamine. Può essere preferita nel paziente con insonnia.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> 25 mg la sera; si sale a 50 mg dopo 2–4 settimane senza risposta.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Controindicata nelle epatopatie e con inibitori potenti del CYP1A2: la fluvoxamina ne aumenta i livelli di 60 volte. Nei forti fumatori i livelli sono più bassi. L'EMA richiede gli esami di funzionalità epatica al basale e dopo 6, 12 e 24 settimane.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> È più tollerata di SSRI e venlafaxina; gli effetti avversi sono rari (capogiri, insonnia, parestesie). A 25 mg non dà sindrome da sospensione.
+</li></ul>
+</section>
+<section id="triciclici-e-pregabalin">
+<h2>Triciclici e pregabalin</h2>
+<p>Sull'amitriptilina lo schema è corretto ma incompleto: mancano lo screening cardiaco prima di iniziare, il rischio di convulsioni e la letalità in sovradosaggio. Il pregabalin non è un antidepressivo ma un antiepilettico (ligando α2δ). Nello schema mancano i rischi principali: depressione respiratoria con oppioidi, edemi, aumento di peso, aggiustamento della dose per la funzione renale.</p>
+<h3 id="triciclici-e-pregabalin-amitriptilina">Amitriptilina</h3>
+<ul>
+<li><span class="b b-ok">OK</span> Amina terziaria: inibisce la ricaptazione di serotonina (di più) e noradrenalina. Alta affinità per i recettori H1 e M1: è tra i triciclici più sedativi, fa ingrassare e dà molti effetti anticolinergici. Il blocco alfa-adrenergico causa ipotensione ortostatica, uno dei motivi più frequenti di sospensione.
+</li>
+<li><strong><span class="b b-ok">OK</span> Effetti anticolinergici:</strong> visione offuscata, stipsi, bocca secca, ritenzione urinaria, tachicardia, crisi nel glaucoma ad angolo chiuso, confusione e delirium.
+</li>
+<li><strong><span class="b b-ok">OK</span> Pro-aritmogena:</strong> allunga il QT e rallenta la conduzione come un antiaritmico di classe IA. Può dare blocco cardiaco in chi ha già un disturbo di conduzione; va evitata nella cardiopatia ischemica. Sopra i 300 mg/die aumenta il rischio di morte improvvisa anche senza cardiopatia.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Prima di iniziare:</strong> anamnesi cardiologica (QT lungo, sincope, palpitazioni, morte improvvisa in famiglia), farmaci che allungano il QT, potassiemia. ECG di base se età ≥40 anni, sintomi cardiaci o farmaci QT-attivi. Controindicata con QTc &gt;500 ms o disturbi di conduzione. Non servono emocromo né esami epatici di routine.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Dosi nella depressione:</strong> 25 mg la sera (10 mg nell'anziano o nel paziente sensibile), poi +25–50 mg a intervalli di almeno una settimana. Dose antidepressiva 100–300 mg/die. <span class="b b-agg">AGGIUNTO</span> Profilassi dell'emicrania episodica (UpToDate): è un farmaco di prima linea, insieme a venlafaxina, metoprololo o propranololo, topiramato e anticorpi anti-CGRP. Si parte da 10 mg la sera; negli studi la dose efficace è 20–50 mg la sera, nella pratica 10–100 mg/die. È l'unico triciclico con efficacia dimostrata nell'emicrania (nortriptilina solo di seconda linea) ed è la scelta ragionevole se coesistono depressione o insonnia. Valutare l'efficacia dopo almeno 8 settimane a dose piena.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Convulsioni:</strong> tutti i triciclici abbassano la soglia; con amitriptilina 1–4% a dosi di 250–450 mg/die.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Sovradosaggio:</strong> può essere fatale già a 10 volte la dose giornaliera (aritmie, convulsioni, tossicità anticolinergica) e la dialisi non serve. Evitarla nei pazienti a rischio di gesti autolesivi.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> La nortriptilina, suo metabolita attivo, ha meno effetti antistaminici e anticolinergici ed è il triciclico meglio tollerato (50–150 mg, finestra terapeutica 50–150 ng/ml). Altri effetti dei triciclici: fratture, sudorazione, tremore, rara epatite allergica.
+</li>
+<li><strong><span class="b b-ok">OK</span> Indicazioni:</strong> depressione, ansia, cefalea cronica quotidiana, dolore neuropatico, fibromialgia. Per l'insonnia esistono opzioni più sicure.
+</li>
+<li><span class="b b-rcp">RCP</span> Gocce (verificato sull'RCP il 7 dicembre 2026): Laroxyl 40 mg/ml, 1 goccia = 2 mg di amitriptilina.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Nel Parkinson:</strong> seconda scelta dopo SSRI e SNRI, utile soprattutto se domina il tremore; può servire anche per la scialorrea. <strong>Nella demenza:</strong> da evitare.
+</li></ul>
+<h3 id="triciclici-e-pregabalin-pregabalin">Pregabalin</h3>
+<ul>
+<li><span class="b b-corr">CORRETTO</span> Non è un antidepressivo: si lega alla subunità α2δ dei canali del calcio e riduce il rilascio di glutammato, noradrenalina e sostanza P. Non agisce sui recettori GABA né su quelli delle benzodiazepine. <span class="b b-rcp">RCP</span> In Europa è autorizzato per dolore neuropatico, epilessia focale (in associazione) e disturbo d'ansia generalizzato; negli USA l'ansia è un uso off-label.
+</li>
+<li><span class="b b-ok">OK</span> Pregenaq è un nome commerciale italiano. <span class="b b-rcp">RCP</span> Verificato sull'RCP il 7 dicembre 2026: Pregenaq è una soluzione orale da 20 mg/ml, dosata in ml con la siringa graduata inclusa nella confezione (non a gocce). I 2 ml dello schema sono quindi 40 mg, e lo schema arriva a 120 mg/die (40 mg × 3).
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Dosi:</strong>
+<ul>
+<li>dolore neuropatico: 25 mg/die oppure 50–150 mg/die in 2–3 dosi, +25–150 mg a settimana, fino a 300–600 mg/die; nella neuropatia diabetica oltre 300–450 mg aumentano gli effetti avversi senza più beneficio;
+</li>
+<li>ansia generalizzata: 150 mg/die, poi 300 mg (oltre i 300 il beneficio è incerto);
+</li>
+<li>epilessia focale: 150 mg/die, massimo 600 mg;
+</li>
+<li>gambe senza riposo (off-label): 50–75 mg 1–3 ore prima di dormire, fino a 150–450 mg.
+</li></ul>
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Funzione renale</strong> (eliminato per il 90% immodificato con le urine):
+</li></ul>
+<div class="tw"><table><thead><tr>
+<th>ClCr (ml/min)</th>
+<th>Dose giornaliera</th>
+<th>Somministrazioni</th>
+</tr></thead><tbody>
+<tr><td data-l="ClCr (ml/min)">≥60</td><td data-l="Dose giornaliera">150–600 mg</td><td data-l="Somministrazioni">2–3</td></tr>
+<tr><td data-l="ClCr (ml/min)">30–59</td><td data-l="Dose giornaliera">75–300 mg (metà)</td><td data-l="Somministrazioni">2–3</td></tr>
+<tr><td data-l="ClCr (ml/min)">15–29</td><td data-l="Dose giornaliera">25–150 mg</td><td data-l="Somministrazioni">1–2</td></tr>
+<tr><td data-l="ClCr (ml/min)">&lt;15</td><td data-l="Dose giornaliera">25–75 mg</td><td data-l="Somministrazioni">1</td></tr>
+</tbody></table></div>
+<ul>
+<li><span class="b b-agg">AGGIUNTO</span> In emodialisi aumenta il rischio di confusione e cadute anche sotto i 100 mg/die. Nell'anziano partire dalla dose più bassa: i criteri STOPP lo sconsigliano in chi cade spesso e nel dolore non neuropatico.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Depressione respiratoria:</strong> grave, anche fatale, soprattutto con oppioidi o altri depressori del SNC, nelle malattie respiratorie e nell'anziano.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Effetti avversi frequenti:</strong> capogiri (fino al 45%), sonnolenza (fino al 36%), edemi periferici (fino al 16%, con possibile scompenso cardiaco), aumento di peso (circa 5 kg in 2 anni nei diabetici), visione offuscata, deficit del campo visivo, atassia, confusione. Possibile angioedema, più probabile con gli ACE-inibitori.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Abuso e sospensione:</strong> cautela in chi ha una storia di abuso di sostanze. Ridurre la dose in almeno una settimana: la sospensione brusca dà ansia, insonnia, nausea e anche crisi; nell'epilessia scalare in 3–4 mesi. Come tutti gli antiepilettici, può aumentare l'ideazione suicidaria.
+</li></ul>
+</section>
+<section id="antipsicotici-atipici">
+<h2>Antipsicotici atipici</h2>
+<p>Lo schema contiene due errori: la clozapina non causa discinesie tardive, e dal 2025 il monitoraggio europeo dei neutrofili segue un calendario nuovo (settimanale per 18 settimane, mensile fino a un anno, poi ogni 12 settimane e infine annuale). Mancano tre effetti avversi gravi della clozapina (miocardite, convulsioni, ileo) e l'avvertenza sulla mortalità nella demenza, che vale per tutti gli antipsicotici. Le soglie di dose della quetiapina (antistaminica a 25 mg, antidepressiva a 300 mg, antipsicotica a 800 mg) non sono trattate nelle fonti.</p>
+<h3 id="antipsicotici-atipici-principi-di-classe">Principi di classe</h3>
+<ul>
+<li><span class="b b-agg">AGGIUNTO</span> Meccanismo: quasi tutti bloccano i recettori D2; serve un'occupazione D2 di circa il 65% per l'effetto antipsicotico. Aripiprazolo e brexpiprazolo sono agonisti parziali D2. Il blocco 5-HT2 superiore a quello D2 contribuisce al minor rischio extrapiramidale.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Nei disturbi del movimento (Parkinson incluso) si preferiscono quetiapina, clozapina e pimavanserina. Il risperidone ha il rischio extrapiramidale più alto tra gli atipici (8–25%, soprattutto sopra i 4 mg/die); rischio elevato anche con l'aripiprazolo.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Discinesia tardiva: rischio minore con quetiapina; la clozapina non la causa. Valutarla almeno una volta l'anno, ogni 6 mesi nell'anziano, con la scala AIMS.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> QT: quetiapina e ziprasidone sono gli atipici a rischio più alto; aripiprazolo e brexpiprazolo i più sicuri. Sospendere se QTc &gt;500 ms o aumento ≥60 ms. ECG prima di iniziare e allo steady state solo in chi ha fattori di rischio cardiaci.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Convulsioni: gli antipsicotici abbassano la soglia in chi è già a rischio. La clozapina ha il rischio più alto (circa 3% l'anno, dose-dipendente), il risperidone forse un po' più degli altri.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Sindrome neurolettica maligna (febbre, rigidità, alterazione dello stato mentale, instabilità autonomica, CK alto): possibile con tutti. Il fattore predittivo più forte è un episodio precedente.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Mortalità aumentata con tutti gli antipsicotici, soprattutto nell'anziano con demenza (vedi la sezione sulla demenza). Valutare il rischio di caduta all'avvio e a ogni visita.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Monitoraggio metabolico (peso, circonferenza vita, pressione, glicemia a digiuno, lipidi) per tutti. Rischio massimo con clozapina e olanzapina, minimo con aripiprazolo.
+</li></ul>
+<div class="tw"><table><thead><tr>
+<th>Farmaco</th>
+<th>Extrapiramidali</th>
+<th>QT</th>
+<th>Metabolico</th>
+<th>Sedazione</th>
+<th>Prolattina</th>
+</tr></thead><tbody>
+<tr><td data-l="Farmaco">Quetiapina</td><td data-l="Extrapiramidali">Bassi</td><td data-l="QT">Tra i più alti</td><td data-l="Metabolico">Non tra i più alti</td><td data-l="Sedazione">Alta</td><td data-l="Prolattina">Nessun effetto</td></tr>
+<tr><td data-l="Farmaco">Clozapina</td><td data-l="Extrapiramidali">Minimi</td><td data-l="QT">Dose-dipendente</td><td data-l="Metabolico">Molto alto</td><td data-l="Sedazione">Alta</td><td data-l="Prolattina">Nessun effetto</td></tr>
+<tr><td data-l="Farmaco">Olanzapina</td><td data-l="Extrapiramidali">Bassi fino a 5 mg/die</td><td data-l="QT">Lieve</td><td data-l="Metabolico">Molto alto</td><td data-l="Sedazione">Alta</td><td data-l="Prolattina">Moderato</td></tr>
+<tr><td data-l="Farmaco">Risperidone</td><td data-l="Extrapiramidali">I più alti tra gli atipici</td><td data-l="QT">Lieve</td><td data-l="Metabolico">Non tra i più alti</td><td data-l="Sedazione">Intermedia</td><td data-l="Prolattina">Il più alto</td></tr>
+<tr><td data-l="Farmaco">Aripiprazolo</td><td data-l="Extrapiramidali">Elevati (acatisia)</td><td data-l="QT">Minimo</td><td data-l="Metabolico">Minimo</td><td data-l="Sedazione">Bassa (insonnia 18%)</td><td data-l="Prolattina">Nessun effetto</td></tr>
+<tr><td data-l="Farmaco">Brexpiprazolo</td><td data-l="Extrapiramidali">Non specificati</td><td data-l="QT">Minimo</td><td data-l="Metabolico">Non specificato</td><td data-l="Sedazione">Intermedia</td><td data-l="Prolattina">Nessun effetto</td></tr>
+</tbody></table></div>
+<p>Fonte: UpToDate, confronto descrittivo tra atipici; "non specificato" indica che l'articolo non classifica quel farmaco.</p>
+<h3 id="antipsicotici-atipici-quetiapina">Quetiapina (Seroquel)</h3>
+<ul>
+<li><span class="b b-ok">OK</span> Partenza da 25 mg la sera con aumenti graduali. <span class="b b-agg">AGGIUNTO</span> Nell'anziano con demenza: 25 mg la sera, massimo 75 mg due volte al giorno. Nell'agitazione dell'anziano, 25–50 mg per bocca.
+</li>
+<li><span class="b b-ok">OK</span> Sedativa per il blocco H1 (fino a metà dei pazienti). <span class="b b-corr">CORRETTO</span> Usarla a basse dosi per il sonno nell'anziano non è supportato: nella demenza ci sono pochi dati e una meta-analisi di 3 RCT non mostra benefici. Va riservata ai sintomi gravi, informando del rischio di mortalità. È però l'antipsicotico con la mortalità più bassa nella demenza.
+</li>
+<li><span class="b b-ok">OK</span> "300 mg antidepressiva per blocco 5-HT2A/2C e norquetiapina sul trasportatore della NA; 800–900 mg prevale il D2": le fasce di dose sono coerenti con le indicazioni della monografia Lexicomp (25–100 mg per l'insonnia, 300 mg nella depressione bipolare, 400–800 mg nella schizofrenia, massimo 800 mg). <span class="b b-rcp">RCP</span> Il meccanismo è confermato dall'RCP di Seroquel (paragrafo 5.1, verificato il 7 dicembre 2026): l'inibizione del trasportatore della noradrenalina e l'agonismo parziale 5-HT1A della norquetiapina «potrebbero contribuire» all'effetto antidepressivo. La monografia Lexicomp cita solo l'affinità della norquetiapina per i recettori muscarinici, che spiega gli effetti anticolinergici.
+</li>
+<li><span class="b b-ok">OK</span> ECG di base con QTc: è tra gli atipici a rischio di QT più alto, con effetto dose-dipendente. Evitarla con fattori di rischio per QT lungo o altri farmaci QT-attivi.
+</li>
+<li><span class="b b-ok">OK</span> Effetti avversi: sedazione, aumento di peso, rischio di diabete e dislipidemia, stipsi e bocca secca (tra gli atipici più anticolinergici), ipotensione ortostatica con tachicardia (soprattutto in titolazione). <span class="b b-corr">CORRETTO</span> Discinesia tardiva: possibile, ma è tra gli atipici a rischio più basso.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Interazioni rilevanti per il neurologo: è metabolizzata dal CYP3A4. Con la carbamazepina può servire una dose fino a 5 volte più alta; con inibitori forti del 3A4 (es. ritonavir, voriconazolo) ridurla a un sesto.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Non alza la prolattina. Il produttore (USA) raccomanda la lampada a fessura per la cataratta, ma le prove sono deboli.
+</li>
+<li><strong><span class="b b-corr">CORRETTO</span> Nel Parkinson:</strong> il paragrafo dello schema sulla dose serale e diurna riprende quasi alla lettera l'articolo UpToDate sui sintomi non motori del Parkinson. L'articolo però fa partire la quetiapina da <strong>12,5 mg la sera</strong> (non 25 mg), con aumenti fino a 100 mg la sera; se servono dosi di giorno, anche queste partono da 12,5 mg, fino a 100 mg. Le prove di efficacia sono contrastanti (un solo studio controllato con placebo su cinque è positivo), ma il farmaco è molto usato e peggiora poco il parkinsonismo.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Dosi della monografia Lexicomp:</strong>
+<ul>
+<li>psicosi nel Parkinson: 12,5–25 mg la sera, +12,5–25 mg ogni 1–2 settimane; negli studi 40–185 mg/die; alcuni esperti arrivano a 100 mg la sera più una dose al mattino, fino a 200 mg/die;
+</li>
+<li>agitazione o psicosi grave nella demenza: 25 mg la sera, fino a 75 mg × 2; sospendere se non c'è risposta entro circa 4 settimane e tentare la sospensione entro 4 mesi;
+</li>
+<li>delirium in terapia intensiva: 50 mg × 2, fino a 400 mg/die (nei pazienti fragili 12,5 mg × 2);
+</li>
+<li>insonnia: 25–100 mg la sera, solo se c'è un disturbo psichiatrico associato.
+</li></ul>
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Evitarla con QTc di base &gt;450 ms o fattori di rischio per QT lungo; con QTc &gt;500 ms o aumento &gt;60 ms ridurre la dose o cambiare farmaco. Nessun aggiustamento per la funzione renale; nella cirrosi partire da 25 mg ed evitarla in Child C. Nell'anziano la clearance è ridotta del 40%: bastano dosi basse. Se la terapia è sospesa da più di una settimana va rititolata da capo.
+</li></ul>
+<h3 id="antipsicotici-atipici-clozapina">Clozapina (Leponex)</h3>
+<ul>
+<li><span class="b b-corr">CORRETTO – RCP, nota AIFA/EMA dell'8 settembre 2025</span> Prima di iniziare basta la conta dei neutrofili: <strong>≥1500/mm³</strong> (≥1000 nella neutropenia etnica benigna confermata). Le soglie dello schema (GB ≥3500, neutrofili ≥2000) sono superate e il controllo dei globuli bianchi è stato eliminato.
+</li>
+<li><span class="b b-corr">CORRETTO – RCP 2025</span> Calendario dei neutrofili: <strong>settimanale per 18 settimane</strong>, poi <strong>mensile fino alla fine del primo anno</strong>. Se nel primo anno non c'è stata neutropenia, <strong>ogni 12 settimane</strong> nel secondo anno; dopo 2 anni senza neutropenia, <strong>una volta l'anno</strong>. Controlli in più nell'anziano e se si aggiunge acido valproico. Il vecchio schema "ogni 4 settimane per tutta la terapia" non vale più; lo schema originale ("ogni 4 mesi") era comunque sbagliato.
+</li>
+<li><span class="b b-corr">CORRETTO – RCP 2025</span> Neutropenia in corso: tra 1000 e 1500/mm³ controllo mensile se si stabilizza o si risolve. Sotto 1000/mm³ (sotto 500 nella neutropenia etnica benigna) sospendere subito e non riesporre mai il paziente; poi controlli settimanali per 4 settimane. Le soglie USA riportate da UpToDate sono diverse e non vanno usate in Italia.
+</li>
+<li><span class="b b-agg">AGGIUNTO – RCP 2025</span> Ripresa dopo un'interruzione: dopo 4 settimane o più si torna ai controlli settimanali e si ritarata la dose. Chi è in terapia da meno di 2 anni o ha avuto neutropenia richiede controlli più stretti anche dopo pause di 3 giorni–4 settimane. Ricordare a ogni visita di segnalare subito febbre o sintomi di infezione: in quel caso si fa la conta subito.
+</li>
+<li><strong><span class="b b-corr">CORRETTO – RCP</span> Titolazione nella psicosi del Parkinson:</strong> dose iniziale <strong>non oltre 12,5 mg la sera</strong>. Poi aumenti di 12,5 mg, al massimo 2 a settimana, fino a 50 mg, non prima della fine della seconda settimana. Il massimo è 100 mg/die in 1–2 dosi. La titolazione dello schema (25 mg dalla seconda settimana, poi +25 mg a settimana) è più rapida di quella prevista. Se la terapia si interrompe per più di 2 giorni, si riparte da 12,5 mg.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Miocardite:</strong> rischio fino a 1 su 500, mediana d'insorgenza 16 giorni, 90% entro 8 settimane. UpToDate suggerisce troponina ad alta sensibilità e PCR al basale e ogni settimana per almeno 8 settimane, insieme ai sintomi (malessere, dolore toracico, dispnea, febbre, tachicardia). Se confermata: sospendere e non riesporre.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Convulsioni:</strong> dose-dipendenti (1% fino a 300 mg, 2,7% tra 300 e 600, 4,4% oltre 600). Relativamente controindicata nell'epilessia; se necessaria, va gestita col neurologo, con antiepilettici a livelli terapeutici e titolazione più lenta.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Ipomotilità intestinale:</strong> colpisce la maggior parte dei pazienti e può arrivare all'ileo paralitico, anche fatale. Chiedere della stipsi a ogni visita; lassativi profilattici.
+</li>
+<li><span class="b b-corr">CORRETTO</span> Discinesia tardiva: la clozapina non la causa, ed è anzi indicata in chi la sviluppa. Può comunque dare sintomi extrapiramidali e sindrome neurolettica maligna, raramente.
+</li>
+<li><span class="b b-ok">OK</span> Scialorrea (30% o più), sedazione, aumento di peso e diabete, tachicardia, febbre iniziale. <span class="b b-agg">AGGIUNTO</span> Scialorrea: atropina sublinguale o ipratropio spray, poi glicopirronio la sera; nei casi refrattari tossina botulinica nelle ghiandole salivari. Altri effetti: ipotensione ortostatica, incontinenza urinaria, possibile tromboembolismo venoso.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Interazioni: è metabolizzata soprattutto dal CYP1A2. Il fumo dimezza i livelli: se un fumatore viene ricoverato e smette, ridurre la dose del 30–50%. Fluvoxamina e ciprofloxacina possono richiedere di scendere a un terzo della dose. Carbamazepina e fenitoina ne riducono i livelli; la carbamazepina va evitata anche per la tossicità midollare additiva.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> ECG al basale e una volta raggiunta la dose di mantenimento. Dosi saltate (UpToDate, nella schizofrenia): dopo 1 giorno ripartire dal 40–50% della dose, dopo 2 giorni dal 25%; l'RCP prevede di ripartire da 12,5 mg se la pausa supera i 2 giorni.
+</li></ul>
+<h3 id="antipsicotici-atipici-risperidone">Risperidone (Risperdal)</h3>
+<ul>
+<li><span class="b b-ok">OK</span> Prolattina: è l'atipico che la alza di più (con galattorrea, disturbi mestruali, disfunzione sessuale); associato anche ad adenoma ipofisario (0,5 casi su 1000). Chiedere di questi sintomi a ogni visita per 12 settimane, poi una volta l'anno.
+</li>
+<li><span class="b b-ok">OK</span> Parkinsonizzante: rischio extrapiramidale più alto tra gli atipici. <span class="b b-agg">AGGIUNTO</span> Da evitare nel Parkinson e nella demenza a corpi di Lewy.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> È metabolizzato dal CYP2D6: fluoxetina, paroxetina e, in misura minore, bupropione ne aumentano i livelli.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Nella demenza ha una mortalità aggiuntiva tra le più alte (vedi sezione demenza). Le dosi dello schema (0,25 mg × 2, massimo 2 mg) non sono trattate nelle fonti.
+</li></ul>
+<h3 id="antipsicotici-atipici-olanzapina">Olanzapina</h3>
+<ul>
+<li><span class="b b-ok">OK</span> Peso: con la clozapina ha il rischio metabolico più alto (peso, diabete, dislipidemia). Uso per periodi brevi, come dice lo schema.
+</li>
+<li><span class="b b-corr">CORRETTO</span> Dosi nella demenza: 2,5 mg al giorno fino a un massimo di 5 mg due volte al giorno. Il massimo dello schema (10 mg × 2) supera quanto suggerito nell'anziano. Sintomi extrapiramidali bassi fino a 5 mg/die.
+</li>
+<li><span class="b b-ok">OK</span> Nella demenza è una delle due scelte preferite, con la quetiapina.
+</li>
+<li><span class="b b-ok">OK</span> Uso "ponte" all'avvio dell'antidepressivo: la fonte descrive questa sovrapposizione nelle prime settimane, ma con la quetiapina.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Il fumo ne riduce i livelli del 30%. Olanzapina im e benzodiazepine parenterali vanno distanziate di almeno 60 minuti (raccomandazione EMA). Da evitare nel Parkinson.
+</li></ul>
+<h3 id="antipsicotici-atipici-aripiprazolo-e-brexpiprazolo">Aripiprazolo e brexpiprazolo</h3>
+<ul>
+<li><span class="b b-ok">OK</span> Aripiprazolo: il più sicuro sul cuore e sul metabolismo, non alza la prolattina. Tra le opzioni più utili se l'antipsicotico ha causato disfunzione sessuale.
+</li>
+<li><span class="b b-ok">OK</span> "Parkinsonizzante": il rischio extrapiramidale è elevato, soprattutto acatisia. <span class="b b-agg">AGGIUNTO</span> Dà più insonnia (18%) che sonnolenza.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Interazioni: è metabolizzato dai CYP 2D6 e 3A4. Con carbamazepina raddoppiare la dose; con fluoxetina o altri inibitori dimezzarla. Associato ad altri antipsicotici può ridurne paradossalmente l'effetto (è un agonista parziale). Emivita di 75 ore.
+</li>
+<li><span class="b b-corr">CORRETTO</span> Brexpiprazolo "come Abilify ma procognitivo": l'effetto procognitivo non è documentato. Rispetto all'aripiprazolo ha minore attività intrinseca sul D2 ed emivita di 91 ore. Gli inibitori del 2D6 o del 3A4 ne raddoppiano i livelli; la rifampicina li riduce del 75%. <span class="b b-nv">NON VERIFICATO</span> L'indicazione USA nell'agitazione dell'Alzheimer non è trattata in queste fonti.
+</li></ul>
+</section>
+<section id="antipsicotici-tipici-e-agitazione-acuta">
+<h2>Antipsicotici tipici e agitazione acuta</h2>
+<p>L'associazione aloperidolo 5 mg + lorazepam 2 mg im è confermata come prima scelta nell'agitazione grave. Ci sono però tre correzioni. L'aloperidolo ev ha un rischio di QT lungo nettamente maggiore. La benzodiazepina si associa per sedare prima, non per prevenire gli effetti extrapiramidali. Nell'anziano le dosi vanno dimezzate e le benzodiazepine evitate.</p>
+<h3 id="antipsicotici-tipici-e-agitazione-acuta-principi-dei-tipici">Principi dei tipici</h3>
+<ul>
+<li><span class="b b-ok">OK</span> Bloccano il D2; i diversi effetti su recettori H1, muscarinici e alfa-1 spiegano sedazione, effetti anticolinergici e ipotensione. Alta potenza (aloperidolo, flufenazina): pochi effetti sedativi e anticolinergici, molti extrapiramidali. Bassa potenza (clorpromazina): molto sedativi e anticolinergici, meno extrapiramidali.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Discinesia tardiva: circa 5–6,5% l'anno, più nell'anziano; molto più frequente che con gli atipici. Valutarla ogni 3–6 mesi.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Tutti alzano la prolattina (2–3 volte la norma) e abbassano la soglia convulsiva. Sindrome neurolettica maligna possibile con tutti.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Interazioni: fluoxetina, paroxetina e bupropione (inibitori del 2D6) e carbamazepina (induttore) ne modificano i livelli.
+</li></ul>
+<h3 id="antipsicotici-tipici-e-agitazione-acuta-aloperidolo">Aloperidolo (Haldol)</h3>
+<ul>
+<li><span class="b b-ok">OK</span> È l'antagonista D2 più potente, con il rischio extrapiramidale più alto: 21–31% dei pazienti in 3–8 settimane. Basso rischio metabolico.
+</li>
+<li><span class="b b-corr">CORRETTO</span> "Via im o ev": per via orale e im l'effetto sul QT è minimo. Per via ev invece il rischio di QT lungo e torsione di punta è maggiore, soprattutto sopra i 35 mg/die: servono ECG e potassio prima, e monitoraggio cardiaco continuo durante e per 2–3 ore dopo. <span class="b b-rcp">RCP</span> Confermato: in Italia Haldol 5 mg/ml è autorizzato per uso intramuscolare. RCP armonizzato europeo: nell'agitazione grave 5 mg im, ripetibile ogni ora fino al controllo, massimo 20 mg/die (di solito bastano 15). Nell'anziano si parte da 0,5 mg, massimo 5 mg/die. ECG basale raccomandato prima della dose im, monitoraggio ECG continuo se si ripetono le dosi; sospendere se QTc &gt;500 ms. Controindicato in Parkinson, demenza a corpi di Lewy, paralisi sopranucleare progressiva, QT lungo, ipokaliemia non corretta e con altri farmaci che allungano il QT.
+</li>
+<li><span class="b b-corr">CORRETTO</span> "Associato a benzodiazepine per ridurre gli effetti extrapiramidali": l'associazione serve a sedare più in fretta e con meno eventi avversi rispetto alla sola benzodiazepina. Gli anticolinergici in profilassi non sono consigliati: le distonie acute sono rare (circa 1%) e si trattano al bisogno (es. difenidramina o un anticolinergico im/ev).
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Da evitare nel Parkinson e nella demenza a corpi di Lewy (reazioni gravi, anche fatali). Nell'anziano 0,5–1 mg nell'agitazione lieve; dimezzare comunque le dosi.
+</li></ul>
+<h3 id="antipsicotici-tipici-e-agitazione-acuta-clorpromazina">Clorpromazina (Largactil)</h3>
+<ul>
+<li><span class="b b-ok">OK</span> Meno usata per gli effetti cardiovascolari: è tra i tipici più a rischio di QT lungo e dà ipotensione ortostatica, soprattutto per via parenterale. Fare ECG e potassio prima di iniziare.
+</li>
+<li><span class="b b-corr">CORRETTO</span> L'ipotensione dipende dal blocco alfa-1, non dall'effetto anticolinergico.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Ittero colestatico nell'1–2% (di solito nel primo mese); agranulocitosi 0,13%; alto rischio metabolico e di depositi oculari ad alte dosi. Il fumo ne riduce i livelli.
+</li>
+<li><span class="b b-rcp">RCP</span> Verificato sull'RCP: vomito e singhiozzo incoercibile sono indicazioni autorizzate, con 25–50 mg im 2–3 volte al giorno. Per via parenterale l'RCP raccomanda di non superare 25 mg nelle prime 24 ore, salvo necessità a giudizio dello specialista; nei disturbi psichiatrici acuti 25 mg im, ripetibili. Iniettare a paziente sdraiato, che resta in clinostatismo per 30–60 minuti; in caso di ipotensione non usare adrenalina. Controindicata, tra l'altro, nell'epilessia non trattata, nella miastenia e nelle discrasie ematiche; cautela nel Parkinson.
+</li></ul>
+<h3 id="antipsicotici-tipici-e-agitazione-acuta-clotiapina-e-promazina">Clotiapina (Entumin) e promazina (Talofen)</h3>
+<ul>
+<li><strong><span class="b b-rcp">RCP</span> Clotiapina (Entumin):</strong> gocce 100 mg/ml (1 ml = 30 gocce, quindi 1 goccia ≈ 3,3 mg), compresse da 40 mg, fiale da 40 mg/4 ml im o ev. Nelle psicosi acute 100–120 mg/die (im, ev o per bocca in dosi frazionate), da raggiungere in 4–5 giorni; nell'eccitamento acuto fino a 360 mg/die. Mantenimento 40–60 mg/die; nei quadri nevrotici 10–30 mg/die. I 40–80 mg im dello schema rientrano in questi limiti. Nell'anziano dose da ridurre, senza valori precisi.
+</li>
+<li><strong><span class="b b-rcp">RCP</span> Clotiapina, avvertenze:</strong> abbassa la soglia convulsiva (controindicata nell'epilessia non trattata; evitare dosi alte e cambi bruschi in chi è a rischio), cautela col QT, mortalità aumentata nella demenza. Evitare l'associazione con la levodopa; non usare anticolinergici in profilassi. Il testo dell'RCP risale al 2012.
+</li>
+<li><strong><span class="b b-rcp">RCP</span> Promazina (Talofen):</strong> fiale da 50 mg (25 mg/ml). Nell'agitazione acuta 50 mg im, ripetibili dopo 30 minuti se l'agitazione persiste, massimo 300 mg/die; nell'anziano mezza o una fiala. Per via endovenosa solo in fleboclisi diluita, mai in bolo. Gocce: 1 goccia = 2 mg; nell'anziano 20–60 mg/die, massimo 200 mg/die.
+</li>
+<li><strong><span class="b b-rcp">RCP</span> Promazina, avvertenze:</strong> cautela nel Parkinson (parkinsonismo e distonia), nell'epilessia, col QT, nella disfagia (polmonite ab ingestis) e nella demenza. Sedazione marcata da blocco H1.
+</li>
+<li><strong><span class="b b-rcp">RCP</span> Delorazepam (En) fiale:</strong> 0,5, 2 e 5 mg. L'RCP lo autorizza per via parenterale anche nell'ansia acuta e nell'agitazione psicomotoria, ma riporta dosi solo per premedicazione endoscopica e preanestesia (es. 2 mg im). Per lo 0,5–1 mg dello schema non c'è quindi una dose ufficiale. Nell'anziano: più cadute, sedazione e amnesia; rischio di depressione respiratoria, soprattutto con oppioidi.
+</li></ul>
+<h3 id="antipsicotici-tipici-e-agitazione-acuta-agitazione-acuta-lo-schema-rivisto">Agitazione acuta: lo schema rivisto</h3>
+<ul>
+<li><span class="b b-agg">AGGIUNTO</span> Prima di tutto: de-escalation verbale e offerta di un farmaco per bocca, se si può farlo in sicurezza. Cercare una causa medica: glicemia capillare sempre in caso di delirium o agitazione grave.
+</li>
+<li><strong><span class="b b-ok">OK</span> Agitazione grave o violenta:</strong> aloperidolo 5 mg + lorazepam 2 mg im. <span class="b b-agg">AGGIUNTO</span> Si può ripetere dopo 15 minuti. Fare un ECG se servono più dosi di antipsicotico; monitor cardiaco se QTc &gt;460 ms o aumento ≥60 ms. Saturimetria continua se età &gt;65 anni, intossicazione alcolica, più sedativi parenterali in 60 minuti o paziente contenuto.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Agitazione lieve-moderata:</strong> per bocca lorazepam 2–4 mg, oppure un atipico (olanzapina 5–10 mg orodispersibile, risperidone 2 mg), oppure aloperidolo 5 mg. Nella psicosi primaria, se il paziente rifiuta la via orale: aloperidolo 5 mg im oppure olanzapina 5–10 mg im.
+</li>
+<li><strong><span class="b b-corr">CORRETTO</span> Agitazione ansiosa senza psicosi:</strong> le benzodiazepine sono la prima scelta nell'agitazione da intossicazione, astinenza o di causa non definita. <strong>Nell'anziano però vanno evitate</strong> (reazioni paradosse, depressione respiratoria). Nella demenza non sono raccomandate, salvo brevi episodi di stress e con molecole a emivita breve.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Anziano (≥65 anni):</strong> dimezzare la dose iniziale di qualsiasi calmante. Per bocca la quetiapina 25–50 mg è un'opzione, soprattutto nella demenza e nel Parkinson, anche se le prove nell'agitazione acuta sono limitate.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Parkinson:</strong> evitare i tipici, il risperidone e l'olanzapina; usare quetiapina, clozapina o pimavanserina. <strong>Demenza a corpi di Lewy:</strong> evitare gli antipsicotici; se indispensabili, quetiapina o clozapina a dosi molto basse.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Situazioni particolari:</strong> nell'astinenza alcolica con delirium, benzodiazepine (gli antipsicotici vanno evitati). Nel delirium anticolinergico evitare gli antipsicotici. Nell'intossicazione alcolica, attenzione alle benzodiazepine (depressione respiratoria).
+</li>
+<li><span class="b b-rcp">RCP</span> Abilify im, Entumin, Largactil, delorazepam e trazodone nell'agitazione non sono trattati in questo articolo, che usa droperidolo e midazolam (poco usati in Italia); i primi quattro sono stati verificati sull'RCP (vedi le rispettive voci). Attenzione al Largactil: i 25–50 mg im dello schema superano il limite dell'RCP di 25 mg nelle prime 24 ore. Il trazodone ha dati solo nell'agitazione della demenza, per bocca (25–50 mg la sera), non nell'agitazione acuta in emergenza. <span class="b b-rcp">RCP</span> Abilify im (verificato sull'RCP): una fiala contiene 9,75 mg (1,3 ml); intervallo di dose 5,25–15 mg. Una seconda iniezione si può fare dopo almeno 2 ore; non più di 3 iniezioni in 24 ore; massimo 30 mg/die sommando tutte le formulazioni. Solo intramuscolo. È indicato nell'agitazione da schizofrenia o mania, non nella psicosi da demenza. Con benzodiazepine parenterali: rischio di sedazione eccessiva e depressione cardiorespiratoria.
+</li></ul>
+</section>
+<section id="psicofarmaci-nella-demenza">
+<h2>Psicofarmaci nella demenza</h2>
+<p>Nella demenza gli antipsicotici si usano solo per sintomi gravi o pericolosi, dopo aver escluso le cause trattabili e provato gli interventi non farmacologici, e sempre informando la famiglia sul rischio di morte. Per la depressione e l'agitazione con componente affettiva si preferiscono SSRI come citalopram e sertralina.</p>
+<h3 id="psicofarmaci-nella-demenza-prima-dei-farmaci">Prima dei farmaci</h3>
+<ul>
+<li><span class="b b-agg">AGGIUNTO</span> Agitazione o comportamento nuovi: cercare una causa. Le più comuni sono infezioni (urine, polmone), delirium, farmaci (anticolinergici, benzodiazepine, sedativi), dolore (scala PAINAD se il paziente non comunica), insonnia, deficit di vista o udito.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Interventi non farmacologici: distrazione e reindirizzamento, routine strutturate, attività, musica, esercizio fisico, luce al mattino, formazione di chi assiste. Il dolore va trattato con analgesici a orario.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Inibitori delle colinesterasi: effetto modesto sui sintomi comportamentali, ma vale la pena provarli nella demenza lieve-moderata. Nella demenza a corpi di Lewy la risposta può essere migliore.
+</li></ul>
+<h3 id="psicofarmaci-nella-demenza-antidepressivi">Antidepressivi</h3>
+<ul>
+<li><span class="b b-agg">AGGIUNTO</span> Depressione nella demenza: si preferiscono gli SSRI. Sertralina (da 25 mg) e citalopram (massimo 20 mg nell'anziano) sono i più usati. Fluoxetina sconsigliata (emivita lunga, interazioni); paroxetina sconsigliata (la più anticolinergica).
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Agitazione e paranoia nell'Alzheimer: citalopram 10–20 mg può essere utile quando c'è una componente affettiva. All'inizio si può sovrapporre per qualche settimana un antipsicotico (es. quetiapina) in attesa dell'effetto. Le prove di efficacia sono comunque limitate.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Trazodone: 25 mg la sera per l'insonnia, raramente oltre 100–150 mg. Sui sintomi comportamentali non si è dimostrato migliore del placebo.
+</li>
+<li><span class="b b-corr">CORRETTO</span> Scelta dello schema "nel depresso demente escitalopram o vortioxetina": la fonte indica citalopram e sertralina e non tratta queste due molecole. La mirtazapina non è risultata migliore del placebo nella depressione dell'Alzheimer.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Triciclici da evitare: peggiorano la confusione. In uno studio l'amitriptilina è stata sospesa dal 58% dei pazienti, la fluoxetina dal 22%. Se proprio serve un triciclico, la nortriptilina è meglio tollerata.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Apatia: prima un inibitore delle colinesterasi; poi un antidepressivo o metilfenidato a basse dosi (da 5 mg al mattino, massimo 10 mg × 2, ultima dose entro pranzo).
+</li>
+<li><span class="b b-ok">OK</span> Nella demenza frontotemporale i serotoninergici hanno qualche prova di beneficio, da studi soprattutto osservazionali.
+</li></ul>
+<h3 id="psicofarmaci-nella-demenza-antipsicotici">Antipsicotici</h3>
+<ul>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Mortalità:</strong> tutti gli antipsicotici aumentano la mortalità nell'anziano con demenza (OR 1,5–1,7); i dati su un aumento di ictus sono contrastanti. L'aumento assoluto nei primi 6 mesi è del 3,8% con aloperidolo (1 morto ogni 26 trattati), 3,7% con risperidone, 2,5% con olanzapina, 2,0% con quetiapina (1 ogni 50). Il rischio cresce con la dose. Va spiegato alla famiglia.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Scelte preferite: olanzapina da 2,5 mg fino a 5 mg × 2, oppure quetiapina da 25 mg la sera fino a 75 mg × 2, oppure pimavanserina 34 mg. Un solo farmaco, dose bassa, titolazione lenta.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> I tipici non hanno prove chiare di beneficio, tranne forse l'aloperidolo sull'aggressività, e danno molti effetti extrapiramidali e peggioramento cognitivo anche a 1–5 mg.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Tentare di ridurre e sospendere entro 4 mesi nei pazienti che hanno risposto senza ricadute precedenti. Valutare il rischio di caduta all'avvio e periodicamente.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Demenza a corpi di Lewy:</strong> ipersensibilità grave, anche fatale. Se indispensabile, solo quetiapina o clozapina a dosi molto basse (la clozapina con il monitoraggio dell'emocromo). Mai risperidone né tipici.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Benzodiazepine sconsigliate (peggiorano marcia e cognizione, possibile agitazione paradossa); antistaminici sedativi come la difenidramina da evitare. Prove insufficienti per carbamazepina, valproato, gabapentin, melatonina.
+</li></ul>
+</section>
+<section id="psicofarmaci-nel-parkinson">
+<h2>Psicofarmaci nel Parkinson</h2>
+<p>Nel Parkinson depresso si parte da un SSRI o un SNRI; i triciclici sono la seconda scelta. Nella psicosi prima si cercano i fattori scatenanti e si riducono gli antiparkinsoniani; poi, se serve, si usa clozapina o quetiapina partendo da 12,5 mg la sera. Tipici, risperidone e olanzapina vanno evitati.</p>
+<h3 id="psicofarmaci-nel-parkinson-depressione-e-ansia">Depressione e ansia</h3>
+<ul>
+<li><span class="b b-agg">AGGIUNTO</span> Prima scelta SNRI o SSRI (venlafaxina, citalopram, sertralina, paroxetina hanno qualche prova nel Parkinson). Triciclici (amitriptilina, nortriptilina) se SSRI e SNRI non bastano, soprattutto con tremore dominante, accettando gli effetti anticolinergici (cognitività, ipotensione, cadute). Evitare gli antipsicotici per potenziare l'antidepressivo.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Il pramipexolo migliora anche la depressione: utile se il controllo motorio non è ottimale.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Rischi degli antidepressivi nel Parkinson: allungamento del QT, raro peggioramento motorio (più nell'anziano e con interazioni), peggioramento di gambe senza riposo e disturbo comportamentale in sonno REM. Il bupropione è quello che li peggiora meno, anche se le prove sulla sua efficacia nel Parkinson sono scarse.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> IMAO-B (selegilina, rasagilina) con antidepressivi: rischio teorico di sindrome serotoninergica, ma rarissimo alle dosi raccomandate (selegilina fino a 10 mg, rasagilina fino a 1 mg).
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Ansia: prima escludere che sia un fenomeno di fine dose (wearing-off) o acatisia, che si gestiscono aggiustando la levodopa. Poi SSRI, SNRI, mirtazapina o buspirone, alle stesse dosi della depressione. Anche la psicoterapia funziona.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Apatia senza depressione: si può considerare la rivastigmina (un solo piccolo studio).
+</li></ul>
+<h3 id="psicofarmaci-nel-parkinson-psicosi">Psicosi</h3>
+<ul>
+<li><span class="b b-agg">AGGIUNTO</span> Allucinazioni visive e deliri (spesso paranoidi) colpiscono fino al 40% dei pazienti, soprattutto in fase avanzata e con demenza. Cercare infezioni, delirium e farmaci (anticolinergici, sedativi, ansiolitici, antidepressivi).
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Se c'è un farmaco introdotto di recente in coincidenza con la psicosi, si toglie quello. Altrimenti si riducono in quest'ordine: anticolinergici, amantadina, dopaminoagonisti, IMAO-B, inibitori delle COMT; la levodopa per ultima.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Nella demenza associata al Parkinson gli inibitori delle colinesterasi possono aiutare un poco sui sintomi psicotici.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Antipsicotici preferiti:</strong> clozapina (la più efficace, ma richiede il monitoraggio dei neutrofili), quetiapina e pimavanserina (34 mg al mattino, approvata negli USA ma non in Europa). Tutti aumentano la mortalità anche nel Parkinson: dose minima e rivalutazione periodica.
+</li>
+<li><strong><span class="b b-ok">OK</span> Quetiapina:</strong> 12,5 mg la sera, fino a 100 mg; la dose serale sfrutta la sedazione nel sundowning e nell'insonnia. Se servono dosi di giorno, si parte ancora da 12,5 mg fino a 100 mg, accettando più sonnolenza diurna.
+</li>
+<li><strong><span class="b b-ok">OK</span> Clozapina:</strong> 12,5 mg la sera, poi fino a 50 mg o più (RCP: massimo 100 mg/die). Circa metà dei pazienti guarisce completamente da allucinazioni e deliri.
+</li>
+<li><span class="b b-agg">AGGIUNTO</span> Da evitare: antipsicotici tipici, risperidone e olanzapina, che peggiorano il parkinsonismo.
+</li></ul>
+<h3 id="psicofarmaci-nel-parkinson-altri-sintomi-non-motori">Altri sintomi non motori</h3>
+<ul>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Scialorrea:</strong> tossina botulinica nelle ghiandole salivari (efficace e ben tollerata) oppure glicopirronio 1 mg 3 volte al giorno, che passa poco la barriera ematoencefalica. Alternative: atropina 1% collirio sublinguale (1–2 gocce 1–2 volte al giorno), ipratropio, amitriptilina.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Fatica:</strong> escludere sonnolenza diurna, depressione, ipotiroidismo e bradicinesia non ben trattata. Metilfenidato e modafinil danno risultati deludenti.
+</li>
+<li><strong><span class="b b-agg">AGGIUNTO</span> Dolore neuropatico:</strong> si può provare gabapentin o duloxetina, per analogia con la neuropatia diabetica.
+</li></ul>
+</section>
+<section id="stato-della-verifica">
+<h2>Stato della verifica</h2>
+<p>Al 7 dicembre 2026 tutte le sezioni dello schema sono state confrontate con UpToDate e, per i farmaci italiani, con gli RCP. I tre punti che erano rimasti aperti sono stati chiusi lo stesso giorno leggendo gli RCP. Restano da controllare altrove solo le singole affermazioni etichettate <span class="b b-nv">NON VERIFICATO</span> nel testo.</p>
+<div class="tw"><table><thead><tr>
+<th>Punto</th>
+<th>Esito</th>
+<th>Fonte</th>
+</tr></thead><tbody>
+<tr><td data-l="Punto">Gocce di Laroxyl</td><td data-l="Esito">40 mg/ml, 1 goccia = 2 mg</td><td data-l="Fonte"><a href="https://www.torrinomedica.it/schede-farmaci/laroxyl/" target="_blank" rel="noopener">RCP Laroxyl, paragrafo 2</a></td></tr>
+<tr><td data-l="Punto">Soluzione orale Pregenaq</td><td data-l="Esito">20 mg/ml, dosata in ml con siringa graduata</td><td data-l="Fonte"><a href="https://www.torrinomedica.it/schede-farmaci/pregenaq/" target="_blank" rel="noopener">RCP Pregenaq, paragrafi 2 e 4.2</a></td></tr>
+<tr><td data-l="Punto">Norquetiapina ed effetto antidepressivo della quetiapina</td><td data-l="Esito">Inibizione del trasportatore della noradrenalina e agonismo parziale 5-HT1A «potrebbero contribuire» all'effetto antidepressivo</td><td data-l="Fonte"><a href="https://www.torrinomedica.it/schede-farmaci/seroquel/" target="_blank" rel="noopener">RCP Seroquel, paragrafo 5.1</a></td></tr>
+</tbody></table></div>
+</section>
+
+<p style="margin-top:28px"><a href="psicofarmaci.html">← Torna allo schema</a></p>
+
+<footer>
+<p><a href="../index.html">← Torna all'indice principale</a></p>
+<p>Fedele Luisi · contenuti sotto licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></p>
+</footer>
+</div>
+</body>
+</html>
