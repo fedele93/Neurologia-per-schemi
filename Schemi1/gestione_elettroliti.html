@@ -246,6 +246,22 @@
             gap: 0.3rem;
             margin-bottom: 0.3rem;
         }
+
+        /* Prescrizione rapida */
+        .rx-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; font-size: 0.72rem; }
+        .rx-form label { display: flex; flex-direction: column; gap: 0.1rem; color: #455a64; font-weight: 600; }
+        .rx-form select, .rx-form input { font-size: 16px; padding: 0.3rem; border: 1px solid #b0bec5; border-radius: 4px; width: 100%; background: #fff; }
+        .rx-checks { display: flex; flex-direction: column; gap: 0.25rem; margin-top: 0.4rem; font-size: 0.75rem; }
+        .rx-checks label { display: flex; align-items: center; gap: 0.35rem; }
+        .rx-checks input { width: 18px; height: 18px; }
+        .rx-hint { font-size: 0.75rem; color: #607d8b; padding: 0.3rem 0.4rem; }
+        .rx-card { border-left: 4px solid #43a047; }
+        .rx-moderata { border-left-color: #fb8c00; }
+        .rx-grave { border-left-color: #d32f2f; }
+        .rx-line { background: #fffde7; border: 1px solid #ffe082; border-radius: 4px; padding: 0.3rem; margin-bottom: 0.3rem; font-size: 0.75rem; }
+        .rx-ctrl { background: #e3f2fd; border-radius: 4px; padding: 0.3rem; margin: 0.3rem 0; font-size: 0.75rem; }
+        .rx-warn { margin: 0.2rem 0 0.3rem 0.9rem; font-size: 0.7rem; color: #455a64; }
+        .rx-copy { font-size: 0.75rem; padding: 0.35rem 0.7rem; border: 1px solid #1976d2; background: #1976d2; color: #fff; border-radius: 4px; cursor: pointer; }
     </style>
 </head>
 <body>
@@ -254,6 +270,53 @@
             <h1>DISTURBI ELETTROLITICI</h1>
             <p class="subtitle">Taccuino clinico</p>
         </header>
+
+        <!-- PRESCRIZIONE RAPIDA -->
+        <section class="section" id="prescrizione">
+            <h2 class="section-title">PRESCRIZIONE RAPIDA</h2>
+            <div class="card">
+                <div class="rx-form">
+                    <label>Disturbo
+                        <select id="rxDis">
+                            <option value="ipoK">Ipokaliemia</option>
+                            <option value="iperK">Iperkaliemia</option>
+                            <option value="ipoNa">Iponatriemia</option>
+                            <option value="iperNa">Ipernatriemia</option>
+                            <option value="ipoMg">Ipomagnesiemia</option>
+                            <option value="ipoCa">Ipocalcemia</option>
+                            <option value="iperCa">Ipercalcemia</option>
+                        </select>
+                    </label>
+                    <label><span id="rxLab">K+ (mEq/L)</span>
+                        <input id="rxVal" type="number" step="0.1" inputmode="decimal" placeholder="es. 3,1">
+                    </label>
+                    <label>Peso (kg)
+                        <input id="rxKg" type="number" step="1" inputmode="numeric" value="70">
+                    </label>
+                    <label id="rxAlbW" style="display:none">Albumina (g/dL)
+                        <input id="rxAlb" type="number" step="0.1" inputmode="decimal" placeholder="se nota">
+                    </label>
+                </div>
+                <div class="rx-checks">
+                    <label><input type="checkbox" id="rxOs" checked> Assume per bocca</label>
+                    <label><input type="checkbox" id="rxRen"> eGFR &lt;30 o oliguria</label>
+                    <label><input type="checkbox" id="rxGrav"> <span id="rxGravLab">Sintomi, paralisi o ECG alterato</span></label>
+                </div>
+            </div>
+            <div id="rxOut"></div>
+            <div class="card">
+                <h4>Quando ricontrollare (regola pratica)</h4>
+                <div class="card-content">
+                    <strong>K basso, terapia per os</strong>: dopo 24 h, poi ogni giorno fino a ≥3,5<br>
+                    <strong>K basso, terapia EV</strong>: 2–4 h dopo ogni 40 mEq (o a fine infusione); ogni 1–2 h se K &lt;2,5<br>
+                    <strong>K alto trattato</strong>: 1, 2, 4 e 6 h dopo insulina; glicemia ogni ora per 6 h<br>
+                    <strong>Na in correzione</strong>: 1 h dopo ogni bolo di NaCl 3%, poi ogni 4 h; ipernatriemia ogni 4–6 h<br>
+                    <strong>Mg EV</strong>: il mattino dopo (non subito: il Mg infuso esce dal sangue nelle ore successive)<br>
+                    <strong>Ca EV in infusione</strong>: ogni 4–6 h; ipercalcemia ogni 12–24 h con creatinina<br>
+                    <strong>Sempre</strong>: con un elettrolita alterato ricontrolla anche gli altri (K, Mg, Ca, P si correggono insieme)
+                </div>
+            </div>
+        </section>
 
         <!-- IPERCALCEMIA -->
         <section class="section">
@@ -591,13 +654,208 @@
         </section>
 
         <div class="fonti">
-            <strong>Fonti:</strong> Spasovski et al., ERBP/ESE/ESICM Clinical practice guideline on hyponatraemia, Eur J Endocrinol / NDT 2014 • Verbalis et al., Hyponatremia expert panel recommendations, Am J Med 2013 • Society for Endocrinology, Emergency management of severe symptomatic hyponatraemia 2022 • Adrogué &amp; Madias, Hypernatremia, NEJM 2000 e Chauhan et al., CJASN 2019 (velocità di correzione) • UK Kidney Association, Management of hyperkalaemia in adults, 2023 • El-Hajj Fuleihan et al., Endocrine Society guideline on hypercalcemia of malignancy, JCEM 2023 • Bollerslev et al., ESE guideline hypoparathyroidism, Eur J Endocrinol 2015 • Kardalas et al., Hypokalemia: a clinical update, Endocr Connect 2018 • Schede tecniche AIFA • Sterns e Hoorn, Overview of the treatment of hyponatremia in adults, UpToDate (aggiornato a ottobre 2026) • Gutmann e Conwit, Hypokalemic periodic paralysis, UpToDate (2025) • Revisione editoriale ottobre 2026, iponatriemia aggiornata a dicembre 2026.
+            <strong>Fonti:</strong> Spasovski et al., ERBP/ESE/ESICM Clinical practice guideline on hyponatraemia, Eur J Endocrinol / NDT 2014 • Verbalis et al., Hyponatremia expert panel recommendations, Am J Med 2013 • Society for Endocrinology, Emergency management of severe symptomatic hyponatraemia 2022 • Adrogué &amp; Madias, Hypernatremia, NEJM 2000 e Chauhan et al., CJASN 2019 (velocità di correzione) • UK Kidney Association, Management of hyperkalaemia in adults, 2023 • El-Hajj Fuleihan et al., Endocrine Society guideline on hypercalcemia of malignancy, JCEM 2023 • Bollerslev et al., ESE guideline hypoparathyroidism, Eur J Endocrinol 2015 • Kardalas et al., Hypokalemia: a clinical update, Endocr Connect 2018 • Schede tecniche AIFA • Sterns e Hoorn, Overview of the treatment of hyponatremia in adults, UpToDate (aggiornato a ottobre 2026) • Gutmann e Conwit, Hypokalemic periodic paralysis, UpToDate (2025) • Schede tecniche di Lento-Kalium, Potassion, K-Flebo, potassio cloruro 2 mEq/mL, Mag 2, Glycophos, Lokelma, Kanrenol (prescrizione rapida) • Revisione editoriale ottobre 2026, iponatriemia e prescrizione rapida aggiunte a dicembre 2026.
         </div>
         <div class="back-link">
             <a href="../index.html">← Torna all'indice principale</a>
         </div>
     </div>
 
+    <script>
+    (function () {
+        var $ = function (id) { return document.getElementById(id); };
+        var f = function (x, d) { d = d === undefined ? 0 : d; return Number(x).toFixed(d).replace('.', ','); };
+        var LAB = {
+            ipoK: ['K+ (mEq/L)', 'es. 3,1', 'Sintomi, paralisi o ECG alterato'],
+            iperK: ['K+ (mEq/L)', 'es. 6,2', 'ECG alterato (T alte, QRS largo, bradicardia)'],
+            ipoNa: ['Na+ (mEq/L)', 'es. 118', 'Sintomi gravi (crisi, sopore, coma) o lesione endocranica'],
+            iperNa: ['Na+ (mEq/L)', 'es. 156', 'Shock o ipovolemia grave'],
+            ipoMg: ['Mg (mg/dL)', 'es. 1,1', 'Sintomi, aritmie o torsione di punta'],
+            ipoCa: ['Ca totale (mg/dL)', 'es. 7,2', 'Tetania, crisi, laringospasmo o QT lungo'],
+            iperCa: ['Ca totale (mg/dL)', 'es. 13,2', 'Sintomi (confusione, sopore) o ECG alterato']
+        };
+        function blk(titolo, livello, rx, ctrl, warn) {
+            var h = '<div class="card rx-card rx-' + livello + '"><h4>' + titolo + '</h4><div class="card-content">';
+            rx.forEach(function (r) {
+                h += '<div class="rx-line"><strong>' + r[0] + '</strong><br>' + r[1] + '</div>';
+            });
+            if (ctrl) h += '<div class="rx-ctrl">⏱ <strong>Ricontrolla</strong>: ' + ctrl + '</div>';
+            if (warn && warn.length) h += '<ul class="rx-warn">' + warn.map(function (w) { return '<li>' + w + '</li>'; }).join('') + '</ul>';
+            h += '<button type="button" class="rx-copy">Copia prescrizione</button></div></div>';
+            return h;
+        }
+        function render() {
+            var dis = $('rxDis').value, v = parseFloat(($('rxVal').value || '').replace(',', '.'));
+            var kg = parseFloat($('rxKg').value) || 70, os = $('rxOs').checked, ren = $('rxRen').checked, grav = $('rxGrav').checked;
+            var alb = parseFloat(($('rxAlb').value || '').replace(',', '.'));
+            $('rxLab').textContent = LAB[dis][0]; $('rxVal').placeholder = LAB[dis][1]; $('rxGravLab').textContent = LAB[dis][2];
+            $('rxAlbW').style.display = (dis === 'ipoCa' || dis === 'iperCa') ? '' : 'none';
+            var out = $('rxOut');
+            if (isNaN(v)) { out.innerHTML = '<p class="rx-hint">Inserisci il valore per vedere la prescrizione.</p>'; return; }
+            var h = '';
+            var renW = ren ? 'Insufficienza renale: dosi dimezzate rispetto allo schema abituale e controllo anticipato' : null;
+
+            if (dis === 'ipoK') {
+                if (v >= 3.5) { out.innerHTML = '<p class="rx-hint">K ≥3,5: nessuna integrazione; cerca e togli la causa se il valore scende.</p>'; return; }
+                var def = Math.round((3.5 - v) / 0.3 * 100);
+                var w = ['Deficit stimato ≈ ' + def + ' mEq (circa 100 mEq ogni 0,3 sotto 3,5; meno se il K è solo entrato nelle cellule)',
+                    'Controlla e correggi il <strong>magnesio</strong>: senza, l\'ipokaliemia non si corregge',
+                    'EV mai in glucosata (l\'insulina sposta il K nelle cellule); in periferica max 10 mEq/h e 40 mEq/L',
+                    'Non associare sali di K a diuretici risparmiatori di K (Kanrenol, spironolattone, amiloride) senza motivo e controlli stretti',
+                    '<strong>Kanrenol</strong> (potassio canrenoato) non è un integratore: è un diuretico antialdosteronico. Utile solo per perdite renali persistenti (diuretici dell\'ansa, iperaldosteronismo, cirrosi): Kanrenol 100 mg 1 cp/die, K dopo 3–5 gg',
+                    'Debolezza flaccida acuta: pensa alla paralisi periodica (vedi sotto)'];
+                if (renW) w.unshift(renW);
+                if (v >= 3.0 && !grav) {
+                    if (os) h += blk('Lieve (3,0–3,4), per bocca', 'lieve', [
+                        ['Pr: Potassio cloruro 600 mg cps (Lento-Kalium o KCl-retard; 1 cps = 8 mEq)', 'S: ' + (ren ? '1 cps ×3/die (24 mEq/die)' : '2 cps ×3/die (48 mEq/die)') + ' dopo i pasti, con un bicchiere d\'acqua'],
+                        ['oppure Pr: Potassion bustine (1 bustina = 10 mEq)', 'S: 1 bustina ×' + (ren ? '2' : '3') + '/die dopo i pasti. Sali alcalinizzanti: meglio se c\'è acidosi; nell\'alcalosi da vomito o diuretici preferisci il cloruro']
+                    ], 'K dopo 24 h; in reparto ogni giorno fino a ≥3,5', w);
+                    else h += blk('Lieve (3,0–3,4), non per bocca', 'lieve', [
+                        ['Pr: Sodio cloruro 0,9% 500 mL + Potassio cloruro 2 mEq/mL 1 fiala da 10 mL (20 mEq)', 'S: in 2–3 h (max 10 mEq/h), ' + (ren ? '1 volta/die' : '1–2 volte/die') + '. In alternativa flacone pronto NaCl 0,9% + KCl 0,3% (20 mEq in 500 mL)']
+                    ], 'K 4–6 h dopo la fine dell\'infusione o il mattino dopo', w);
+                } else if (v >= 2.5 && !grav) {
+                    var rx = [];
+                    if (os) rx.push(['Pr: Potassio cloruro 600 mg cps (8 mEq)', 'S: ' + (ren ? '1 cps ×4/die (32 mEq/die)' : '2 cps ×4/die (64 mEq/die)') + ' dopo i pasti e alla sera']);
+                    rx.push(['Pr: Sodio cloruro 0,9% 500 mL + Potassio cloruro 2 mEq/mL 1 fiala da 10 mL (20 mEq)', 'S: in 2 h (10 mEq/h), da ripetere ' + (ren ? '1 volta' : (os ? '1–2 volte/die insieme alla terapia per bocca' : '3–4 volte/die (60–80 mEq/die)'))]);
+                    h += blk('Moderata (2,5–2,9)', 'moderata', rx, 'K 2–4 h dopo ogni 40 mEq EV, poi ogni mattina; ECG', w);
+                } else {
+                    var rx2 = [['Monitor ECG continuo', 'Paziente al letto monitorato; ECG a 12 derivazioni'],
+                        ['Pr: Sodio cloruro 0,9% 100 mL + Potassio cloruro 2 mEq/mL 1 fiala da 10 mL (20 mEq)', 'S: in 1 h solo da catetere venoso centrale con monitor (20 mEq/h); da vena periferica la stessa dose in 500 mL in 2 h. Ripeti secondo il K']];
+                    if (os) rx2.push(['+ Pr: Potassio cloruro 600 mg cps', ren ? 'S: 2 cps (16 mEq) subito e poi 1 cps ×3/die' : 'S: 3 cps (24 mEq) subito e poi 2 cps ×3–4/die']);
+                    h += blk('Grave (&lt;2,5) o con sintomi/ECG', 'grave', rx2, 'K ogni 1–2 h finché &gt;3, poi ogni 4–6 h; Mg subito', w);
+                }
+            }
+
+            if (dis === 'iperK') {
+                if (v < 5.5) { out.innerHTML = '<p class="rx-hint">K &lt;5,5: nessun trattamento acuto; rivedi farmaci e dieta se in aumento.</p>'; return; }
+                var wk = ['Escludi la pseudoiperkaliemia (emolisi, laccio prolungato, piastrinosi): ripeti il prelievo se il quadro non torna',
+                    'Sospendi: KCl e integratori, Kanrenol o spironolattone, ACE-inibitori/sartani, FANS, trimetoprim, eparina',
+                    ];
+                var sev = (v >= 6.5 || grav) ? 'grave' : (v >= 6.0 ? 'moderata' : 'lieve');
+                if (sev !== 'lieve') wk.push('Insulina: glicemia ogni ora per 6 h (ipoglicemia tardiva, più frequente con eGFR basso)');
+                var rk = [];
+                if (sev === 'grave') {
+                    rk.push(['Pr: Calcio gluconato 10% fiale 10 mL (1 g)', 'S: 3 fiale (30 mL) EV in 10 min; ripeti se l\'ECG resta alterato dopo 5–10 min (protegge il cuore, non abbassa il K)']);
+                }
+                if (sev !== 'lieve') {
+                    rk.push([(sev === 'moderata' ? 'Da considerare: ' : '') + 'Pr: Insulina rapida (Actrapid o Humulin R) 10 UI + Glucosio 50% 50 mL (25 g)', 'S: EV in 15–30 min. Se glicemia &lt;126 mg/dL: poi glucosio 10% 50 mL/h per 5 h']);
+                    rk.push(['Pr: Sodio zirconio ciclosilicato (Lokelma) 10 g bustine', 'S: 1 bustina in acqua ×3/die per 48–72 h, poi 5 g/die se serve']);
+                    if (sev === 'grave') rk.push(['+ Pr: Salbutamolo per aerosol', 'S: 10–20 mg nebulizzati in 10 min (adiuvante; meno efficace con beta-bloccanti)']);
+                } else {
+                    rk.push(['Pr: Sodio zirconio ciclosilicato (Lokelma) 10 g bustine', 'S: se il K non scende con la sospensione dei farmaci: 10 g ×3/die per 48 h, poi 5 g/die']);
+                    rk.push(['Dieta ipopotassica', 'Furosemide se il paziente è euvolemico o sovraccarico']);
+                }
+                if (ren) wk.unshift('Insufficienza renale grave o anuria: nefrologo per la dialisi se il K resta ≥6,5 o l\'ECG non migliora');
+                h += blk(sev === 'grave' ? 'Grave (≥6,5) o con ECG alterato' : (sev === 'moderata' ? 'Moderata (6,0–6,4)' : 'Lieve (5,5–5,9)'), sev, rk,
+                    sev === 'lieve' ? 'K dopo 24–72 h' : 'K a 1, 2, 4 e 6 h dall\'insulina, poi ogni 6–12 h; ECG ripetuto', wk);
+            }
+
+            if (dis === 'ipoNa') {
+                if (v >= 135) { out.innerHTML = '<p class="rx-hint">Na ≥135: non è iponatriemia.</p>'; return; }
+                var wn = ['Limite: +8 mEq/L in 24 h se Na &lt;120 o rischio di mielinolisi (alcol, malnutrizione, ipokaliemia, epatopatia)',
+                    'Preparazione NaCl 3%: da SF 500 mL togli 100 mL e aggiungi 10 fiale da 10 mL di NaCl 11,7%',
+                    'Niente SF 0,9% nella SIAD; il KCl fa salire il Na quanto il sodio',
+                    'Schema completo nella sezione Iponatremia più sotto'];
+                if (grav) h += blk('Sintomi gravi o lesione endocranica', 'grave', [
+                    ['Pr: Sodio cloruro 3% 100 mL', 'S: EV in 10 min; se i sintomi persistono ripeti fino a 3 volte (300 mL). Obiettivo +4–6 mEq/L, poi stop per il resto delle 24 h']
+                ], 'Na 1 h dopo ogni bolo, poi ogni 4 h; diuresi oraria', wn);
+                else if (v < 120) h += blk('Grave (&lt;120) senza sintomi gravi', 'moderata', [
+                    ['Pr: Sodio cloruro 3%', 'S: in infusione continua a ' + f(0.25 * kg) + ' mL/h (0,25 mL/kg/h), da regolare sul Na'],
+                    ['+ se causa rapidamente reversibile o alto rischio: Pr: Desmopressina (Minirin) 4 µg/mL fiale', 'S: 1–2 µg EV o SC ogni 6–8 h per 24–48 h, con restrizione idrica']
+                ], 'Na ogni 4 h (ogni 2 h se la diuresi aumenta con urine diluite)', wn);
+                else h += blk(v < 130 ? 'Moderata (120–129), sintomi lievi o assenti' : 'Lieve (130–134)', 'lieve', [
+                    ['Nessuna ipertonica', 'Sospendi i farmaci responsabili (tiazidici, SSRI, carbamazepina/oxcarbazepina), niente soluzioni ipotoniche, tratta la causa'],
+                    ['SIAD: restrizione idrica', 'Meno di 1 L/die (meno di 500–700 mL se (Na+K urinari)/Na plasmatico ≥1); se non basta urea 15–30 g/die per os']
+                ], v < 130 ? 'Na ogni 12–24 h' : 'Na in 24–48 h', wn.slice(2));
+            }
+
+            if (dis === 'iperNa') {
+                if (v <= 145) { out.innerHTML = '<p class="rx-hint">Na ≤145: non è ipernatriemia.</p>'; return; }
+                var tbw = 0.5 * kg, defL = tbw * (v / 140 - 1), mlh = defL * 1000 / 48;
+                var wh = ['Acqua corporea stimata al 50% del peso (60% nel giovane maschio, 45% nella donna anziana)',
+                    'Velocità: max 10 mEq/L in 24 h nelle forme croniche o di durata ignota; più rapida (1 mEq/L/h) solo se insorta in poche ore',
+                    'Aggiungi le perdite in corso (diuresi abbondante, febbre, diarrea); cerca il diabete insipido se le urine sono diluite e abbondanti'];
+                var rh = [];
+                if (grav) rh.push(['Prima il volume: Pr: Sodio cloruro 0,9%', 'S: 500–1000 mL in 30–60 min finché la pressione è stabile, poi passa all\'acqua libera']);
+                rh.push(['Deficit di acqua libera ≈ ' + f(defL, 1) + ' L', 'da correggere in circa 48 h']);
+                rh.push(['Pr: Glucosio 5%', 'S: ' + f(mlh) + ' mL/h EV + perdite in corso']);
+                if (os) rh.push(['oppure acqua per bocca o da sondino', 'S: ' + f(mlh * 4, 0) + ' mL ogni 4 h + perdite in corso (via preferibile se il paziente collabora)']);
+                h += blk(v >= 160 ? 'Grave (≥160)' : 'Ipernatriemia', v >= 160 ? 'grave' : 'moderata', rh, 'Na ogni 4–6 h; glicemia se G5% ad alte velocità', wh);
+            }
+
+            if (dis === 'ipoMg') {
+                if (v >= 1.7) { out.innerHTML = '<p class="rx-hint">Mg ≥1,7 mg/dL: nella norma.</p>'; return; }
+                var wm = ['MgSO4: 1 g = 4 mmol = 8 mEq; fiale 1 g/10 mL (10%) e 2 g/10 mL (20%)',
+                    'Antidoto (riflessi aboliti, bradipnea): calcio gluconato 10% 10 mL EV',
+                    'Ricontrolla anche K e Ca: si correggono solo dopo il Mg'];
+                if (ren) wm.unshift('Insufficienza renale: dosi dimezzate, rischio di ipermagnesiemia');
+                var rm = [];
+                if (grav) {
+                    rm.push(['Pr: Magnesio solfato 2 g (es. 1 fiala 2 g/10 mL) in Sodio cloruro 0,9% 100 mL', 'S: EV in 10–15 min (torsione di punta: in 1–2 min)']);
+                    rm.push(['poi Pr: Magnesio solfato ' + (ren ? '2–3 g' : '4–6 g') + ' in Sodio cloruro 0,9% 500 mL', 'S: in 24 h, per 3–5 giorni']);
+                } else if (v < 1.2) {
+                    rm.push(['Pr: Magnesio solfato ' + (ren ? '2 g' : '4 g') + ' in Sodio cloruro 0,9% 500 mL', 'S: in 12–24 h (max 1 g/h), per 2–3 giorni']);
+                } else if (os) {
+                    rm.push(['Pr: Mag 2 bustine 2,25 g (magnesio pidolato; 184 mg di Mg)', 'S: 1 bustina in acqua ×' + (ren ? '1' : '2–3') + '/die (dà diarrea a dosi alte)']);
+                } else {
+                    rm.push(['Pr: Magnesio solfato ' + (ren ? '1 g' : '2 g') + ' in Sodio cloruro 0,9% 100 mL', 'S: EV in 1–2 h, 1 volta/die']);
+                }
+                h += blk(grav ? 'Con sintomi o aritmie' : (v < 1.2 ? 'Grave (&lt;1,2) senza sintomi' : 'Lieve-moderata (1,2–1,6)'), grav ? 'grave' : (v < 1.2 ? 'moderata' : 'lieve'), rm,
+                    grav ? 'ECG continuo; Mg, K e Ca il mattino dopo' : ((v >= 1.2 && os) ? 'Mg dopo 3–7 giorni (prima se ricoverato con perdite in corso)' : 'Mg il mattino dopo (almeno 6–12 h dalla fine dell\'infusione), poi ogni 24–48 h'), wm);
+            }
+
+            if (dis === 'ipoCa' || dis === 'iperCa') {
+                var cc = isNaN(alb) ? v : v + 0.8 * (4 - alb);
+                var ccTxt = isNaN(alb) ? 'Ca non corretto (inserisci l\'albumina o usa il Ca ionizzato)' : 'Ca corretto per albumina = ' + f(cc, 1) + ' mg/dL';
+                if (dis === 'ipoCa') {
+                    if (cc >= 8.5) { out.innerHTML = '<p class="rx-hint">' + ccTxt + ': nella norma.</p>'; return; }
+                    var wc = [ccTxt, 'Correggi sempre prima o insieme il <strong>magnesio</strong>', 'Mai calcio e bicarbonato o fosfati nella stessa linea; cautela con digossina', 'Il calcio cloruro solo da catetere centrale (necrosi da stravaso)'];
+                    if (grav || cc < 7.0) {
+                        var mgmin = 0.5 * kg / 0.85, mgmax = 1.5 * kg / 0.85;
+                        h += blk('Sintomatica, &lt;7,0 o QT lungo', 'grave', [
+                            ['Pr: Calcio gluconato 10% fiale 10 mL (1 g = 93 mg di Ca)', 'S: 1–2 fiale in Glucosio 5% 100 mL EV in 10–20 min, ripetibile'],
+                            ['poi Pr: Calcio gluconato 10% 10 fiale in Glucosio 5% 1000 mL', 'S: a ' + f(mgmin) + '–' + f(mgmax) + ' mL/h (0,5–1,5 mg/kg/h di Ca elementare)'],
+                            ['+ appena possibile per bocca: calcio carbonato e calcitriolo', 'Calcio carbonato 1 g ×3/die ai pasti; Rocaltrol 0,25 µg ×2/die se ipoparatiroidismo']
+                        ], 'Ca (meglio ionizzato) ogni 4–6 h durante l\'infusione; ECG', wc);
+                    } else h += blk('Lieve, senza sintomi', 'lieve', [
+                        ['Pr: Calcio carbonato 1 g (400 mg di Ca)', 'S: 1 g ×2–3/die ai pasti'],
+                        ['+ Pr: Colecalciferolo (vitamina D3)', 'S: secondo il 25-OH-vitamina D; calcitriolo (Rocaltrol 0,25 µg ×2/die) se ipoparatiroidismo o insufficienza renale']
+                    ], 'Ca dopo 2–3 giorni (prima se compaiono sintomi)', wc);
+                } else {
+                    if (cc <= 10.5) { out.innerHTML = '<p class="rx-hint">' + ccTxt + ': nella norma.</p>'; return; }
+                    var wca = [ccTxt, 'Sospendi tiazidici, calcio, vitamina D, litio', 'Furosemide solo se c\'è sovraccarico di volume, dopo la reidratazione'];
+                    var rca = [];
+                    if (cc >= 12 || grav) {
+                        rca.push(['Pr: Sodio cloruro 0,9%', 'S: 200–300 mL/h per le prime ore, poi 100–150 mL/h, con diuresi 100–150 mL/h (meno se scompenso)']);
+                        if (ren) rca.push(['Pr: Denosumab (Xgeva) 120 mg', 'S: SC in dose singola (zoledronato da evitare con eGFR &lt;30)']);
+                        else rca.push(['Pr: Acido zoledronico 4 mg', 'S: in Sodio cloruro 0,9% 100 mL EV in almeno 15 min, dose singola (effetto in 2–4 giorni)']);
+                        if (cc >= 14 || grav) rca.push(['+ Pr: Calcitonina di salmone 100 UI/mL fiale', 'S: ' + f(4 * kg) + ' UI (4 UI/kg) SC o IM ogni 12 h per 48 h (effetto in poche ore)']);
+                        if (cc >= 18) rca.push(['Ca &gt;18 o insufficienza renale/scompenso', 'Nefrologo per emodialisi']);
+                    } else {
+                        rca.push(['Idratazione', 'Acqua per bocca 2–3 L/die o Sodio cloruro 0,9% 1000–1500 mL/die; cerca la causa (PTH, PTHrP, vitamina D)']);
+                    }
+                    h += blk(cc >= 14 ? 'Grave (≥14)' : (cc >= 12 ? 'Moderata (12–13,9)' : 'Lieve (10,5–11,9)'), cc >= 14 ? 'grave' : (cc >= 12 ? 'moderata' : 'lieve'), rca,
+                        cc >= 12 ? 'Ca, creatinina ed elettroliti ogni 12–24 h; bilancio idrico' : 'Ca dopo 1 settimana', wca);
+                }
+            }
+            out.innerHTML = h;
+            out.querySelectorAll('.rx-copy').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    var c = b.parentNode, t = [];
+                    c.querySelectorAll('.rx-line, .rx-ctrl').forEach(function (n) { t.push(n.innerText.replace('⏱ ', '')); });
+                    var txt = t.join('\n');
+                    var done = function () { b.textContent = 'Copiata ✓'; setTimeout(function () { b.textContent = 'Copia prescrizione'; }, 1500); };
+                    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, function () { window.prompt('Copia:', txt); });
+                    else window.prompt('Copia:', txt);
+                });
+            });
+        }
+        ['rxDis', 'rxVal', 'rxKg', 'rxAlb', 'rxOs', 'rxRen', 'rxGrav'].forEach(function (id) {
+            $(id).addEventListener('input', render); $(id).addEventListener('change', render);
+        });
+        render();
+    })();
+    </script>
 </body>
 </html>
 
