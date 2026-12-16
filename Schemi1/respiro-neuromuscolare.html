@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Respiro nel paziente neuromuscolare</title>
+<meta name="theme-color" content="#1B365D">
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5f8,#11131a);--card:light-dark(#fff,#1a1d27);--ink:light-dark(#1a1c22,#e8e9ef);
+--mute:light-dark(#5b6070,#a2a7b8);--line:light-dark(#dcdfe8,#2e3242);--acc:light-dark(#1b365d,#9db9e8);
+--accbg:light-dark(#e8eef8,#1f2a40);--warn:light-dark(#9a3412,#fdba74);--warnbg:light-dark(#fff4e8,#33241a);
+--bad:light-dark(#991b1b,#fca5a5);--badbg:light-dark(#fee2e2,#3b1a1a);
+--ok:light-dark(#166534,#86efac);--okbg:light-dark(#dcfce7,#14351f);--head:light-dark(#eef0f5,#222636)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 48px}
+header.top{padding:22px 0 6px}
+.home{font-size:.9rem;color:var(--acc);text-decoration:none}
+h1{font-size:1.7rem;line-height:1.2;margin:6px 0 6px;color:var(--acc);letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 12px;font-size:.95rem}
+.avviso{background:var(--warnbg);color:var(--warn);border-left:4px solid var(--warn);padding:10px 12px;border-radius:6px;font-size:.92rem;margin:0 0 6px}
+section{margin-top:24px}
+h2{font-size:1.25rem;margin:0 0 10px;color:var(--acc);border-bottom:2px solid var(--line);padding-bottom:6px}
+h3{font-size:1.02rem;margin:16px 0 6px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-left:1.25em}
+li{margin:5px 0}
+a{color:var(--acc)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{display:block;font-size:.85rem;color:var(--mute);margin-bottom:3px}
+input,select{width:100%;font:inherit;font-size:16px;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);min-height:44px}
+input:focus,select:focus{outline:3px solid var(--accbg);border-color:var(--acc)}
+.out{margin-top:12px;display:grid;gap:8px}
+.r{border-radius:9px;padding:10px 12px;border-left:4px solid var(--line);background:var(--head)}
+.r b{font-size:1.05rem}
+.r.ok{background:var(--okbg);border-color:var(--ok)}
+.r.warn{background:var(--warnbg);border-color:var(--warn)}
+.r.bad{background:var(--badbg);border-color:var(--bad)}
+.r small{display:block;color:var(--mute);font-size:.85rem;margin-top:2px}
+.tw{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--head);font-weight:600}
+tr:last-child td{border-bottom:0}
+.f{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;background:var(--head);padding:2px 6px;border-radius:5px}
+.fonti{font-size:.85rem;color:var(--mute)}
+.reset{font:inherit;font-size:.9rem;padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;margin-top:10px;min-height:40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="home" href="../index.html">← Neurologia per schemi</a>
+<h1>Respiro nel paziente neuromuscolare</h1>
+<p class="sub">Capacità vitale per kg di peso ideale, regola 20/30/40 e gradiente alveolo-arterioso, per GBS, miastenia, botulismo, SLA e miopatie.</p>
+<p class="avviso">Strumento di supporto: le soglie orientano il monitoraggio e la chiamata al rianimatore, ma la decisione di intubare resta clinica (fatica, secrezioni, deglutizione, andamento nel tempo). I dati restano nel browser e non vengono salvati.</p>
+</header>
+
+<section>
+<h2>1. Paziente</h2>
+<div class="box">
+<div class="grid">
+<div><label for="sesso">Sesso</label><select id="sesso"><option value="M">Maschio</option><option value="F">Femmina</option></select></div>
+<div><label for="alt">Altezza (cm)</label><input id="alt" type="number" inputmode="decimal" min="120" max="220" placeholder="es. 175"></div>
+<div><label for="eta">Età (anni)</label><input id="eta" type="number" inputmode="numeric" min="14" max="110" placeholder="es. 60"></div>
+</div>
+<div class="out" id="o-pi"></div>
+</div>
+</section>
+
+<section>
+<h2>2. Meccanica respiratoria al letto</h2>
+<div class="box">
+<div class="grid">
+<div><label for="cv">Capacità vitale (L)</label><input id="cv" type="number" inputmode="decimal" step="0.05" min="0" max="8" placeholder="es. 1,6"></div>
+<div><label for="mip">PImax / MIP (cmH₂O)</label><input id="mip" type="number" inputmode="decimal" placeholder="es. -25"></div>
+<div><label for="mep">PEmax / MEP (cmH₂O)</label><input id="mep" type="number" inputmode="decimal" placeholder="es. 35"></div>
+<div><label for="cv0">CV precedente (L), facoltativa</label><input id="cv0" type="number" inputmode="decimal" step="0.05" min="0" max="8" placeholder="per il calo %"></div>
+</div>
+<div class="out" id="o-mecc"></div>
+</div>
+<div class="tw"><table>
+<tr><th>CV (mL/kg di peso ideale)</th><th>Significato</th></tr>
+<tr><td>60–70</td><td>Normale</td></tr>
+<tr><td>≈30</td><td>Tosse debole, ristagno di secrezioni</td></tr>
+<tr><td>≈20–25</td><td>Sospiri insufficienti, atelettasie e ipossiemia; soglia della regola 20/30/40 per valutare l'intubazione</td></tr>
+<tr><td>10–15</td><td>Ipoventilazione e ipercapnia: ventilazione meccanica</td></tr>
+</table></div>
+<ul>
+<li><b>Regola 20/30/40</b> (Lawn, Arch Neurol 2001, nella GBS): CV &lt;20 mL/kg, PImax meno negativa di −30 cmH₂O, PEmax &lt;40 cmH₂O. Basta un criterio per il ricovero in terapia intensiva; più criteri, o un calo della CV di oltre il 30%, indicano un rischio alto di intubazione.</li>
+<li>Conta il <b>trend</b>: misura CV, PImax e forza dei flessori del collo ogni 2–6 h nella fase di progressione. Il conteggio a voce in un solo respiro è un buon trend al letto quando lo spirometro non c'è.</li>
+<li>Con debolezza facciale (miastenia, GBS bulbare) la tenuta della bocca è scarsa e i valori sono sottostimati: usa il boccaglio con la maschera o stringi le labbra al paziente.</li>
+<li>Paralisi del diaframma: la CV cala in posizione supina (calo &gt;20–25% rispetto al seduto); respiro paradosso addominale e ortopnea sono segni precoci.</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2>3. Emogasanalisi e gradiente A-a</h2>
+<div class="box">
+<div class="grid">
+<div><label for="fio2">FiO₂ (%)</label><input id="fio2" type="number" inputmode="decimal" min="21" max="100" value="21"></div>
+<div><label for="patm">P atmosferica (mmHg)</label><input id="patm" type="number" inputmode="decimal" min="500" max="800" value="760"></div>
+<div><label for="pao2">PaO₂ (mmHg)</label><input id="pao2" type="number" inputmode="decimal" min="20" max="700" placeholder="es. 72"></div>
+<div><label for="paco2">PaCO₂ (mmHg)</label><input id="paco2" type="number" inputmode="decimal" min="10" max="150" placeholder="es. 48"></div>
+<div><label for="ph">pH (facoltativo)</label><input id="ph" type="number" inputmode="decimal" step="0.01" min="6.8" max="7.8" placeholder="es. 7,34"></div>
+</div>
+<div class="out" id="o-ega"></div>
+</div>
+<p><span class="f">PAO₂ = FiO₂ × (Patm − 47) − PaCO₂ / 0,8</span> &nbsp; <span class="f">Gradiente A-a = PAO₂ − PaO₂</span></p>
+<ul>
+<li>Normale in aria ambiente: circa <b>età/4 + 4</b> mmHg. Il valore normale sale con la FiO₂: in ossigeno il gradiente è poco interpretabile, meglio il rapporto PaO₂/FiO₂.</li>
+<li><b>Ipercapnia con gradiente normale</b>: ipoventilazione pura, cioè "pompa" che cede (muscoli respiratori, drive centrale). È il quadro tipico della malattia neuromuscolare.</li>
+<li><b>Gradiente aumentato</b>: c'è anche un problema del parenchima o del circolo polmonare (atelettasie, polmonite da aspirazione, embolia polmonare, edema).</li>
+<li>FiO₂ approssimativa con occhialini: 21% + 4% per ogni L/min (max ≈40%). Valori indicativi, poco affidabili.</li>
+<li>La saturazione può restare buona fino a tardi, soprattutto in ossigeno: l'ipercapnia arriva prima dell'ipossiemia. L'ossigeno ad alto flusso senza ventilazione può peggiorare l'ipercapnia.</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2>Quando chiamare il rianimatore</h2>
+<ul>
+<li>Uno qualsiasi dei criteri 20/30/40, o un calo rapido della CV (oltre il 30% in 24 h).</li>
+<li>Ipercapnia (PaCO₂ &gt;45 mmHg) soprattutto con acidosi, oppure ipossiemia.</li>
+<li>Disfagia con tosse inefficace e secrezioni non gestibili (rischio di aspirazione), anche con CV ancora accettabile.</li>
+<li>Segni clinici: tachipnea, uso dei muscoli accessori, respiro paradosso, frasi spezzate, sudorazione, tachicardia, agitazione o sonnolenza.</li>
+<li>Nella GBS: disautonomia, rapida progressione e debolezza bulbare (EGRIS) aumentano il rischio.</li>
+<li>Nella miastenia la NIV precoce può evitare l'intubazione se non c'è disfagia grave né ipercapnia avanzata; nella crisi sospendi la piridostigmina se intubato.</li>
+</ul>
+</section>
+
+<section>
+<p class="fonti"><b>Fonti:</b> Lawn ND et al., Anticipating mechanical ventilation in Guillain-Barré syndrome, Arch Neurol 2001 (regola 20/30/40) • Ropper AH, Kehne SM, Guillain-Barré syndrome: management of respiratory failure, Neurology 1985 (soglie di CV in mL/kg) • Walgaard C et al., EGRIS, Ann Neurol 2010 • Racca F et al., Practical approach to respiratory emergencies in neurological diseases, Neurol Sci 2020 • peso ideale secondo Devine (formula usata da ARDSNet) • equazione dei gas alveolari e gradiente A-a atteso per età (età/4 + 4). Revisione dicembre 2026.</p>
+<button class="reset" id="reset" type="button">Azzera i campi</button>
+</section>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(String($(id).value).replace(",","."));return isFinite(v)?v:null};
+const f=(n,d=0)=>n.toLocaleString("it-IT",{minimumFractionDigits:d,maximumFractionDigits:d});
+const R=(cls,title,sub)=>'<div class="r '+cls+'"><b>'+title+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div>';
+
+function pesoIdeale(){
+  const h=num("alt");if(h===null||h<120)return null;
+  return Math.max(($("sesso").value==="M"?50:45.5)+0.91*(h-152.4),30);
+}
+
+function calcola(){
+  const pi=pesoIdeale();
+  $("o-pi").innerHTML=pi?R("","Peso ideale: "+f(pi,1)+" kg","Devine: 50 (M) o 45,5 (F) + 0,91 × (altezza − 152,4 cm). Si usa il peso ideale perché i volumi polmonari dipendono dall'altezza, non dal peso reale."):"";
+
+  /* Meccanica */
+  let o="";
+  const cv=num("cv"),mip=num("mip"),mep=num("mep"),cv0=num("cv0");
+  let crit=0,valutati=0;
+  if(cv!==null&&pi){
+    const k=cv*1000/pi;valutati++;
+    let cls="ok",txt="nella norma o lievemente ridotta";
+    if(k<15){cls="bad";txt="ipoventilazione: ventilazione meccanica";crit++}
+    else if(k<20){cls="bad";txt="sotto 20 mL/kg: criterio di intubazione";crit++}
+    else if(k<30){cls="warn";txt="tosse inefficace e rischio di atelettasie: monitoraggio stretto"}
+    else if(k<50){cls="warn";txt="ridotta: ripeti nel tempo"}
+    o+=R(cls,"CV: "+f(k,1)+" mL/kg di peso ideale","Pari a "+f(cv*1000)+" mL; "+txt+". Soglia dei 20 mL/kg per questo paziente: "+f(20*pi)+" mL.");
+  }else if(cv!==null){o+=R("","Inserisci l'altezza per riportare la CV al peso ideale")}
+  if(mip!==null){
+    const a=Math.abs(mip);valutati++;
+    const bad=a<30;if(bad)crit++;
+    o+=R(bad?"bad":a<60?"warn":"ok","PImax: −"+f(a)+" cmH₂O",bad?"Meno negativa di −30: criterio della regola 20/30/40":a<60?"Ridotta (normale di solito oltre −60/−80)":"Accettabile");
+  }
+  if(mep!==null){
+    const a=Math.abs(mep);valutati++;
+    const bad=a<40;if(bad)crit++;
+    o+=R(bad?"bad":a<60?"warn":"ok","PEmax: "+f(a)+" cmH₂O",bad?"Sotto 40: tosse inefficace, criterio della regola 20/30/40":a<60?"Ridotta: tosse a rischio":"Accettabile");
+  }
+  if(cv!==null&&cv0!==null&&cv0>0){
+    const d=(cv0-cv)/cv0*100;
+    o+=R(d>30?"bad":d>15?"warn":"ok","Variazione della CV: "+(d>=0?"−":"+")+f(Math.abs(d))+"%",d>30?"Calo oltre il 30%: rischio alto di intubazione":"Confronta sempre con la misura precedente");
+  }
+  if(valutati>=2){
+    o+=R(crit?"bad":"ok","Regola 20/30/40: "+crit+" "+(crit===1?"criterio presente":"criteri presenti")+" su "+valutati+" valutati",crit?"Terapia intensiva e rianimatore; con più criteri il rischio di intubazione è alto.":"Nessun criterio, ma conta l'andamento: ripeti la misura.");
+  }
+  $("o-mecc").innerHTML=o;
+
+  /* EGA */
+  o="";
+  const fio2=num("fio2"),patm=num("patm"),pao2=num("pao2"),paco2=num("paco2"),ph=num("ph"),eta=num("eta");
+  if(fio2!==null&&patm!==null&&paco2!==null){
+    const F=fio2/100,PA=F*(patm-47)-paco2/0.8;
+    o+=R("","PAO₂ alveolare: "+f(PA)+" mmHg");
+    if(pao2!==null){
+      const g=PA-pao2;
+      const atteso=eta!==null?eta/4+4:null;
+      let cls="ok",sub="";
+      if(F>0.22){cls="";sub="In ossigeno il gradiente cresce anche nel polmone sano: interpretalo con cautela e guarda il rapporto P/F."}
+      else if(atteso!==null){
+        if(g>atteso+5){cls="warn";sub="Aumentato (atteso ≈"+f(atteso)+" mmHg per l'età): problema anche parenchimale o vascolare (atelettasie, aspirazione, embolia)."}
+        else sub="Normale per l'età (atteso ≈"+f(atteso)+" mmHg)"+(paco2>45?": l'ipossiemia si spiega con l'ipoventilazione.":".");
+      }else sub="Inserisci l'età per il valore atteso (età/4 + 4).";
+      o+=R(cls,"Gradiente A-a: "+f(g)+" mmHg",sub);
+      const pf=pao2/F;
+      o+=R(pf<200?"bad":pf<300?"warn":"ok","PaO₂/FiO₂: "+f(pf),pf<300?"Ridotto":"Nella norma");
+    }
+    if(paco2>45){
+      let sub="Ipoventilazione: nel neuromuscolare è un segno tardivo di cedimento della pompa.";
+      let cls="bad";
+      if(ph!==null){
+        if(ph<7.35)sub="Acidosi respiratoria (pH "+f(ph,2)+"): scompenso acuto, rianimatore subito.";
+        else sub="pH "+f(ph,2)+" compensato: ipercapnia cronica o in compenso; servono comunque NIV e rivalutazione.";
+      }
+      o+=R(cls,"Ipercapnia: PaCO₂ "+f(paco2)+" mmHg",sub);
+    }
+  }
+  $("o-ega").innerHTML=o;
+}
+document.addEventListener("input",calcola);
+document.addEventListener("change",calcola);
+$("reset").addEventListener("click",()=>{["alt","eta","cv","mip","mep","cv0","pao2","paco2","ph"].forEach(i=>$(i).value="");$("fio2").value=21;$("patm").value=760;calcola()});
+calcola();
+}
+</script>
+</body>
+</html>
