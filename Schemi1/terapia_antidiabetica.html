@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terapia antidiabetica iniziale nel paziente neurologico</title>
+<meta name="description" content="Dall'HbA1c del ricovero alla terapia di partenza in attesa del diabetologo: diabete scoperto in reparto, prediabete, iperglicemia da stress, diabete noto non a target.">
+<meta name="theme-color" content="#1B365D">
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5f8,#11131a);--card:light-dark(#fff,#1a1d27);--ink:light-dark(#1a1c22,#e8e9ef);
+--mute:light-dark(#5b6070,#a2a7b8);--line:light-dark(#dcdfe8,#2e3242);--acc:light-dark(#1b365d,#9db9e8);
+--accbg:light-dark(#e8eef8,#1f2a40);--warn:light-dark(#9a3412,#fdba74);--warnbg:light-dark(#fff4e8,#33241a);
+--bad:light-dark(#991b1b,#fca5a5);--badbg:light-dark(#fee2e2,#3b1a1a);
+--ok:light-dark(#166534,#86efac);--okbg:light-dark(#dcfce7,#14351f);--head:light-dark(#eef0f5,#222636)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 48px}
+header.top{padding:22px 0 6px}
+.home{font-size:.9rem;color:var(--acc);text-decoration:none}
+h1{font-size:1.7rem;line-height:1.2;margin:6px 0 6px;color:var(--acc);letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 12px;font-size:.95rem}
+.avviso{background:var(--warnbg);color:var(--warn);border-left:4px solid var(--warn);padding:10px 12px;border-radius:6px;font-size:.92rem;margin:0 0 6px}
+section{margin-top:24px}
+h2{font-size:1.25rem;margin:0 0 10px;color:var(--acc);border-bottom:2px solid var(--line);padding-bottom:6px}
+h3{font-size:1.02rem;margin:16px 0 6px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-left:1.25em}
+li{margin:5px 0}
+a{color:var(--acc)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{display:block;font-size:.85rem;color:var(--mute);margin-bottom:3px}
+input,select{width:100%;font:inherit;font-size:16px;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);min-height:44px}
+input:focus,select:focus{outline:3px solid var(--accbg);border-color:var(--acc)}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px 12px;margin-top:6px}
+.checks label{display:flex;align-items:center;gap:8px;font-size:.95rem;color:var(--ink);margin:0;min-height:36px}
+.checks input{width:20px;height:20px;min-height:0;margin:0}
+.hint{font-size:.82rem;color:var(--mute);margin-top:6px}
+.out{margin-top:12px;display:grid;gap:8px}
+.r{border-radius:9px;padding:10px 12px;border-left:4px solid var(--line);background:var(--head)}
+.r b{font-size:1.05rem}
+.r.ok{background:var(--okbg);border-color:var(--ok)}
+.r.warn{background:var(--warnbg);border-color:var(--warn)}
+.r.bad{background:var(--badbg);border-color:var(--bad)}
+.r.info{background:var(--accbg);border-color:var(--acc)}
+.r small{display:block;color:var(--mute);font-size:.88rem;margin-top:3px}
+.r ul{margin:4px 0 0;font-size:.92rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:1px 7px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--mute);margin-bottom:3px}
+.tw{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:620px}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--head);font-weight:600}
+tr:last-child td{border-bottom:0}
+.brand{color:var(--mute);font-size:.82rem}
+.fonti{font-size:.85rem;color:var(--mute)}
+.reset{font:inherit;font-size:.9rem;padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;margin-top:10px;min-height:40px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="home" href="../index.html">← Neurologia per schemi</a>
+<h1>Terapia antidiabetica iniziale nel paziente neurologico</h1>
+<p class="sub">Dall'HbA1c del ricovero alla terapia di partenza in attesa del diabetologo: diabete scoperto in reparto, prediabete, iperglicemia da stress, diabete noto non a target.</p>
+<p class="avviso">Strumento di supporto per impostare una terapia ponte e la richiesta di consulenza: la terapia definitiva va condivisa con il diabetologo. Per la glicemia in fase acuta (insulina in reparto, chetoacidosi, stato iperosmolare) usa la pagina <a href="emergenze_glicemia.html">Gestione glicemia</a>. I dati restano nel browser e non vengono salvati.</p>
+</header>
+
+<section>
+<h2>1. Glicemia</h2>
+<div class="box">
+<div class="grid">
+<div><label for="noto">Diabete già diagnosticato?</label><select id="noto"><option value="no">No</option><option value="si">Sì</option></select></div>
+<div><label for="hba">HbA1c</label><input id="hba" type="number" inputmode="decimal" step="0.1" placeholder="es. 6,8"></div>
+<div><label for="hbu">Unità HbA1c</label><select id="hbu"><option value="pct">%</option><option value="mmol">mmol/mol</option></select></div>
+<div><label for="fpg">Glicemia a digiuno (mg/dL)</label><input id="fpg" type="number" inputmode="numeric" placeholder="es. 118"></div>
+<div><label for="gmax">Glicemia più alta (mg/dL)</label><input id="gmax" type="number" inputmode="numeric" placeholder="es. 210"></div>
+<div><label for="sint">Sintomi o catabolismo</label><select id="sint"><option value="no">No</option><option value="si">Poliuria, polidipsia, calo di peso</option><option value="cheto">Chetonuria / chetonemia</option></select></div>
+<div><label for="att">HbA1c attendibile?</label><select id="att"><option value="si">Sì</option><option value="no">No (anemia, trasfusione, emoglobinopatia…)</option></select></div>
+</div>
+<div class="out" id="o-diag"></div>
+</div>
+</section>
+
+<section>
+<h2>2. Paziente</h2>
+<div class="box">
+<div class="grid">
+<div><label for="cv">Malattia cardiovascolare</label><select id="cv"><option value="si">Sì: ictus/TIA o aterosclerosi</option><option value="no">No (es. solo emorragia cerebrale)</option></select></div>
+<div><label for="eta">Età (anni)</label><input id="eta" type="number" inputmode="numeric" placeholder="es. 68"></div>
+<div><label for="peso">Peso (kg)</label><input id="peso" type="number" inputmode="decimal" placeholder="es. 82"></div>
+<div><label for="alt">Altezza (cm)</label><input id="alt" type="number" inputmode="numeric" placeholder="es. 172"></div>
+<div><label for="egfr">eGFR (mL/min/1,73 m²)</label><input id="egfr" type="number" inputmode="numeric" placeholder="es. 75"></div>
+<div><label for="alb">Albuminuria (UACR ≥30 mg/g)</label><select id="alb"><option value="nd">Non nota</option><option value="no">No</option><option value="si">Sì</option></select></div>
+<div><label for="hf">Scompenso cardiaco</label><select id="hf"><option value="no">No</option><option value="si">Sì</option></select></div>
+<div><label for="fragile">Fragilità</label><select id="fragile"><option value="no">No</option><option value="si">Fragile, demenza o prognosi limitata</option></select></div>
+<div><label for="os">Alimentazione</label><select id="os"><option value="si">Per bocca</option><option value="no">Digiuno, disfagia grave o sondino</option></select></div>
+<div><label for="ins">Insulinemia a digiuno (µU/mL, facoltativa)</label><input id="ins" type="number" inputmode="decimal" placeholder="per HOMA-IR"></div>
+</div>
+<div id="ter-box" class="hidden">
+<p class="hint" style="margin-top:12px"><b>Terapia antidiabetica in corso</b></p>
+<div class="checks">
+<label><input type="checkbox" id="t-met"> Metformina</label>
+<label><input type="checkbox" id="t-glp"> GLP-1 RA o tirzepatide</label>
+<label><input type="checkbox" id="t-sglt"> SGLT2-i (glifozine)</label>
+<label><input type="checkbox" id="t-dpp"> DPP-4i (gliptine)</label>
+<label><input type="checkbox" id="t-su"> Sulfanilurea o glinide</label>
+<label><input type="checkbox" id="t-pio"> Pioglitazone</label>
+<label><input type="checkbox" id="t-ins"> Insulina</label>
+</div>
+</div>
+<div class="out" id="o-ter"></div>
+</div>
+</section>
+
+<section>
+<h2>Perché la glicosuria non basta</h2>
+<ul>
+<li>Il glucosio compare nelle urine solo quando la glicemia supera la <b>soglia renale, circa 180 mg/dL</b>: un diabetico con glicemie per lo più sotto 180 ha urine negative ma un'HbA1c già alta.</li>
+<li>Lo stick urine non è un test diagnostico né di screening: la diagnosi si fa con HbA1c, glicemia a digiuno o curva da carico.</li>
+<li>Chi assume un SGLT2-i ha glicosuria anche con glicemia normale.</li>
+<li><b>A tutti i ricoverati per ictus o TIA</b> va dosata l'HbA1c: distingue il diabete già presente (HbA1c ≥6,5%) dall'iperglicemia da stress (HbA1c normale).</li>
+</ul>
+</section>
+
+<section>
+<h2>Criteri diagnostici (ADA 2026)</h2>
+<div class="tw"><table>
+<tr><th></th><th>Diabete</th><th>Prediabete</th></tr>
+<tr><td>HbA1c</td><td>≥6,5% (≥48 mmol/mol)</td><td>5,7-6,4% (39-47) ADA; 6,0-6,4% (42-47) per OMS e diabetologi italiani</td></tr>
+<tr><td>Glicemia a digiuno (≥8 h)</td><td>≥126 mg/dL</td><td>100-125 mg/dL</td></tr>
+<tr><td>Curva da carico 75 g, a 2 h</td><td>≥200 mg/dL</td><td>140-199 mg/dL</td></tr>
+<tr><td>Glicemia casuale</td><td>≥200 mg/dL con sintomi tipici o crisi iperglicemica</td><td>–</td></tr>
+</table></div>
+<p>Senza iperglicemia inequivocabile servono <b>due risultati alterati</b>: due test diversi anche sullo stesso prelievo (HbA1c + glicemia a digiuno) oppure lo stesso test ripetuto. In fase acuta la glicemia a digiuno può essere alzata dallo stress: se è l'unico valore alterato, va ricontrollata dopo la dimissione.</p>
+<p><b>HbA1c non attendibile:</b> anemia sideropenica (falsamente alta), emolisi, emorragia o trasfusione recente, eritropoietina (falsamente bassa), emoglobinopatie, IRC avanzata o dialisi, gravidanza. In questi casi si usano le glicemie o la curva da carico.</p>
+</section>
+
+<section>
+<h2>Farmaci di partenza</h2>
+<div class="tw"><table>
+<tr><th>Farmaco</th><th>Avvio</th><th>Titolazione e massimo</th><th>Rene</th><th>Note per il neurologo</th></tr>
+<tr><td><b>Metformina</b> <span class="brand">(Glucophage)</span></td><td>500 mg a cena</td><td>+500 mg ogni 1-2 settimane fino a 1000 mg ×2 (dose efficace abituale 2 g; max 3 g da scheda tecnica)</td><td>eGFR 45-59: max 2 g; 30-44: max 1 g, avvio a metà dose; &lt;30 controindicata</td><td>Ai pasti. Dosare la <b>vitamina B12</b> ogni anno (neuropatia). Sospendere in disidratazione, sepsi, danno renale acuto e al momento della TC o angiografia con mezzo di contrasto; riprendere dopo 48 h con funzione renale stabile. Le compresse a rilascio prolungato non vanno frantumate</td></tr>
+<tr><td><b>Semaglutide sc</b> <span class="brand">(Ozempic)</span></td><td>0,25 mg/settimana per 4 settimane</td><td>0,5 → 1 mg/settimana (max 2 mg)</td><td>Nessun aggiustamento</td><td>Meno ictus nello studio SUSTAIN-6. Nausea e vomito iniziali: cautela se disfagia con rischio di aspirazione. Cautela nella retinopatia avanzata</td></tr>
+<tr><td><b>Dulaglutide</b> <span class="brand">(Trulicity)</span></td><td>0,75-1,5 mg/settimana</td><td>Fino a 4,5 mg/settimana</td><td>Nessun aggiustamento</td><td>Meno ictus nello studio REWIND; penna monouso semplice per chi ha un deficit motorio</td></tr>
+<tr><td><b>Empagliflozin</b> <span class="brand">(Jardiance)</span> / <b>dapagliflozin</b> <span class="brand">(Forxiga)</span></td><td>10 mg/die</td><td>Empagliflozin 25 mg solo per più effetto sulla glicemia</td><td>Effetto sulla glicemia scarso sotto 45; protezione renale e cardiaca fino a eGFR 20</td><td>Preferiti se scompenso o IRC. <b>Chetoacidosi euglicemica</b>: sospendere 3-4 giorni prima di procedure e quando il paziente mangia poco o è acutamente malato. Infezioni genitali e urinarie (cautela con catetere vescicale), disidratazione. Evitare se cadute frequenti e osteoporosi</td></tr>
+<tr><td><b>Pioglitazone</b> <span class="brand">(Actos)</span></td><td>15 mg/die</td><td>30 → 45 mg/die</td><td>Nessun aggiustamento</td><td>Meno ictus e infarti nello studio IRIS (insulino-resistenti non diabetici). ✗ scompenso, carcinoma vescicale o ematuria non indagata, osteoporosi e fratture. Edemi e aumento di peso</td></tr>
+<tr><td><b>Insulina basale</b> <span class="brand">(glargine: Lantus, Abasaglar, Toujeo; degludec: Tresiba)</span></td><td>10 U/die oppure 0,1-0,2 U/kg</td><td>+2 U ogni 3 giorni fino a glicemia a digiuno 80-130 mg/dL; se &lt;70 senza causa evidente −10-20%</td><td>Dosi più basse nell'IRC</td><td>Glucometro e istruzione del paziente o del caregiver. L'ipoglicemia può simulare un deficit focale e favorisce le cadute</td></tr>
+</table></div>
+<p class="hint">Tra parentesi un nome commerciale di riferimento. Le <b>sulfaniluree</b> non sono consigliate dalle linee guida italiane (SID-AMD) per il rischio di ipoglicemia, che dopo un ictus significa anche cadute e falsi deficit focali.</p>
+</section>
+
+<section>
+<h2>Nota AIFA 100: chi prescrive cosa</h2>
+<ul>
+<li><b>SGLT2-i, GLP-1 RA, DPP-4i e tirzepatide</b> a carico del SSN solo nel diabete tipo 2 con <b>HbA1c &gt;7%</b> (53 mmol/mol).</li>
+<li>Li possono prescrivere i medici di famiglia e gli <b>specialisti SSN abilitati dalla Regione</b> al sistema Tessera Sanitaria (quindi anche il neurologo, se abilitato).</li>
+<li>Dal 19 luglio 2025 la scheda di prescrizione resta obbligatoria per <b>GLP-1 RA e tirzepatide</b>, non più per SGLT2-i e DPP-4i.</li>
+<li>Le associazioni <b>SGLT2-i + GLP-1 RA</b> (o + DPP-4i, o + tirzepatide) solo nei centri diabetologici individuati dalla Regione.</li>
+<li>Con malattia cardiovascolare (ictus, TIA), SGLT2-i o GLP-1 RA sono preferenziali anche indipendentemente dall'HbA1c secondo ESC 2023; con HbA1c ≤7% però sono fuori Nota 100 (a carico del paziente) e conviene lasciare la scelta al diabetologo.</li>
+</ul>
+</section>
+
+<section>
+<h2>Situazioni neurologiche particolari</h2>
+<ul>
+<li><b>Ictus acuto:</b> glicemia 140-180 mg/dL con insulina, evitare &lt;70; gli antidiabetici orali si sospendono durante il ricovero e si iniziano o riprendono alla dimissione, quando il paziente è stabile e mangia regolarmente.</li>
+<li><b>Disfagia:</b> prima di avviare un orale verificare che il paziente possa deglutire le compresse; i GLP-1 RA evitano le compresse ma danno nausea e vomito nelle prime settimane.</li>
+<li><b>Steroidi ad alte dosi</b> (boli in SM, miastenia, vasculiti, edema cerebrale): l'iperglicemia è soprattutto pomeridiana. Con prednisone al mattino l'insulina più adatta è la NPH insieme allo steroide (es. 5-10 U per 10-39 mg di prednisone, 10-20 U se ≥40 mg), poi titolata.</li>
+<li><b>Neuropatia:</b> nel diabetico con neuropatia in metformina cercare il deficit di B12 prima di attribuirla al diabete.</li>
+<li><b>Demenza e fragilità:</b> target HbA1c meno stretto (fino a 8%) e priorità a evitare l'ipoglicemia.</li>
+</ul>
+</section>
+
+<section>
+<p class="fonti"><b>Fonti:</b> American Diabetes Association, Standards of Care in Diabetes 2026 (sezioni 2, Diagnosis and classification, e 9, Pharmacologic approaches) • Linea guida SID-AMD "La terapia del diabete mellito di tipo 2", SNLG-ISS, aggiornamento 2023 • Marx N et al., ESC Guidelines for the management of cardiovascular disease in patients with diabetes, Eur Heart J 2023 • Nota AIFA 100 e aggiornamento del 19/07/2025 (Determina AIFA 31/07/2025) • EMA, procedura art. 31 sulla metformina nell'insufficienza renale moderata, 2016 • Kleindorfer DO et al., AHA/ASA Guideline for the prevention of stroke in patients with stroke and TIA, Stroke 2021 • Kernan WN et al., IRIS, N Engl J Med 2016 • Marso SP et al., SUSTAIN-6, N Engl J Med 2016 • Gerstein HC et al., REWIND, Lancet 2019 • UpToDate: Wexler DJ, Initial management of hyperglycemia in adults with type 2 diabetes mellitus (agg. agosto 2026); Inzucchi SE, Glycemic management in hospitalized adults with diabetes mellitus (agg. novembre 2026) • Rapporto di iperglicemia da stress: Roberts GW et al., J Clin Endocrinol Metab 2015. Revisione dicembre 2026.</p>
+<button class="reset" id="reset" type="button">Azzera i campi</button>
+</section>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(String($(id).value).replace(",","."));return isFinite(v)?v:null};
+const f=(n,d=0)=>n.toLocaleString("it-IT",{minimumFractionDigits:d,maximumFractionDigits:d});
+const R=(cls,tag,title,sub,list)=>'<div class="r '+cls+'">'+(tag?'<span class="tag">'+tag+'</span><br>':'')+'<b>'+title+'</b>'+(sub?'<small>'+sub+'</small>':'')+(list&&list.length?'<ul>'+list.map(x=>'<li>'+x+'</li>').join("")+'</ul>':'')+'</div>';
+const chk=id=>$(id).checked;
+
+/* HbA1c sempre in % per i calcoli */
+function hbPct(){
+  const v=num("hba");if(v===null)return null;
+  return $("hbu").value==="mmol"?v/10.929+2.15:v;
+}
+const toMmol=p=>(p-2.15)*10.929;
+
+/* Diagnosi: ritorna {tipo, ...} */
+function diagnosi(){
+  const noto=$("noto").value==="si";
+  const hb=hbPct(),fpg=num("fpg"),gmax=num("gmax"),sint=$("sint").value,att=$("att").value==="si";
+  const hbOk=hb!==null&&att;
+  if(noto)return {tipo:"noto",hb,fpg,gmax,sint};
+  if(hb===null&&fpg===null&&gmax===null)return {tipo:"vuoto"};
+  const inequivocabile=gmax!==null&&gmax>=200&&sint!=="no";
+  let crit=0,quali=[];
+  if(hbOk&&hb>=6.5){crit++;quali.push("HbA1c "+f(hb,1)+"%")}
+  if(fpg!==null&&fpg>=126){crit++;quali.push("glicemia a digiuno "+f(fpg)+" mg/dL")}
+  if(inequivocabile)return {tipo:"diabete",motivo:"glicemia "+f(gmax)+" mg/dL con sintomi",hb,fpg,gmax,sint};
+  if(crit>=2)return {tipo:"diabete",motivo:"due criteri: "+quali.join(" e "),hb,fpg,gmax,sint};
+  if(hbOk&&hb>=6.5)return {tipo:"probabile",motivo:"solo HbA1c ≥6,5%",hb,fpg,gmax,sint};
+  if(fpg!==null&&fpg>=126)return {tipo:"discordante",hb,fpg,gmax,sint,hbOk};
+  const pre=(hbOk&&hb>=5.7)||(fpg!==null&&fpg>=100);
+  const stress=gmax!==null&&gmax>140;
+  return {tipo:pre?"prediabete":stress?"stress":"normale",stress,hb,fpg,gmax,sint,hbOk};
+}
+
+function target(fragile,insulina){
+  if(fragile)return {v:8,txt:"HbA1c &lt;8% (64 mmol/mol): paziente fragile, priorità a evitare l'ipoglicemia"};
+  if(insulina)return {v:7,txt:"HbA1c 6,6-7,5% (49-58 mmol/mol) con farmaci che possono dare ipoglicemia (SID-AMD)"};
+  return {v:7,txt:"HbA1c &lt;7% (53 mmol/mol); ≤6,5% se ottenibile senza ipoglicemie (SID-AMD)"};
+}
+
+function doseMetformina(egfr){
+  if(egfr===null)return "Avvio 500 mg a cena, +500 mg ogni 1-2 settimane fino a 1000 mg ×2. Serve l'eGFR per la dose massima.";
+  if(egfr<30)return null;
+  if(egfr<45)return "eGFR "+f(egfr)+": avvio 500 mg a cena, massimo 1000 mg/die; ricontrollare l'eGFR ogni 3-6 mesi.";
+  if(egfr<60)return "eGFR "+f(egfr)+": avvio 500 mg a cena, poi 500 mg ×2; massimo 2000 mg/die.";
+  return "Avvio 500 mg a cena, +500 mg ogni 1-2 settimane fino a 1000 mg ×2 (2 g/die).";
+}
+
+function calcola(){
+  const d=diagnosi();
+  $("ter-box").classList.toggle("hidden",$("noto").value!=="si");
+  let o="";
+  const hb=d.hb;
+  if(hb!==null&&hb!==undefined){
+    const eag=28.7*hb-46.7;
+    let sub="Glicemia media stimata degli ultimi 2-3 mesi: "+f(eag)+" mg/dL.";
+    if($("hbu").value==="pct")sub="= "+f(toMmol(hb))+" mmol/mol. "+sub;else sub="= "+f(hb,1)+"%. "+sub;
+    if(d.gmax!==null&&d.gmax!==undefined&&eag>0){
+      const shr=d.gmax/eag;
+      sub+=" Rapporto di iperglicemia da stress (glicemia più alta / media stimata): "+f(shr,2)+": più supera 1, più la glicemia acuta è alta rispetto al compenso abituale.";
+    }
+    o+=R("info","","HbA1c "+($("hbu").value==="pct"?f(hb,1)+"%":f(num("hba"))+" mmol/mol"),sub);
+  }
+  if($("att").value==="no"&&d.tipo!=="noto")o+=R("warn","Attenzione","HbA1c non attendibile","Non è stata usata per la diagnosi: decidi con la glicemia a digiuno e, a distanza dalla fase acuta, con la curva da carico.");
+  switch(d.tipo){
+    case "vuoto":o+=R("","","Inserisci HbA1c e glicemie","");break;
+    case "noto":o+=R("info","Scenario","Diabete noto","Vedi la terapia nella sezione 2: se è già a target non serve cambiare, salvo aggiungere un farmaco con beneficio cardiovascolare.");break;
+    case "diabete":o+=R("bad","Diagnosi","Diabete mellito","Criteri soddisfatti ("+d.motivo+"). Vedi la terapia di partenza nella sezione 2.");break;
+    case "probabile":o+=R("warn","Diagnosi","Diabete probabile: serve un secondo test",d.motivo+". Conferma con la glicemia a digiuno sullo stesso prelievo o nei giorni successivi, oppure ripetendo l'HbA1c. Un'HbA1c ≥6,5% non dipende dallo stress acuto: la terapia sotto vale se la conferma arriva.");break;
+    case "discordante":o+=R("warn","Diagnosi","Glicemia a digiuno alta con HbA1c "+(d.hbOk?"sotto 6,5%":"non disponibile o non attendibile"),"In fase acuta lo stress alza la glicemia a digiuno. Ricontrolla glicemia a digiuno e HbA1c dopo la dimissione (o curva da carico a distanza); non avviare antidiabetici orali solo per questo valore.");break;
+    case "prediabete":o+=R("warn","Diagnosi","Prediabete"+(d.stress?" con iperglicemia da stress":""),(d.hbOk&&d.hb<6?"HbA1c 5,7-5,9%: prediabete per l'ADA, non per OMS e diabetologi italiani (soglia 6,0%). ":"")+"Vedi le indicazioni nella sezione 2.");break;
+    case "stress":o+=R("warn","Diagnosi","Iperglicemia da stress","Glicemia oltre 140 mg/dL con HbA1c "+(d.hbOk?"normale":"non disponibile")+": nessun antidiabetico alla dimissione, ma ricontrollo dopo la fase acuta perché il rischio di diabete futuro è più alto.");break;
+    case "normale":o+=R("ok","Diagnosi","Nessuna alterazione glicemica","Ripeti lo screening secondo il rischio (ogni 3 anni, ogni anno se fattori di rischio).");break;
+  }
+  $("o-diag").innerHTML=o;
+  $("o-ter").innerHTML=terapia(d);
+}
+
+function terapia(d){
+  if(d.tipo==="vuoto"||d.tipo==="normale"||d.tipo==="discordante")return "";
+  const cv=$("cv").value==="si",hf=$("hf").value==="si",fr=$("fragile").value==="si",os=$("os").value==="si";
+  const egfr=num("egfr"),peso=num("peso"),alt=num("alt"),eta=num("eta"),ins=num("ins");
+  const alb=$("alb").value==="si";
+  const irc=(egfr!==null&&egfr<60)||alb;
+  const bmi=peso&&alt?peso/((alt/100)**2):null;
+  const hb=d.hb,fpg=d.fpg,gmax=d.gmax,sint=d.sint;
+  let o="";
+  if(bmi)o+=R("","","BMI "+f(bmi,1)+" kg/m²",bmi>=30?"Obesità: il calo di peso diventa un obiettivo terapeutico e favorisce un GLP-1 RA.":"");
+
+  /* Prediabete e stress */
+  if(d.tipo==="prediabete"||d.tipo==="stress"){
+    const L=[];
+    if(d.tipo==="stress"||d.stress)L.push("In reparto: glicemia 140-180 mg/dL con insulina se serve, senza antidiabetici alla dimissione.");
+    L.push("Stile di vita: dieta mediterranea, attività fisica almeno 150 minuti a settimana compatibilmente con il deficit, calo del 5-7% del peso se in sovrappeso.");
+    L.push("Ricontrollo di HbA1c e glicemia a digiuno a 3 mesi dalla dimissione, poi ogni anno; curva da carico se i valori restano dubbi.");
+    o+=R("info","Indicazioni",d.tipo==="stress"?"Iperglicemia da stress":"Prediabete","",L);
+    if(d.tipo==="prediabete"&&cv){
+      let h=null;
+      if(ins!==null&&fpg!==null&&fpg>0)h=ins*fpg/405;
+      const P=[];
+      if(h!==null)P.push("HOMA-IR = "+f(h,1)+(h>3?": insulino-resistenza (soglia dello studio IRIS &gt;3,0).":": sotto la soglia di 3,0 usata nello studio IRIS."));
+      else P.push("Per stimare l'insulino-resistenza inserisci l'insulinemia a digiuno: HOMA-IR = insulina (µU/mL) × glicemia (mg/dL) / 405; soglia IRIS &gt;3,0.");
+      P.push("AHA/ASA 2021: entro 6 mesi da ictus o TIA, con insulino-resistenza, HbA1c &lt;7% e senza scompenso né carcinoma vescicale, il pioglitazone <b>può essere considerato</b> (IRIS: stroke o infarto 9,0% contro 11,8%).");
+      P.push("Schema: 15 mg/die, poi 30 e 45 mg/die. Costi: aumento di peso, edemi, fratture. In Italia è indicato solo nel diabete tipo 2: nel prediabete è un uso fuori indicazione da discutere con il paziente e il diabetologo.");
+      if(hf)P.unshift("<b>Controindicato: scompenso cardiaco.</b>");
+      o+=R(hf?"bad":(h!==null&&h<=3)?"":"warn","Opzione","Pioglitazone dopo ictus/TIA (studio IRIS)","",P);
+    }
+    if(d.tipo==="prediabete"&&bmi&&(bmi>=35||(eta!==null&&eta<60)))o+=R("","Opzione","Metformina nel prediabete","L'ADA la propone se BMI ≥35, età &lt;60 anni o pregresso diabete gestazionale; verifica che la scheda tecnica del prodotto preveda l'indicazione.");
+    return o;
+  }
+
+  /* Diabete nuovo o probabile, oppure noto */
+  const noto=d.tipo==="noto";
+  const t={met:noto&&chk("t-met"),glp:noto&&chk("t-glp"),sglt:noto&&chk("t-sglt"),dpp:noto&&chk("t-dpp"),su:noto&&chk("t-su"),pio:noto&&chk("t-pio"),ins:noto&&chk("t-ins")};
+  const tg=target(fr,t.ins||t.su);
+  o+=R("info","Obiettivo",tg.txt,hb!==null&&hb!==undefined?(hb>tg.v?"Ora "+f(hb,1)+"%: "+f(hb-tg.v,1)+" punti sopra il target.":"Ora "+f(hb,1)+"%: a target."):"");
+
+  if(!os)o+=R("warn","Fase acuta","Il paziente non si alimenta per bocca","Per ora solo insulina secondo il protocollo del reparto (basale + correzione o schema per nutrizione enterale), target 140-180 mg/dL: vedi <a href=\"emergenze_glicemia.html\">Gestione glicemia</a>. Le indicazioni sotto valgono per la dimissione, quando mangerà regolarmente.");
+
+  if(d.tipo==="probabile")o+=R("warn","Prima","Diagnosi ancora da confermare","Avvia la terapia solo dopo il secondo test alterato.");
+  const grave=(hb!=null&&hb>10)||(gmax!=null&&gmax>=300)||(fpg!=null&&fpg>250)||sint!=="no";
+  const L=[];
+
+  if(grave){
+    const B=[];
+    let dose="10 U/die";
+    if(peso)dose=f(Math.round(peso*0.1))+"-"+f(Math.round(peso*0.2))+" U/die (0,1-0,2 U/kg)"+(fr||(egfr!==null&&egfr<45)?"; in questo paziente parti dal valore basso":"");
+    B.push("Insulina basale (glargine o degludec) <b>"+dose+"</b>, ogni giorno alla stessa ora.");
+    B.push("+2 U ogni 3 giorni finché la glicemia a digiuno è 80-130 mg/dL; se &lt;70 senza causa evidente, ridurre del 10-20%.");
+    B.push("Glucometro, istruzione del paziente o del caregiver, diario delle glicemie.");
+    if(sint==="cheto")B.unshift("<b>Chetoni presenti:</b> escludi chetoacidosi (emogas, bicarbonati, gap anionico) prima di tutto.");
+    B.push("Se giovane, magro, con calo di peso rapido o altre malattie autoimmuni: anti-GAD e C-peptide (diabete tipo 1 o LADA). In questi casi l'insulina non si sospende.");
+    B.push("Visita diabetologica <b>entro pochi giorni</b>.");
+    o+=R("bad","Terapia","Iperglicemia grave: insulina basale","HbA1c &gt;10%, glicemia ≥300, glicemia a digiuno &gt;250, sintomi o chetoni (ADA 2026, UpToDate).",B);
+  }
+
+  /* metformina */
+  if(!t.met){
+    const dm=doseMetformina(egfr);
+    if(dm===null)o+=R("bad","Metformina","Controindicata: eGFR &lt;30","Usa un GLP-1 RA o insulina; un SGLT2-i resta utile per rene e cuore ma abbassa poco la glicemia.");
+    else o+=R(grave?"":"ok","Terapia",grave?"Metformina insieme all'insulina":(noto?"Aggiungi metformina":"Metformina"),dm+(!noto&&!grave&&hb!=null&&hb<7.5?" Con HbA1c sotto 7,5% è ragionevole anche una prova di 3-6 mesi con il solo stile di vita (UpToDate).":""),["Ai pasti; disturbi intestinali all'inizio, ridotti dalla titolazione lenta o dal rilascio prolungato.","Vitamina B12 ogni anno.","Sospendere al momento di TC o angiografia con mezzo di contrasto e riprendere dopo 48 h con funzione renale stabile; sospendere anche in disidratazione, sepsi o danno renale acuto."]);
+  }else if(egfr!==null&&egfr<30)o+=R("bad","Metformina","Sospendi la metformina: eGFR &lt;30","");
+  else if(egfr!==null&&egfr<45)o+=R("warn","Metformina","Riduci la metformina a massimo 1000 mg/die","eGFR "+f(egfr)+".");
+
+  /* farmaco cardiorenale */
+  const hbNota=hb!=null&&hb>7;
+  const haCard=t.glp||t.sglt;
+  if(cv||hf||irc){
+    let scelta,perche;
+    if(hf){scelta="SGLT2-i: empagliflozin 10 mg o dapagliflozin 10 mg";perche="scompenso cardiaco"}
+    else if(irc&&egfr!==null&&egfr<30){scelta="GLP-1 RA: semaglutide sc 0,25 mg/settimana per 4 settimane, poi 0,5 → 1 mg; oppure dulaglutide 1,5 mg/settimana";perche="eGFR sotto 30: la metformina è controindicata e l'SGLT2-i abbassa poco la glicemia, mentre il GLP-1 RA funziona a ogni eGFR. L'SGLT2-i resta utile per il rene, ma l'associazione la prescrive solo il centro diabetologico"}
+    else if(irc&&cv){scelta="GLP-1 RA oppure SGLT2-i";perche="ictus/TIA e malattia renale cronica: entrambe le classi proteggono il rene. GLP-1 RA (semaglutide sc o dulaglutide) se contano di più la prevenzione dell'ictus"+(bmi&&bmi>=30?" e il calo di peso, come in questo paziente":" e il calo di peso")+"; SGLT2-i (empagliflozin o dapagliflozin 10 mg) se prevale il rene o c'è albuminuria marcata. L'effetto dell'SGLT2-i sulla glicemia cala sotto eGFR 45"}
+    else if(irc&&(egfr===null||egfr>=20)){scelta="SGLT2-i: empagliflozin 10 mg o dapagliflozin 10 mg";perche="malattia renale cronica"}
+    else{scelta="GLP-1 RA: semaglutide sc 0,25 mg/settimana per 4 settimane, poi 0,5 → 1 mg; oppure dulaglutide 1,5 mg/settimana";perche="malattia aterosclerotica: i GLP-1 RA hanno ridotto l'ictus (SUSTAIN-6, REWIND); un SGLT2-i è l'alternativa"+(bmi&&bmi>=30?"; il calo di peso è un vantaggio in più":"")}
+    const C=[];
+    if(t.glp&&t.sglt)C.push("Ha già entrambe le classi: nessuna aggiunta cardiovascolare.");
+    else if(haCard){
+      C.push("Ha già "+(t.glp?"un GLP-1 RA":"un SGLT2-i")+". Aggiungere "+(t.glp?"un SGLT2-i":"un GLP-1 RA")+" (ESC 2023 lo consente) è possibile solo dal centro diabetologico per la Nota 100.");
+    }else{
+      C.push("Perché: "+perche+".");
+      const metOk=egfr===null||egfr>=30;
+      if(grave)C.push("Insieme a insulina"+(metOk?" e metformina":"")+", oppure subito dopo, alla visita diabetologica.");
+      else if(noto)C.push("Si aggiunge alla terapia in corso: con malattia cardiovascolare è indicato anche se l'HbA1c fosse a target (ESC 2023).");
+      else if(metOk)C.push("Insieme alla metformina: SID-AMD ed ESC 2023 lo considerano prima scelta già alla diagnosi in chi ha avuto un ictus, mentre UpToDate preferisce introdurre un farmaco alla volta (metformina, poi questo entro 2-3 mesi). Con HbA1c ≥1,5 punti sopra il target conviene partire subito con entrambi.");
+      else C.push("Farmaco di partenza, al posto della metformina.");
+      if(t.dpp&&scelta.startsWith("GLP"))C.push("Sospendi il DPP-4i: non va associato al GLP-1 RA.");
+      C.push(hbNota?"Prescrivibile in Nota 100 (HbA1c &gt;7%)"+(scelta.startsWith("GLP-1 RA oppure")?" (scheda di prescrizione solo per il GLP-1 RA)":scelta.startsWith("GLP")?" con la scheda di prescrizione":"")+", anche dal neurologo se abilitato dalla Regione al sistema Tessera Sanitaria; altrimenti dal medico di famiglia.":"<b>HbA1c ≤7%: fuori Nota 100.</b> L'indicazione cardiovascolare resta (ESC 2023), ma il farmaco sarebbe a carico del paziente: lascia la decisione al diabetologo e indicala nella richiesta di consulenza.");
+      C.push("Avvio alla dimissione, con paziente stabile, idratato e che mangia regolarmente"+(scelta.startsWith("SGLT")?"; sospendere 3-4 giorni prima di procedure e nelle malattie acute (chetoacidosi euglicemica).":"."));
+    }
+    if(!(t.glp&&t.sglt))o+=R(haCard?"":"ok","Terapia",haCard?"Farmaco cardiovascolare già presente":scelta,"",C);
+  }else if(!grave&&hb!=null&&hb>=tg.v+1.5&&!haCard){
+    o+=R("warn","Terapia","HbA1c ≥1,5 punti sopra il target","Senza malattia cardiovascolare o renale la metformina da sola può non bastare: il diabetologo valuterà un secondo farmaco entro 3 mesi (GLP-1 RA, SGLT2-i o DPP-4i).");
+  }
+
+  /* terapia in corso da correggere */
+  if(noto){
+    const N=[];
+    if(t.su)N.push("<b>Sulfanilurea o glinide:</b> rischio di ipoglicemia (cadute, falsi deficit focali); valuta la sostituzione, soprattutto se il paziente mangia poco o è fragile.");
+    if(t.pio&&hf)N.push("<b>Pioglitazone con scompenso:</b> sospendere.");
+    if(t.sglt&&egfr!==null&&egfr<20)N.push("SGLT2-i con eGFR &lt;20: non iniziare; se già in corso decide il nefrologo o il diabetologo.");
+    if(t.ins&&grave)N.push("Già in insulina e ancora con iperglicemia grave: <b>diabetologo urgente</b> per rivedere lo schema.");
+    if(hb!=null&&hb>tg.v)N.push("Prima di aggiungere farmaci verifica aderenza, tecnica di iniezione e farmaci iperglicemizzanti (steroidi, antipsicotici atipici).");
+    if(N.length)o+=R("warn","Terapia in corso","Da rivedere","",N);
+  }
+
+  /* controlli e invio */
+  const K=["Creatinina/eGFR e potassio all'avvio; HbA1c dopo 3 mesi.","Alla prima visita: fondo oculare, albuminuria, esame del piede.","Nella richiesta di consulenza: HbA1c, eGFR, BMI, evento neurologico, farmaci avviati e dosi."];
+  K.unshift(grave?"Visita diabetologica entro pochi giorni.":"Visita diabetologica entro 1-3 mesi; prima se le glicemie non scendono.");
+  if(fr)K.push("Paziente fragile: evitare l'ipoglicemia conta più del target; niente sulfaniluree, insulina solo se indispensabile.");
+  o+=R("","Controlli","Dopo la dimissione","",K);
+  return o;
+}
+
+document.addEventListener("input",calcola);
+document.addEventListener("change",calcola);
+$("reset").addEventListener("click",()=>{
+  ["hba","fpg","gmax","eta","peso","alt","egfr","ins"].forEach(i=>$(i).value="");
+  ["noto","sint","att","hf","fragile"].forEach(i=>$(i).selectedIndex=0);
+  $("hbu").value="pct";$("cv").value="si";$("alb").value="nd";$("os").value="si";
+  document.querySelectorAll('#ter-box input').forEach(c=>c.checked=false);
+  calcola();
+});
+calcola();
+}
+</script>
+</body>
+</html>
