@@ -117,6 +117,47 @@
         .warning { background: linear-gradient(135deg, #f57c00, #ff9800); }
         .purple { background: linear-gradient(135deg, #7b1fa2, #9c27b0); }
         .teal { background: linear-gradient(135deg, #00796b, #009688); }
+        .blue { background: linear-gradient(135deg, #1565c0, #1e88e5); }
+        .slate { background: linear-gradient(135deg, #455a64, #607d8b); }
+
+        /* Algoritmo a step */
+        .step-list { margin: 8px 0; }
+        .step {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            background: #fff9c4;
+            border-left: 4px solid #ffc107;
+            border-radius: 4px;
+            padding: 8px 10px;
+            margin: 6px 0;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        .step-red { background: #ffebee; border-left-color: #e53935; }
+        .step-n {
+            flex: 0 0 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #1565c0;
+            color: white;
+            font-weight: 700;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .step-red .step-n { background: #c62828; }
+        .step-note { font-size: 12px; color: #5d4037; }
+
+        /* Tabella farmaci per classe */
+        .drug-table .class-row td {
+            background: #eceff1;
+            font-weight: 700;
+            font-size: 11px;
+            color: #37474f;
+        }
+        .brand { color: #757575; font-size: 11px; }
         
         .dosage {
             background: #fff9c4;
@@ -666,7 +707,8 @@
                             <strong>LABETALOLO (fl 100 mg/20 ml):</strong><br>
                             Bolo: 10-20 mg EV in 1-2 min, raddoppiabile ogni 10 min (max cumulativo 300 mg)<br>
                             Inf: 2 fl in 160 ml SF (1 mg/ml), 0,5-2 mg/min = 30-120 ml/h<br>
-                            <em>Ottimo se PA+FC elevate, ictus, gravidanza, dissezione (con vasodilatatore)</em>
+                            <em>Ottimo se PA+FC elevate, ictus, gravidanza, dissezione (con vasodilatatore)</em><br>
+                            <span class="small-text">✗ Asma/BPCO grave, BAV 2-3°, bradicardia, scompenso acuto; feocromocitoma (non da solo)</span>
                         </div>
                         <div class="dosage">
                             <strong>URAPIDIL (fl 50 mg/10 ml):</strong><br>
@@ -685,7 +727,8 @@
                             <strong>CLEVIDIPINA (0,5 mg/ml):</strong><br>
                             Start: 1-2 mg/h (2-4 ml/h), raddoppiare ogni 90 s; Max: 32 mg/h (64 ml/h), max 72 h<br>
                             Uso diretto dal flacone (emulsione lipidica)<br>
-                            <em>Effetto in 2-4 min, emivita 1 min</em>
+                            <em>Effetto in 2-4 min, emivita 1 min</em><br>
+                            <span class="small-text">✗ Allergia a soia/uova, dislipidemie gravi, pancreatite acuta</span>
                         </div>
                         <div class="dosage">
                             <strong>ESMOLOLO (10 mg/ml):</strong><br>
@@ -726,31 +769,64 @@
 
             <!-- ALGORITMO TERAPIA ORALE -->
             <div class="section">
-                <div class="section-title">🎯 ALGORITMO TERAPIA ORALE</div>
-                <div class="small-text"><strong>Target (ESC 2024):</strong> PAS 120-129 mmHg se tollerata (PAD 70-79); nei fragili/≥85 anni/ipotensione ortostatica "il valore più basso ragionevolmente tollerato" | <strong>Trattare se:</strong> ≥140/90; con PA 130-139/80-89 ("PA elevata") se rischio CV alto dopo 3 mesi di stile di vita</div>
-                <div class="dosage">
-                    <strong>STEP 1:</strong> combinazione a basse dosi in singola compressa: ACE-i/Sartano + Ca-antagonista o Diuretico (tiazido-simile)<br>
-                    <strong>STEP 2:</strong> ACE-i/Sartano + Ca-antagonista + Diuretico a dose piena<br>
-                    <strong>STEP 3 (resistente):</strong> + Spironolattone 25-50 mg; poi β-bloccante, α-bloccante, clonidina, amiloride; β-bloccanti a qualsiasi step se indicazione specifica (SCA, scompenso, FA, emicrania)
+                <div class="section-title blue">🎯 ALGORITMO TERAPIA ORALE (ESC 2024)</div>
+                <div class="small-text">
+                    <strong>Prima di trattare:</strong> confermare con misure fuori dall'ambulatorio (Holter pressorio 24 h o misure domiciliari) • esami: creatinina/eGFR, Na⁺, K⁺, glicemia, profilo lipidico, albumina/creatinina urinaria, ECG<br>
+                    <strong>Quando trattare:</strong> ≥140/90 → farmaci + stile di vita subito | 130-139/80-89 ("PA elevata") → farmaci solo se rischio CV alto (pregresso ictus/TIA o altra malattia CV, IRC, diabete, SCORE2 ≥10%) e PA ancora ≥130/80 dopo 3 mesi di stile di vita<br>
+                    <strong>Target:</strong> PAS 120-129 (PAD 70-79) se tollerata | ≥85 anni, fragili, ipotensione ortostatica sintomatica: "il valore più basso ragionevolmente raggiungibile"
                 </div>
+                <div class="step-list">
+                    <div class="step"><span class="step-n">1</span><div><strong>Duplice a basse dosi</strong>, possibilmente in compressa unica: ACE-i o sartano + Ca-antagonista diidropiridinico <em>oppure</em> + diuretico tiazido-simile<br><span class="step-note">Monoterapia solo se PA 130-139/80-89, ≥85 anni, fragilità o ipotensione ortostatica sintomatica</span></div></div>
+                    <div class="step"><span class="step-n">2</span><div><strong>Triplice a basse dosi</strong> (ACE-i/sartano + Ca-antagonista + diuretico), possibilmente in compressa unica</div></div>
+                    <div class="step"><span class="step-n">3</span><div><strong>Triplice a dosi piene</strong> (massime tollerate)</div></div>
+                    <div class="step step-red"><span class="step-n">4</span><div><strong>Ipertensione resistente</strong> — prima escludere la pseudoresistenza (aderenza, effetto camice bianco con Holter 24 h, FANS/steroidi/altri farmaci) e cercare forme secondarie (iperaldosteronismo primario, OSAS, nefropatia)<br>→ + <strong>spironolattone 25-50 mg</strong> (eplerenone se non tollerato) → + β-bloccante → α-bloccante, idralazina o amiloride; denervazione renale da considerare in centri esperti</div></div>
+                </div>
+                <div class="small-text"><strong>β-bloccanti a qualsiasi step</strong> se c'è un'indicazione propria: angina/post-IMA, scompenso a FE ridotta, controllo della FC nella FA, profilassi dell'emicrania</div>
+                <div class="small-text"><strong>Controlli:</strong> creatinina e K⁺ dopo 1-2 settimane dall'avvio o dall'aumento di ACE-i, sartano, diuretico o spironolattone (accettabile ↑creatinina fino al 30%); rivalutare ogni mese fino al target, da raggiungere entro 3 mesi</div>
+            </div>
+
+            <!-- COMBINAZIONI DA EVITARE -->
+            <div class="section">
+                <div class="section-title urgent">⚠️ COMBINAZIONI DA EVITARE</div>
+                <ul>
+                    <li class="contraindication"><strong>ACE-i + sartano</strong> (doppio blocco del RAS): iperK⁺ e danno renale senza beneficio</li>
+                    <li class="contraindication"><strong>β-bloccante + verapamil/diltiazem</strong>: bradicardia, BAV (vedi facciata Tachi)</li>
+                    <li class="contraindication"><strong>ACE-i/sartano + diuretico + FANS</strong> ("triple whammy"): insufficienza renale acuta</li>
+                    <li class="contraindication"><strong>ACE-i/sartano + spironolattone + integratori di K⁺/sale iposodico</strong>: iperK⁺</li>
+                </ul>
             </div>
 
             <!-- FARMACI ORALI PRINCIPALI -->
             <div class="section">
                 <div class="section-title success">💊 FARMACI ORALI</div>
                 <div class="table-container">
-                    <table>
+                    <table class="drug-table">
                         <tr><th>Farmaco</th><th>Start</th><th>Max</th><th>Note</th></tr>
-                        <tr><td>Ramipril</td><td>2,5-5mg</td><td>10mg</td><td>1×/die</td></tr>
-                        <tr><td>Amlodipina</td><td>5mg</td><td>10mg</td><td>1×/die</td></tr>
-                        <tr><td>Olmesartan</td><td>10-20mg</td><td>40mg</td><td>1×/die</td></tr>
-                        <tr><td>Candesartan</td><td>8-16mg</td><td>32mg</td><td>+Emicrania</td></tr>
-                        <tr><td>Bisoprololo</td><td>1,25mg</td><td>10mg</td><td>Titolare</td></tr>
-                        <tr><td>Spironolattone</td><td>25mg</td><td>100mg</td><td>Resistente</td></tr>
-                        <tr><td>HCTZ</td><td>12,5mg</td><td>25mg</td><td>+ACE-i</td></tr>
-                        <tr><td>Furosemide</td><td>25mg</td><td>75mg</td><td>eGFR<30</td></tr>
+                        <tr class="class-row"><td colspan="4">ACE-inibitori</td></tr>
+                        <tr><td>Ramipril <span class="brand">(Triatec)</span></td><td>2,5 mg</td><td>10 mg</td><td>1×/die; tosse, angioedema</td></tr>
+                        <tr><td>Perindopril <span class="brand">(Coversyl)</span></td><td>5 mg</td><td>10 mg</td><td>con indapamide: PROGRESS (post-ictus)</td></tr>
+                        <tr class="class-row"><td colspan="4">Sartani</td></tr>
+                        <tr><td>Olmesartan <span class="brand">(Olmetec)</span></td><td>10-20 mg</td><td>40 mg</td><td>raro: enteropatia sprue-like</td></tr>
+                        <tr><td>Candesartan <span class="brand">(Ratacand)</span></td><td>8 mg</td><td>32 mg</td><td>16 mg anche in profilassi emicrania</td></tr>
+                        <tr><td>Losartan</td><td>50 mg</td><td>100 mg</td><td>↓uricemia; breve durata (serale nell'ipertensione supina)</td></tr>
+                        <tr class="class-row"><td colspan="4">Ca-antagonisti diidropiridinici</td></tr>
+                        <tr><td>Amlodipina <span class="brand">(Norvasc)</span></td><td>5 mg (2,5 anziani)</td><td>10 mg</td><td>edemi malleolari</td></tr>
+                        <tr><td>Lercanidipina <span class="brand">(Zanedip)</span></td><td>10 mg</td><td>20 mg</td><td>a stomaco vuoto, ≥15 min prima del pasto</td></tr>
+                        <tr class="class-row"><td colspan="4">Diuretici</td></tr>
+                        <tr><td>Clortalidone <span class="brand">(Igroton)</span></td><td>12,5 mg</td><td>25 mg</td><td>tiazido-simile, preferito</td></tr>
+                        <tr><td>Indapamide RP <span class="brand">(Natrilix)</span></td><td>1,5 mg</td><td>1,5 mg</td><td>dose fissa</td></tr>
+                        <tr><td>Idroclorotiazide</td><td>12,5 mg</td><td>25 mg</td><td>quasi solo in combinazione fissa</td></tr>
+                        <tr><td>Furosemide <span class="brand">(Lasix)</span></td><td>20-40 mg ×2/die</td><td>secondo eGFR e volemia</td><td>solo se eGFR &lt;30 o sovraccarico</td></tr>
+                        <tr class="class-row"><td colspan="4">Antialdosteronici (step 4)</td></tr>
+                        <tr><td>Spironolattone <span class="brand">(Aldactone)</span></td><td>25 mg (12,5)</td><td>50 mg</td><td>se K⁺ ≤4,5; ginecomastia → eplerenone</td></tr>
+                        <tr class="class-row"><td colspan="4">β-bloccanti</td></tr>
+                        <tr><td>Bisoprololo <span class="brand">(Concor)</span></td><td>5 mg (2,5)</td><td>10 mg (20 da scheda tecnica)</td><td>nello scompenso start 1,25 mg</td></tr>
+                        <tr><td>Nebivololo <span class="brand">(Lobivon)</span></td><td>5 mg (2,5 anziani)</td><td>10 mg</td><td>vasodilatante</td></tr>
+                        <tr class="class-row"><td colspan="4">α-bloccanti</td></tr>
+                        <tr><td>Doxazosina <span class="brand">(Cardura)</span></td><td>1 mg la sera</td><td>16 mg</td><td>ipotensione ortostatica alla prima dose</td></tr>
                     </table>
                 </div>
+                <div class="small-text">Tra parentesi un nome commerciale di riferimento; le dosi iniziali più basse valgono per anziani, IRC o insufficienza epatica.</div>
             </div>
 
             <!-- DIURETICI PER eGFR -->
@@ -758,37 +834,55 @@
                 <div class="section-title purple">💧 DIURETICI per eGFR</div>
                 <div class="grid-2">
                     <div>
-                        <strong>eGFR &gt;45:</strong> Tiazidici/tiazido-simili (clortalidone 12,5-25 mg o indapamide 1,5 mg preferiti a HCTZ)<br>
-                        <strong>eGFR 30-45:</strong> Tiazido-simili ancora efficaci<br>
-                        <strong>eGFR &lt;30:</strong> Diuretici dell'ansa (furosemide 2 somministrazioni/die o torasemide); il clortalidone resta efficace fino a eGFR 15 (CLICK 2021)
+                        <strong>eGFR ≥30:</strong> tiazido-simili (clortalidone 12,5-25 mg, indapamide 1,5 mg) preferiti all'idroclorotiazide<br>
+                        <strong>eGFR 15-30:</strong> il clortalidone resta efficace (CLICK 2021); in alternativa diuretico dell'ansa (furosemide in 2 somministrazioni/die o torasemide 1×/die)<br>
+                        <strong>Risparmiatori di K⁺:</strong> spironolattone, canrenone (Luvion) 50-100 mg, eplerenone, amiloride; cautela se eGFR &lt;45 e K⁺ &gt;4,5
                     </div>
                     <div>
-                        <strong>Risparmia K+:</strong> Canrenone 50-200mg<br>
-                        <strong>Controindicazioni:</strong> eGFR <30 per K+, allergia sulfamidici per HCTZ<br>
-                        <strong>Effetti:</strong> ↓K+, ↑uricemia, ↑Ca++
+                        <strong>Effetti dei tiazidici:</strong> ↓K⁺, ↓Mg²⁺, <strong>↓Na⁺</strong> (anziani, donne, basso peso: confusione, cadute, crisi), ↑uricemia/gotta, ↑glicemia, ↑Ca²⁺<br>
+                        <strong>Idroclorotiazide:</strong> uso cumulativo associato a ↑rischio di carcinoma cutaneo non melanoma (EMA 2018): fotoprotezione, controllo della cute
                     </div>
                 </div>
             </div>
 
-            <!-- GRAVIDANZA E CONTROINDICAZIONI -->
+            <!-- PAZIENTE NEUROLOGICO -->
             <div class="section">
-                <div class="section-title warning">🤱 GRAVIDANZA & CONTROINDICAZIONI</div>
+                <div class="section-title teal">🧠 IPERTENSIONE NEL PAZIENTE NEUROLOGICO</div>
+                <ul>
+                    <li><strong>Dopo ictus ischemico/TIA:</strong> nel paziente neurologicamente stabile è ragionevole iniziare o riprendere la terapia orale già durante il ricovero (sospendere i farmaci domiciliari non dà vantaggi: ENOS) • target a lungo termine &lt;130/80 (AHA/ASA 2021), PAS 120-129 se tollerata (ESC 2024); lacunare: PAS &lt;130 (SPS3) • schema: ACE-i/sartano + diuretico tiazido-simile (PROGRESS: perindopril + indapamide) o + Ca-antagonista (dettagli in <a href="prevenzione_secondaria.html">Prevenzione secondaria</a>)</li>
+                    <li><strong>Dopo emorragia cerebrale:</strong> target a lungo termine &lt;130/80 (AHA/ASA 2022); passare dall'EV all'orale appena il paziente deglutisce e la PA è stabile</li>
+                    <li><strong>Emicrania + ipertensione:</strong> candesartan 16 mg o β-bloccante (propranololo, metoprololo) trattano entrambe; triptani controindicati se la PA non è controllata</li>
+                    <li><strong>Ipotensione ortostatica neurogena con ipertensione supina</strong> (Parkinson, MSA, demenza a corpi di Lewy, neuropatie autonomiche): niente antipertensivi a lunga durata di giorno; evitare il decubito supino diurno, sollevare la testata del letto; se serve, un farmaco a breve durata la sera: losartan 50 mg, captopril 25 mg o nitroglicerina transdermica 0,1 mg/h tolta al mattino; ultima dose di midodrina ≥4 h prima di coricarsi (consenso AAS/NPF 2017)</li>
+                    <li><strong>Miastenia gravis:</strong> cautela con β-bloccanti (anche timololo collirio) e Ca-antagonisti, che possono peggiorare la debolezza; preferire ACE-i/sartani; evitare l'ipokaliemia da diuretici</li>
+                </ul>
+            </div>
+
+            <!-- INTERAZIONI CON FARMACI NEUROLOGICI -->
+            <div class="section">
+                <div class="section-title warning">🔗 INTERAZIONI CON FARMACI NEUROLOGICI</div>
+                <ul>
+                    <li><strong>Tiazidici + carbamazepina/oxcarbazepina/eslicarbazepina o SSRI:</strong> iponatriemia (crisi, confusione, cadute)</li>
+                    <li><strong>Litio + tiazidici, ACE-i o sartani:</strong> ↑litiemia, rischio di tossicità</li>
+                    <li><strong>Induttori enzimatici</strong> (carbamazepina, fenitoina, fenobarbital): ↓effetto di amlodipina, lercanidipina, nifedipina (CYP3A4)</li>
+                    <li><strong>Steroidi ad alte dosi</strong> (boli in SM, miastenia, vasculiti): ↑PA, ↓K⁺</li>
+                    <li><strong>Alzano la PA:</strong> venlafaxina e altri SNRI, FANS, steroidi, decongestionanti nasali</li>
+                </ul>
+            </div>
+
+            <!-- GRAVIDANZA -->
+            <div class="section">
+                <div class="section-title warning">🤱 GRAVIDANZA E ALLATTAMENTO</div>
                 <div class="grid-2">
                     <div>
-                        <strong>GRAVIDANZA - SICURI:</strong><br>
+                        <strong>SICURI:</strong><br>
                         • Labetalolo • Nifedipina a rilascio prolungato<br>
-                        • Metildopa 250mg • Idralazina EV (emergenza)<br>
-                        • Trattare se ≥140/90, target &lt;140/90 (ESC 2024)<br><br>
-                        <strong>CLEVIDIPINA:</strong><br>
-                        • Dislipidemie gravi • Pancreatite<br>
-                        • Allergia soia/arachidi/uova
+                        • Metildopa 250 mg 2-3×/die (abituale 0,5-2 g/die, max 3 g) • Idralazina EV (emergenza)<br>
+                        • Trattare se ≥140/90, target &lt;140/90 (ESC 2024)
                     </div>
                     <div>
-                        <strong>GRAVIDANZA - EVITARE:</strong><br>
-                        • ACE-inibitori • Sartani • Inibitori diretti della renina • Diuretici (relativo) • Atenololo (ritardo di crescita)<br><br>
-                        <strong>LABETALOLO:</strong><br>
-                        • BPCO/Asma • BAV 2-3° • Feocromocitoma<br><br>
-                        <strong>CLONIDINA:</strong> Effetto rebound sospensione
+                        <strong>EVITARE:</strong><br>
+                        • ACE-inibitori • Sartani • Inibitori diretti della renina • Diuretici (relativo) • Atenololo (ritardo di crescita)<br>
+                        <strong>Allattamento:</strong> compatibili labetalolo, nifedipina, enalapril, captopril; sospendere la metildopa dopo il parto (rischio di depressione)
                     </div>
                 </div>
             </div>
@@ -797,14 +891,15 @@
             <div class="section">
                 <div class="section-title urgent">📝 NOTE PRATICHE</div>
                 <div class="small-text">
-                    <strong>Nifedipina sublinguale/a rilascio immediato:</strong> SCONSIGLIATA nelle crisi ipertensive (calo pressorio imprevedibile, ischemia cerebrale e miocardica); nell'urgenza senza danno d'organo usare captopril 25 mg os, amlodipina 5-10 mg o nifedipina a rilascio prolungato 20-30 mg | <strong>Furosemide:</strong> 20-40 mg EV solo se sovraccarico di volume/edema polmonare, non come antipertensivo di routine<br>
-                    <strong>Metildopa:</strong> 250mg 2-4×/die (max 2g) | <strong>Doxazosina:</strong> 1-2mg→16mg (ore 8-20 se 2×/die)
+                    <strong>Nifedipina sublinguale/a rilascio immediato:</strong> SCONSIGLIATA nelle crisi ipertensive (calo pressorio imprevedibile, ischemia cerebrale e miocardica); nell'urgenza senza danno d'organo usare captopril 25 mg os, amlodipina 5-10 mg o nifedipina a rilascio prolungato 20-30 mg<br>
+                    <strong>Furosemide:</strong> 20-40 mg EV solo se sovraccarico di volume/edema polmonare, non come antipertensivo di routine<br>
+                    <strong>Clonidina os:</strong> non sospendere bruscamente (rebound ipertensivo)
                 </div>
             </div>
             <div class="section">
-                <div class="section-title">📚 FONTI</div>
+                <div class="section-title slate">📚 FONTI</div>
                 <div class="small-text">
-                    Brugada et al., ESC Guidelines supraventricular tachycardia, EHJ 2020 (2019) • Van Gelder et al., ESC/EACTS Guidelines atrial fibrillation, EHJ 2024 • Soar et al., ERC Guidelines 2021: Adult advanced life support (bradicardia, anafilassi) e Van de Voorde et al., ERC 2021 Paediatric life support • Appelboam et al., REVERT, Lancet 2015 • McEvoy et al., ESC Guidelines elevated blood pressure and hypertension, EHJ 2024 • van den Born et al., ESC Council on Hypertension position document on hypertensive emergencies, EHJ-CVP 2019 • Greenberg et al., AHA/ASA guideline spontaneous ICH, Stroke 2022 • Powers et al., AHA/ASA acute ischemic stroke, Stroke 2019 • Sandset et al., ESO guideline on blood pressure in acute stroke, Eur Stroke J 2021 • Agarwal et al., CLICK, NEJM 2021 • Schede tecniche AIFA dei farmaci citati • Revisione editoriale ottobre 2026. I volumi di diluizione e le velocità in ml/h sono esempi pratici: verificare sempre la concentrazione del preparato in uso.
+                    Brugada et al., ESC Guidelines supraventricular tachycardia, EHJ 2020 (2019) • Van Gelder et al., ESC/EACTS Guidelines atrial fibrillation, EHJ 2024 • Soar et al., ERC Guidelines 2021: Adult advanced life support (bradicardia, anafilassi) e Van de Voorde et al., ERC 2021 Paediatric life support • Appelboam et al., REVERT, Lancet 2015 • McEvoy et al., ESC Guidelines elevated blood pressure and hypertension, EHJ 2024 • van den Born et al., ESC Council on Hypertension position document on hypertensive emergencies, EHJ-CVP 2019 • Greenberg et al., AHA/ASA guideline spontaneous ICH, Stroke 2022 • Powers et al., AHA/ASA acute ischemic stroke, Stroke 2019 • Sandset et al., ESO guideline on blood pressure in acute stroke, Eur Stroke J 2021 • Agarwal et al., CLICK, NEJM 2021 • Williams et al., PATHWAY-2, Lancet 2015 • PROGRESS Collaborative Group, Lancet 2001 • SPS3 Study Group, Lancet 2013 • Bath et al., ENOS, Lancet 2015 • Kleindorfer et al., AHA/ASA secondary stroke prevention, Stroke 2021 • Gibbons et al., consensus on neurogenic orthostatic hypotension and supine hypertension, J Neurol 2017 • EMA/PRAC, idroclorotiazide e carcinoma cutaneo non melanoma, 2018 • Schede tecniche AIFA dei farmaci citati • Revisione editoriale ottobre 2026; terapia orale rivista a dicembre 2026. I volumi di diluizione e le velocità in ml/h sono esempi pratici: verificare sempre la concentrazione del preparato in uso.
                 </div>
             </div>
         </div>
