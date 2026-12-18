@@ -69,6 +69,15 @@ android {
         buildConfig = true
     }
 
+    // Niente lint "vital" nella build di release: scarica a ogni build librerie
+    // da Maven Central e il 18/12/2026 un rifiuto temporaneo del server
+    // (HTTP 429) ha fatto fallire la release v2.0.5. L'app è un contenitore
+    // WebView del sito e la build di prova non esegue lint, quindi non si perde
+    // un controllo che prima ci fosse in modo affidabile.
+    lint {
+        checkReleaseBuilds = false
+    }
+
     // Gli asset del sito vengono generati dal task copySiteAssets (sotto).
     sourceSets {
         getByName("main") {

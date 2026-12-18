@@ -77,10 +77,26 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: >
-          ./gradlew --no-daemon assembleRelease
-          -PappVersionName="${{ steps.version.outputs.VERSION_NAME }}"
-          -PappVersionCode="${{ steps.version.outputs.VERSION_CODE }}"
+          VERSION_NAME: ${{ steps.version.outputs.VERSION_NAME }}
+          VERSION_CODE: ${{ steps.version.outputs.VERSION_CODE }}
+        # Fino a 3 tentativi: Maven Central e Google Maven ogni tanto rifiutano
+        # le richieste per pochi minuti (es. HTTP 429 Too Many Requests).
+        # Le librerie già scaricate restano nella cache di Gradle, quindi il
+        # tentativo successivo riparte da dove si era fermato.
+        run: |
+          for tentativo in 1 2 3; do
+            if ./gradlew --no-daemon assembleRelease \
+                 -PappVersionName="$VERSION_NAME" \
+                 -PappVersionCode="$VERSION_CODE"; then
+              exit 0
+            fi
+            if [ "$tentativo" -lt 3 ]; then
+              echo "::warning::Compilazione fallita (tentativo $tentativo di 3): riprovo tra 60 secondi."
+              sleep 60
+            fi
+          done
+          echo "::error::Compilazione fallita dopo 3 tentativi. Se il log mostra errori 429 o di rete, rilancia il job dalla pagina Actions."
+          exit 1
 
       - name: Rinomina APK
         id: apk
