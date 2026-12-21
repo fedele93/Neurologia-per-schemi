@@ -163,19 +163,92 @@ tr:last-child td{border-bottom:0}
 </ul>
 </section>
 
+<section id="reparto">
+<h2>Insulina in reparto</h2>
+<p>Per il paziente ricoverato (ictus, steroidi ad alte dosi, digiuno), mentre aspetti il diabetologo. Usa peso, età, eGFR e alimentazione inseriti nella sezione 2.</p>
+<div class="box">
+<div class="grid">
+<div><label for="inscasa">Insulina a casa?</label><select id="inscasa"><option value="no">No</option><option value="si">Sì</option></select></div>
+<div><label for="tipo1">Tipo di diabete</label><select id="tipo1"><option value="2">Tipo 2 o non noto</option><option value="1">Tipo 1</option></select></div>
+<div><label for="ster">Steroide</label><select id="ster"><option value="no">Nessuno</option><option value="pdn">Prednisone una volta al mattino</option><option value="lungo">Desametasone o prednisone ×2</option><option value="alte">Alte dosi (≥1 mg/kg di prednisone)</option></select></div>
+<div><label for="pdnmg">Prednisone (mg/die, se al mattino)</label><input id="pdnmg" type="number" inputmode="numeric" placeholder="es. 50"></div>
+</div>
+<div class="out" id="o-rep"></div>
+</div>
+
+<h3>All'ingresso: insulina, orali, glicemia, glicata</h3>
+<ol>
+<li><b>Insulina a casa:</b> la basale si continua, ridotta del 10-20% (di più nel tipo 2 che nel tipo 1); la rapida dei pasti si riduce del 25-50% e si toglie se non mangia. <b>Tipo 1: mai senza insulina</b>, anche a digiuno, per il rischio di chetoacidosi.</li>
+<li><b>Orali e iniettivi non insulinici:</b> si sospendono se il paziente non mangia regolarmente (ictus con disfagia, TC con mezzo di contrasto). Sulfaniluree di solito sospese (ipoglicemie); SGLT2-i non usati nella malattia moderata-grave (chetoacidosi euglicemica, disidratazione); GLP-1 RA settimanale: annota la data dell'ultima dose, l'effetto dura ancora qualche giorno. Se mangia e non ha controindicazioni, metformina e DPP-4i si possono continuare con cautela.</li>
+<li><b>Glicemia all'ingresso ≥200 mg/dL:</b> insulina programmata (basale, più i pasti se mangia) e correzione. <b>Sotto 200</b> con dieta o 1-2 farmaci non insulinici: basta la correzione; si passa allo schema programmato se la correzione serve per più di 1-2 giorni o se la glicemia è ≥180 almeno due volte in 24 ore.</li>
+<li><b>Glicata</b> a tutti, se non ne hanno una degli ultimi 3 mesi: distingue il diabete già presente dall'iperglicemia da stress.</li>
+</ol>
+<p><b>Obiettivo:</b> 140-180 mg/dL (nell'ictus acuto, AHA/ASA 2019); prima dei pasti sotto 140 se raggiungibile senza rischi. Riduci le dosi già con valori ≤99, mai sotto 70. Glicemia capillare prima dei pasti e al momento di coricarsi; ogni 6 ore se a digiuno o in nutrizione continua.</p>
+
+<h3>Dosi di partenza (chi non faceva insulina)</h3>
+<div class="tw"><table>
+<tr><th>Componente</th><th>Dose</th><th>Note</th></tr>
+<tr><td><b>Basale</b> (glargine, degludec)</td><td>Tipo 2: 0,2-0,3 U/kg/die</td><td>Valore basso se età avanzata, IRC o rischio di ipoglicemia; nello studio Basal Plus 0,15 U/kg se ≥70 anni o creatinina ≥2 mg/dL</td></tr>
+<tr><td><b>Pasti</b> (rapida: lispro, aspart, glulisina)</td><td>0,05 U/kg per pasto</td><td>Solo se mangia; se salta il pasto, salta la dose</td></tr>
+<tr><td><b>Correzione</b></td><td>Scala sotto, prima dei pasti</td><td>Si aggiunge alla dose del pasto. A digiuno: insulina regolare ogni 6 ore, colonna "sensibile"</td></tr>
+<tr><td>Tipo 1</td><td>Totale 0,4-0,5 U/kg/die</td><td>Metà basale, metà divisa sui tre pasti</td></tr>
+<tr><td>Digiuno &gt;8 ore</td><td>Solo basale + correzione</td><td>Glucosata 5% 75-100 mL/h; glicemia ogni 2-3 ore</td></tr>
+</table></div>
+<p class="hint">Se il paziente ha fatto solo correzioni per 24 ore: la somma delle unità usate è il fabbisogno giornaliero; metà va come basale e metà sui tre pasti (solo basale, con correzione prudente, se l'alimentazione è incerta). La sola scala "al bisogno", senza dosi fisse, va bene al massimo per pochi giorni nel tipo 2 e mai nel tipo 1.</p>
+
+<h3>Scala di correzione</h3>
+<div class="tw"><table style="min-width:0">
+<tr><th>Glicemia prima del pasto (mg/dL)</th><th>Sensibile</th><th>Usuale</th><th>Resistente</th></tr>
+<tr><td>141-180</td><td>2</td><td>4</td><td>6</td></tr>
+<tr><td>181-220</td><td>4</td><td>6</td><td>8</td></tr>
+<tr><td>221-260</td><td>6</td><td>8</td><td>10</td></tr>
+<tr><td>261-300</td><td>8</td><td>10</td><td>12</td></tr>
+<tr><td>301-350</td><td>10</td><td>12</td><td>14</td></tr>
+<tr><td>351-400</td><td>12</td><td>14</td><td>16</td></tr>
+<tr><td>&gt;400</td><td>14</td><td>16</td><td>18</td></tr>
+</table></div>
+<ul>
+<li><b>Sensibile:</b> chi non mangia, anziani, insufficienza renale.</li>
+<li><b>Usuale:</b> chi mangia gran parte dei pasti; al momento di coricarsi metà dose.</li>
+<li><b>Resistente:</b> steroidi, o più di 80 unità al giorno prima del ricovero.</li>
+<li>Se la glicemia resta sopra 140 senza ipoglicemie passa alla colonna più intensa; se scende sotto 70, a quella meno intensa.</li>
+</ul>
+<p class="hint">Unità di insulina rapida o regolare per dose, dallo schema di Umpierrez (Endocrine Society 2012). UpToDate fa partire la correzione da 150 mg/dL e chiede di adattare le dosi al paziente: è un esempio da cui partire, non una regola fissa.</p>
+
+<h3>Titolazione, ogni giorno sulle 24-48 ore precedenti</h3>
+<ul>
+<li><b>≥180 almeno due volte in 24 ore:</b> se è alta la glicemia a digiuno, basale +10-20%; se è alta prima di pranzo, cena o a letto, dose del pasto precedente +10-20%.</li>
+<li><b>Tra 70 e 99:</b> riduci del 10-20% la dose responsabile (basale se a digiuno, pasto precedente se dopo).</li>
+<li><b>Ipoglicemia &lt;70:</b> correggi subito e riduci del 20-50%.</li>
+<li>La glargine si modifica ogni 1-2 giorni, la degludec non prima di 3 giorni, la NPH anche ogni giorno.</li>
+</ul>
+
+<h3>Iperglicemia da steroidi</h3>
+<ul>
+<li>Gli steroidi alzano soprattutto la glicemia <b>dopo i pasti e nel pomeriggio</b>: misura prima di pranzo e prima di cena, non solo a digiuno.</li>
+<li><b>Chi inizia</b> lo steroide: insulina se la glicemia arriva a ≥180. Nel <b>diabetico che inizia alte dosi</b> (≥1 mg/kg di prednisone o equivalente) l'insulina si inizia subito.</li>
+<li><b>Prednisone una volta al mattino:</b> insulina NPH al mattino insieme allo steroide, perché il suo effetto coincide con quello del prednisone (8-12 ore). Dose: 5-10 U se 10-39 mg di prednisone, 10-20 U se ≥40 mg; in alternativa 0,3-0,5 U per mg di prednisone, con più ipoglicemie. Più correzione ai pasti.</li>
+<li><b>Desametasone o prednisone due volte al giorno:</b> NPH due volte al giorno, più correzione ogni 4-6 ore. Ogni giorno somma le correzioni del giorno prima e aggiungine circa la metà alla NPH.</li>
+<li><b>Alte dosi:</b> il fabbisogno totale spesso raddoppia o triplica, soprattutto ai pasti; se le dosi dello steroide cambiano molto, valuta l'insulina in infusione.</li>
+<li>Quando lo steroide scende, cala anche il fabbisogno: rivedi l'insulina ogni giorno per non causare ipoglicemie. Equivalenze: desametasone 0,75 mg = prednisone 5 mg, quindi 16 mg di desametasone ≈ 100 mg di prednisone.</li>
+<li>Nel paziente senza insulina programmata la NPH prende il posto della basale; se è già in schema basale-pasti, la NPH si aggiunge (Endocrine Society 2022).</li>
+<li>NPH in Italia: Humulin I, Insulatard.</li>
+</ul>
+</section>
+
 <section>
 <h2>Situazioni neurologiche particolari</h2>
 <ul>
-<li><b>Ictus acuto:</b> glicemia 140-180 mg/dL con insulina, evitare &lt;70; gli antidiabetici orali si sospendono durante il ricovero e si iniziano o riprendono alla dimissione, quando il paziente è stabile e mangia regolarmente.</li>
+<li><b>Ictus acuto:</b> glicemia 140-180 mg/dL con insulina, evitare &lt;70; gli antidiabetici non insulinici si sospendono finché il paziente non mangia regolarmente e si iniziano o riprendono alla dimissione (vedi <a href="#reparto">Insulina in reparto</a>).</li>
 <li><b>Disfagia:</b> prima di avviare un orale verificare che il paziente possa deglutire le compresse; i GLP-1 RA evitano le compresse ma danno nausea e vomito nelle prime settimane.</li>
-<li><b>Steroidi ad alte dosi</b> (boli in SM, miastenia, vasculiti, edema cerebrale): l'iperglicemia è soprattutto pomeridiana. Con prednisone al mattino l'insulina più adatta è la NPH insieme allo steroide (es. 5-10 U per 10-39 mg di prednisone, 10-20 U se ≥40 mg), poi titolata.</li>
+<li><b>Steroidi ad alte dosi</b> (boli in SM, miastenia, vasculiti, edema cerebrale): l'iperglicemia è soprattutto pomeridiana. Con prednisone al mattino l'insulina più adatta è la NPH insieme allo steroide; con desametasone NPH due volte al giorno (dosi in <a href="#reparto">Insulina in reparto</a>).</li>
 <li><b>Neuropatia:</b> nel diabetico con neuropatia in metformina cercare il deficit di B12 prima di attribuirla al diabete.</li>
 <li><b>Demenza e fragilità:</b> target HbA1c meno stretto (fino a 8%) e priorità a evitare l'ipoglicemia.</li>
 </ul>
 </section>
 
 <section>
-<p class="fonti"><b>Fonti:</b> American Diabetes Association, Standards of Care in Diabetes 2026 (sezioni 2, Diagnosis and classification, e 9, Pharmacologic approaches) • Linea guida SID-AMD "La terapia del diabete mellito di tipo 2", SNLG-ISS, aggiornamento 2023 • Marx N et al., ESC Guidelines for the management of cardiovascular disease in patients with diabetes, Eur Heart J 2023 • Nota AIFA 100 e aggiornamento del 19/07/2025 (Determina AIFA 31/07/2025) • EMA, procedura art. 31 sulla metformina nell'insufficienza renale moderata, 2016 • Kleindorfer DO et al., AHA/ASA Guideline for the prevention of stroke in patients with stroke and TIA, Stroke 2021 • Kernan WN et al., IRIS, N Engl J Med 2016 • Marso SP et al., SUSTAIN-6, N Engl J Med 2016 • Gerstein HC et al., REWIND, Lancet 2019 • UpToDate: Wexler DJ, Initial management of hyperglycemia in adults with type 2 diabetes mellitus (agg. agosto 2026); Inzucchi SE, Glycemic management in hospitalized adults with diabetes mellitus (agg. novembre 2026) • Rapporto di iperglicemia da stress: Roberts GW et al., J Clin Endocrinol Metab 2015. Revisione dicembre 2026.</p>
+<p class="fonti"><b>Fonti:</b> American Diabetes Association, Standards of Care in Diabetes 2026 (sezioni 2, Diagnosis and classification, e 9, Pharmacologic approaches) • Linea guida SID-AMD "La terapia del diabete mellito di tipo 2", SNLG-ISS, aggiornamento 2023 • Marx N et al., ESC Guidelines for the management of cardiovascular disease in patients with diabetes, Eur Heart J 2023 • Nota AIFA 100 e aggiornamento del 19/07/2025 (Determina AIFA 31/07/2025) • EMA, procedura art. 31 sulla metformina nell'insufficienza renale moderata, 2016 • Kleindorfer DO et al., AHA/ASA Guideline for the prevention of stroke in patients with stroke and TIA, Stroke 2021 • Kernan WN et al., IRIS, N Engl J Med 2016 • Marso SP et al., SUSTAIN-6, N Engl J Med 2016 • Gerstein HC et al., REWIND, Lancet 2019 • UpToDate: Wexler DJ, Initial management of hyperglycemia in adults with type 2 diabetes mellitus (agg. agosto 2026); Inzucchi SE, Glycemic management in hospitalized adults with diabetes mellitus (agg. novembre 2026) • Umpierrez GE et al., Management of hyperglycemia in hospitalized patients in non-critical care setting: an Endocrine Society clinical practice guideline, J Clin Endocrinol Metab 2012 (scala di correzione) • Umpierrez GE et al., Basal Plus trial, Diabetes Care 2013 • Powers WJ et al., AHA/ASA Guidelines for the early management of acute ischemic stroke, Stroke 2019 • Korytkowski MT et al., Management of hyperglycemia in hospitalized adult patients in non-critical care settings: an Endocrine Society clinical practice guideline, J Clin Endocrinol Metab 2022 • Rapporto di iperglicemia da stress: Roberts GW et al., J Clin Endocrinol Metab 2015. Revisione dicembre 2026.</p>
 <button class="reset" id="reset" type="button">Azzera i campi</button>
 </section>
 </div>
@@ -257,6 +330,7 @@ function calcola(){
   }
   $("o-diag").innerHTML=o;
   $("o-ter").innerHTML=terapia(d);
+  $("o-rep").innerHTML=reparto();
 }
 
 function terapia(d){
@@ -374,12 +448,55 @@ function terapia(d){
   return o;
 }
 
+function reparto(){
+  const peso=num("peso"),eta=num("eta"),egfr=num("egfr"),mangia=$("os").value==="si";
+  const casa=$("inscasa").value==="si",t1=$("tipo1").value==="1",ster=$("ster").value,pdn=num("pdnmg");
+  const fragile=$("fragile").value==="si";
+  const basso=(eta!==null&&eta>=70)||(egfr!==null&&egfr<60)||fragile;
+  let o="";
+  if(casa){
+    o+=R("info","Basale",t1?"Continua la basale di casa, ridotta del 10-20% (tipo 1: mai sospendere)":"Continua la basale di casa, ridotta del 10-20%",t1?"":"Nel tipo 2 la riduzione è in genere maggiore che nel tipo 1, soprattutto se mangia poco.");
+    o+=R("info","Pasti",mangia?"Rapida dei pasti ridotta del 25-50% rispetto a casa":"Rapida dei pasti sospesa finché non mangia","");
+  }else if(peso){
+    const r=v=>f(Math.round(peso*v));
+    if(t1){
+      o+=R("info","Tipo 1","Totale "+r(0.4)+"-"+r(0.5)+" U/die (0,4-0,5 U/kg)","Basale "+r(0.2)+"-"+r(0.25)+" U; il resto diviso sui tre pasti"+(mangia?": "+r(0.4/6)+"-"+r(0.5/6)+" U per pasto.":", da iniziare quando mangia."));
+    }else{
+      if(ster!=="no")o+=R("info","Basale","Con lo steroide la basale è la NPH (vedi sotto)","Nel paziente senza insulina programmata la NPH prende il posto della glargine; se è già in schema basale-pasti, la NPH si aggiunge (Endocrine Society 2022).");
+      else o+=R("info","Basale",basso?"Basale "+r(0.15)+"-"+r(0.2)+" U/die (0,15-0,2 U/kg)":"Basale "+r(0.2)+"-"+r(0.3)+" U/die (0,2-0,3 U/kg)",basso?"Valore basso perché anziano, fragile o con eGFR &lt;60.":"Se la glicemia all'ingresso è ≥200; sotto 200 può bastare la sola correzione all'inizio.");
+      o+=R("info","Pasti",mangia?"Rapida "+r(0.05)+" U per pasto (0,05 U/kg)":"Niente rapida ai pasti finché non mangia",mangia?"Se salta il pasto, salta la dose.":"Glucosata 5% 75-100 mL/h se il digiuno supera le 8 ore.");
+    }
+  }else{
+    o+=R("","","Inserisci il peso nella sezione 2 per calcolare le dosi","");
+  }
+  let col="usuale",perche="mangia gran parte dei pasti";
+  const sens=!mangia||basso;
+  if(ster!=="no"&&sens){col="usuale";perche="steroide (spinge verso la resistente) ma "+(!mangia?"non mangia":"anziano, fragile o con eGFR ridotto")+" (spinge verso la sensibile): parti dalla usuale e adatta"}
+  else if(ster!=="no"){col="resistente";perche="in terapia steroidea"}
+  else if(sens){col="sensibile";perche=!mangia?"non mangia: regolare ogni 6 ore":"anziano, fragile o con eGFR ridotto"}
+  const sc={sensibile:[2,4,6,8,10,12,14],usuale:[4,6,8,10,12,14,16],resistente:[6,8,10,12,14,16,18]}[col];
+  const fasce=["141-180","181-220","221-260","261-300","301-350","351-400","&gt;400"];
+  o+=R("info","Correzione","Colonna "+col,perche+".",fasce.map((x,i)=>x+": "+sc[i]+" U"));
+  if(ster==="pdn"){
+    let n="5-10 U se 10-39 mg, 10-20 U se ≥40 mg";
+    if(pdn!==null){n=pdn>=40?"10-20 U":(pdn>=10?"5-10 U":"dose bassa: per ora solo correzione se la glicemia arriva a ≥180");}
+    o+=R("warn","Steroide","NPH al mattino insieme al prednisone: "+n,"Più correzione ai pasti; misura la glicemia prima di pranzo e di cena. Rivedi la dose ogni giorno e riducila quando lo steroide scende.");
+  }else if(ster==="lungo"){
+    o+=R("warn","Steroide","NPH due volte al giorno, più correzione ogni 4-6 ore","Ogni giorno aggiungi alla NPH circa la metà delle correzioni del giorno prima.");
+  }else if(ster==="alte"){
+    o+=R("bad","Steroide","Alte dosi: fabbisogno spesso ×2-3, soprattutto ai pasti","Nel diabetico insulina da subito; se la dose dello steroide cambia molto, valuta l'insulina in infusione.");
+  }
+  if(t1&&!casa)o+=R("bad","Tipo 1","Diabetologo subito","Mai lasciare un tipo 1 senza insulina basale, nemmeno a digiuno.");
+  return o;
+}
+
 document.addEventListener("input",calcola);
 document.addEventListener("change",calcola);
 $("reset").addEventListener("click",()=>{
   ["hba","fpg","gmax","eta","peso","alt","egfr","ins"].forEach(i=>$(i).value="");
   ["noto","sint","att","hf","fragile"].forEach(i=>$(i).selectedIndex=0);
   $("hbu").value="pct";$("cv").value="si";$("alb").value="nd";$("os").value="si";
+  $("inscasa").value="no";$("tipo1").value="2";$("ster").value="no";$("pdnmg").value="";
   document.querySelectorAll('#ter-box input').forEach(c=>c.checked=false);
   calcola();
 });
