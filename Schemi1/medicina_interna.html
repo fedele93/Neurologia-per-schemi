@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medicina interna per il neurologo</title>
+<meta name="description" content="Calcolatori e schemi da corsia: conversione degli steroidi, velocità d'infusione, QTc, ossigenoterapia, emogas, liquidi di mantenimento, soglie trasfusionali.">
+<meta name="theme-color" content="#1B365D">
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5f8,#11131a);--card:light-dark(#fff,#1a1d27);--ink:light-dark(#1a1c22,#e8e9ef);
+--mute:light-dark(#5b6070,#a2a7b8);--line:light-dark(#dcdfe8,#2e3242);--acc:light-dark(#1b365d,#9db9e8);
+--accbg:light-dark(#e8eef8,#1f2a40);--warn:light-dark(#9a3412,#fdba74);--warnbg:light-dark(#fff4e8,#33241a);
+--bad:light-dark(#991b1b,#fca5a5);--badbg:light-dark(#fee2e2,#3b1a1a);
+--ok:light-dark(#166534,#86efac);--okbg:light-dark(#dcfce7,#14351f);--head:light-dark(#eef0f5,#222636)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 48px}
+header.top{padding:22px 0 6px}
+.home{font-size:.9rem;color:var(--acc);text-decoration:none}
+h1{font-size:1.7rem;line-height:1.2;margin:6px 0 6px;color:var(--acc);letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 12px;font-size:.95rem}
+.avviso{background:var(--warnbg);color:var(--warn);border-left:4px solid var(--warn);padding:10px 12px;border-radius:6px;font-size:.92rem;margin:0 0 6px}
+nav.indice{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+nav.indice a{font-size:.85rem;text-decoration:none;padding:6px 10px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--acc)}
+section{margin-top:28px;scroll-margin-top:12px}
+h2{font-size:1.25rem;margin:0 0 10px;color:var(--acc);border-bottom:2px solid var(--line);padding-bottom:6px}
+h3{font-size:1.02rem;margin:16px 0 6px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-left:1.25em}
+li{margin:5px 0}
+a{color:var(--acc)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{display:block;font-size:.85rem;color:var(--mute);margin-bottom:3px}
+input,select{width:100%;font:inherit;font-size:16px;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);min-height:44px}
+input:focus,select:focus{outline:3px solid var(--accbg);border-color:var(--acc)}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 12px;margin-top:8px}
+.checks label{display:flex;align-items:center;gap:8px;font-size:.95rem;color:var(--ink);margin:0;min-height:36px}
+.checks input{width:20px;height:20px;min-height:0;margin:0}
+.hint{font-size:.82rem;color:var(--mute);margin-top:6px}
+.out{margin-top:12px;display:grid;gap:8px}
+.r{border-radius:9px;padding:10px 12px;border-left:4px solid var(--line);background:var(--head)}
+.r b{font-size:1.05rem}
+.r.ok{background:var(--okbg);border-color:var(--ok)}
+.r.warn{background:var(--warnbg);border-color:var(--warn)}
+.r.bad{background:var(--badbg);border-color:var(--bad)}
+.r.info{background:var(--accbg);border-color:var(--acc)}
+.r small{display:block;color:var(--mute);font-size:.88rem;margin-top:3px}
+.r ul{margin:4px 0 0;font-size:.92rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:1px 7px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--mute);margin-bottom:3px}
+.tw{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:560px}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--head);font-weight:600}
+tr:last-child td{border-bottom:0}
+table.c{min-width:0}
+tr.sel td{background:var(--accbg);font-weight:600}
+.brand{color:var(--mute);font-size:.82rem}
+.fonti{font-size:.85rem;color:var(--mute)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="home" href="../index.html">← Neurologia per schemi</a>
+<h1>Medicina interna per il neurologo</h1>
+<p class="sub">Calcoli e decisioni da corsia: steroidi, infusioni, QTc, ossigeno, emogas, liquidi di mantenimento e trasfusioni.</p>
+<p class="avviso">Strumento di supporto: i calcoli vanno ricontrollati prima della prescrizione e adattati ai protocolli del tuo ospedale. I dati restano nel browser e non vengono salvati. Per sodio, potassio, calcio e magnesio usa <a href="gestione_elettroliti.html">Gestione elettroliti</a>; per tachi- e bradiaritmie e crisi ipertensive <a href="ipertensione_e_frequenza.html">Ipertensione e frequenza</a>; per glicemia e insulina <a href="terapia_antidiabetica.html#reparto">Terapia antidiabetica</a>.</p>
+<nav class="indice" aria-label="Sezioni">
+<a href="#steroidi">Steroidi</a><a href="#infusioni">Infusioni</a><a href="#qtc">QTc</a><a href="#ossigeno">Ossigeno</a><a href="#emogas">Emogas</a><a href="#liquidi">Liquidi</a><a href="#trasfusioni">Trasfusioni</a><a href="#fonti">Fonti</a>
+</nav>
+</header>
+
+<!-- ===================== STEROIDI ===================== -->
+<section id="steroidi">
+<h2>1. Conversione degli steroidi</h2>
+<div class="box">
+<div class="grid">
+<div><label for="st-f">Steroide in uso</label><select id="st-f"></select></div>
+<div><label for="st-d">Dose giornaliera (mg)</label><input id="st-d" type="number" inputmode="decimal" step="any" placeholder="es. 25"></div>
+</div>
+<div class="out" id="o-st"></div>
+<div class="tw"><table id="t-st">
+<thead><tr><th>Steroide</th><th>Equivale a 5 mg di prednisone</th><th>Dose equivalente</th><th>Durata d'azione</th><th>Effetto mineralcorticoide</th></tr></thead>
+<tbody></tbody>
+</table></div>
+<p class="hint">Equivalenze antinfiammatorie approssimative, valide per via orale ed endovenosa. Per deflazacort le fonti riportano 6-7,5 mg e per il betametasone 0,6-0,75 mg: qui si usano 6 e 0,6.</p>
+</div>
+
+<h3>Cosa fare intorno allo steroide</h3>
+<ul>
+<li><b>Sospensione:</b> sotto le <b>3-4 settimane</b> di terapia non serve scalare, qualunque sia la dose (es. boli di metilprednisolone per la ricaduta di SM). Oltre le 3-4 settimane a dosi superiori a quella fisiologica (circa <b>4-6 mg/die di prednisone</b>, 3-5 di metilprednisolone, 0,25-0,5 di desametasone) c'è rischio di insufficienza surrenalica: si scala fino alla dose fisiologica e poi si prosegue lentamente o si dosa il cortisolo del mattino. Prima di scalare, passare dagli steroidi a lunga durata (desametasone, betametasone) a prednisone o idrocortisone.</li>
+<li><b>Glicemia:</b> lo steroide alza soprattutto la glicemia del pomeriggio e della sera. Schema con NPH al mattino nella pagina <a href="terapia_antidiabetica.html#reparto">Insulina in reparto</a>.</li>
+<li><b>Stomaco:</b> nei ricoverati lo steroide aumenta di circa il 40% il rischio di sanguinamento o perforazione gastrointestinale; nei pazienti ambulatoriali il rischio assoluto è molto basso. La <b>Nota AIFA 1</b> rimborsa l'IPP con lo steroide cronico (orale o parenterale) solo nel paziente ad alto rischio, per esempio ≥65 anni o con comorbidità gravi, e sempre in chi ha avuto ulcera o sanguinamento da ulcera.</li>
+<li><b>Osso:</b> con prednisone ≥2,5 mg/die per più di 3 mesi: calcio e vitamina D, stile di vita, valutazione del rischio di frattura appena possibile (FRAX e densitometria sopra i 40 anni) e terapia antiriassorbitiva se il rischio è medio o alto.</li>
+<li><b>Pneumocystis:</b> profilassi da considerare con prednisone ≥20 mg/die per ≥4 settimane, soprattutto se c'è un'altra causa di immunodepressione (altri immunosoppressori, linfopenia). Primo farmaco: cotrimossazolo.</li>
+</ul>
+</section>
+
+<!-- ===================== INFUSIONI ===================== -->
+<section id="infusioni">
+<h2>2. Velocità d'infusione</h2>
+<div class="box">
+<h3 style="margin-top:0">Da volume e durata</h3>
+<div class="grid">
+<div><label for="in-v">Volume (mL)</label><input id="in-v" type="number" inputmode="decimal" placeholder="es. 500"></div>
+<div><label for="in-h">Durata (ore)</label><input id="in-h" type="number" inputmode="decimal" step="any" placeholder="es. 8"></div>
+<div><label for="in-g">Oppure gocce/min osservate</label><input id="in-g" type="number" inputmode="decimal" placeholder="es. 21"></div>
+</div>
+<div class="out" id="o-in"></div>
+<p class="hint">Deflussore standard: <b>20 gocce = 1 mL</b>, quindi mL/h = gocce/min × 3. Microgocciolatore: 60 microgocce = 1 mL, quindi microgocce/min = mL/h.</p>
+</div>
+
+<div class="box">
+<h3 style="margin-top:0">Da dose del farmaco (pompa o siringa)</h3>
+<div class="grid">
+<div><label for="fd-q">Farmaco nella sacca o siringa</label><input id="fd-q" type="number" inputmode="decimal" step="any" placeholder="es. 400"></div>
+<div><label for="fd-u">Unità</label><select id="fd-u"><option value="mg">mg</option><option value="ui">UI</option></select></div>
+<div><label for="fd-v">Volume totale (mL)</label><input id="fd-v" type="number" inputmode="decimal" step="any" placeholder="es. 500"></div>
+<div><label for="fd-d">Dose voluta</label><input id="fd-d" type="number" inputmode="decimal" step="any" placeholder="es. 10"></div>
+<div><label for="fd-du">Unità della dose</label><select id="fd-du">
+<option value="ugkgmin">µg/kg/min</option><option value="ugmin">µg/min</option><option value="mgmin">mg/min</option><option value="mgh">mg/h</option><option value="mgkgh">mg/kg/h</option><option value="uih">UI/h</option><option value="uikgh">UI/kg/h</option></select></div>
+<div><label for="fd-p">Peso (kg, se la dose è per kg)</label><input id="fd-p" type="number" inputmode="decimal" placeholder="es. 70"></div>
+</div>
+<div class="out" id="o-fd"></div>
+<p class="hint">Esempio: dopamina 400 mg in 500 mL (0,8 mg/mL) a 10 µg/kg/min in un paziente di 70 kg = 42 mg/h = 52,5 mL/h, cioè circa 17-18 gocce/min con il deflussore standard.</p>
+</div>
+
+<h3>Concentrazioni in percentuale</h3>
+<p>Una soluzione al X% contiene <b>X g ogni 100 mL</b>, cioè X × 10 g/L. Glucosata 5% = 50 g/L (500 mL = 25 g); glucosata 33% = 330 g/L; NaCl 0,9% = 9 g/L = 154 mmol/L di Na.</p>
+</section>
+
+<!-- ===================== QTc ===================== -->
+<section id="qtc">
+<h2>3. QTc</h2>
+<div class="box">
+<div class="grid">
+<div><label for="q-qt">QT misurato (ms)</label><input id="q-qt" type="number" inputmode="numeric" placeholder="es. 420"></div>
+<div><label for="q-fc">Frequenza cardiaca (bpm)</label><input id="q-fc" type="number" inputmode="numeric" placeholder="es. 75"></div>
+<div><label for="q-s">Sesso</label><select id="q-s"><option value="m">Uomo</option><option value="f">Donna</option></select></div>
+<div><label for="q-b">QTc di base (ms, facoltativo)</label><input id="q-b" type="number" inputmode="numeric" placeholder="prima del farmaco"></div>
+</div>
+<div class="out" id="o-q"></div>
+<p class="hint">Bazett = QT/√RR, Fridericia = QT/∛RR, con RR in secondi (60/FC). Bazett sovracorregge a frequenze alte e sottocorregge a frequenze basse: sopra i 90 bpm o sotto i 60 conviene guardare Fridericia.</p>
+</div>
+<ul>
+<li><b>Valori:</b> QTc prolungato se <b>≥450 ms nell'uomo e ≥460 ms nella donna</b>. Sopra <b>500 ms</b>, o con un aumento di oltre 60 ms rispetto al basale, il rischio di torsione di punta sale molto: ogni 10 ms in più lo aumentano del 5-7%.</li>
+<li><b>Farmaci di uso neurologico che allungano il QT:</b> aloperidolo e altri antipsicotici, citalopram ed escitalopram, antidepressivi triciclici, metadone, ondansetron, domperidone, macrolidi, chinolonici, fluconazolo. Elenco aggiornato e classificato per rischio su <a href="https://www.crediblemeds.org" rel="noopener">crediblemeds.org</a>.</li>
+<li><b>Fattori che si sommano:</b> sesso femminile, età avanzata, bradicardia, cardiopatia, ipokaliemia, ipomagnesiemia, ipocalcemia, insufficienza renale o epatica (accumulo del farmaco), associazione di più farmaci.</li>
+<li><b>QTc &gt;500 ms o aumento &gt;60 ms:</b> sospendere o sostituire i farmaci non indispensabili, correggere K e Mg, monitoraggio ECG continuo.</li>
+<li><b>Torsione di punta:</b> <b>magnesio solfato 2 g EV</b> in 1-2 minuti, ripetibile dopo 5-15 minuti, anche con magnesiemia normale; potassio a 4,5-5 mmol/L. Se recidiva: aumentare la frequenza con isoprenalina o pacing transvenoso. Defibrillazione se degenera in fibrillazione ventricolare. Dosi e infusione del magnesio in <a href="gestione_elettroliti.html">Gestione elettroliti</a>.</li>
+</ul>
+</section>
+
+<!-- ===================== OSSIGENO ===================== -->
+<section id="ossigeno">
+<h2>4. Ossigenoterapia</h2>
+<div class="tw"><table class="c">
+<tr><th>Paziente</th><th>Target SpO₂</th></tr>
+<tr><td>La maggior parte dei pazienti acuti</td><td><b>94-98%</b></td></tr>
+<tr><td>A rischio di insufficienza respiratoria ipercapnica: BPCO, <b>malattie neuromuscolari</b> (SLA, miastenia, Guillain-Barré), deformità della gabbia toracica, obesità grave</td><td><b>88-92%</b> finché l'emogas non mostra una PaCO₂ normale</td></tr>
+</table></div>
+<ul>
+<li>L'ossigeno corregge la saturazione ma non la ventilazione: nel paziente neuromuscolare una SpO₂ normale in ossigeno può nascondere un'ipercapnia in peggioramento. Servono emogas, capacità vitale e valutazione della ventilazione non invasiva. Vedi <a href="respiro-neuromuscolare.html">Respiro nel paziente neuromuscolare</a>.</li>
+<li>Nei pazienti a rischio di ipercapnia, prima dell'emogas: Venturi 24% a 2-3 L/min, Venturi 28% a 4 L/min o cannule nasali a 1-2 L/min.</li>
+<li>Una caduta della SpO₂ di 3 punti o più, o il bisogno di aumentare l'ossigeno, richiedono una rivalutazione clinica e un emogas.</li>
+<li>Si sospende quando il paziente resta nel suo target in aria ambiente.</li>
+</ul>
+<div class="tw"><table class="c">
+<tr><th>Dispositivo</th><th>Flusso</th><th>FiO₂ stimata</th></tr>
+<tr><td>Cannule nasali</td><td>1-6 L/min</td><td>circa 24% a 1 L/min, +4% per ogni litro, fino a circa 40-44%</td></tr>
+<tr><td>Maschera semplice</td><td>5-10 L/min (non sotto 5)</td><td>35-55%</td></tr>
+<tr><td>Maschera di Venturi</td><td>secondo il raccordo</td><td>quella stampata sul raccordo (24-60%)</td></tr>
+<tr><td>Maschera con reservoir</td><td>15 L/min</td><td>60-90%</td></tr>
+<tr><td>Alti flussi nasali</td><td>fino a 60 L/min</td><td>regolabile fino al 100%</td></tr>
+</table></div>
+<p class="hint">Con le cannule e la maschera semplice la FiO₂ reale scende quando il paziente respira più in fretta. I colori dei raccordi Venturi cambiano tra produttori: leggi la percentuale e il flusso stampati sul raccordo. Con frequenza respiratoria sopra 30 si può aumentare il flusso della Venturi fino al 50%.</p>
+<div class="box">
+<h3 style="margin-top:0">Rapporto P/F</h3>
+<div class="grid">
+<div><label for="pf-p">PaO₂ (mmHg)</label><input id="pf-p" type="number" inputmode="decimal" placeholder="es. 72"></div>
+<div><label for="pf-f">FiO₂ (%)</label><input id="pf-f" type="number" inputmode="decimal" placeholder="21 in aria"></div>
+</div>
+<div class="out" id="o-pf"></div>
+</div>
+</section>
+
+<!-- ===================== EMOGAS ===================== -->
+<section id="emogas">
+<h2>5. Emogas</h2>
+<div class="box">
+<div class="grid">
+<div><label for="eg-ph">pH</label><input id="eg-ph" type="number" inputmode="decimal" step="0.01" placeholder="es. 7,28"></div>
+<div><label for="eg-co2">pCO₂ (mmHg)</label><input id="eg-co2" type="number" inputmode="decimal" placeholder="es. 55"></div>
+<div><label for="eg-hco3">HCO₃⁻ (mmol/L)</label><input id="eg-hco3" type="number" inputmode="decimal" placeholder="es. 25"></div>
+<div><label for="eg-na">Na⁺ (mmol/L)</label><input id="eg-na" type="number" inputmode="decimal" placeholder="per anion gap"></div>
+<div><label for="eg-cl">Cl⁻ (mmol/L)</label><input id="eg-cl" type="number" inputmode="decimal" placeholder="per anion gap"></div>
+<div><label for="eg-alb">Albumina (g/dL)</label><input id="eg-alb" type="number" inputmode="decimal" step="0.1" placeholder="facoltativa"></div>
+<div><label for="eg-t">Durata del disturbo respiratorio</label><select id="eg-t"><option value="acuto">Acuto (ore)</option><option value="cronico">Cronico (giorni)</option></select></div>
+</div>
+<div class="out" id="o-eg"></div>
+<p class="hint">Regole di compenso approssimative: un compenso fuori dall'intervallo atteso indica un secondo disturbo primario. L'anion gap normale dipende dal laboratorio (in genere 8-12 mmol/L con albumina 4 g/dL). Sull'emogas venoso il pH è un po' più basso e la pCO₂ più alta di quella arteriosa: per valutare un'ipercapnia serve l'arterioso.</p>
+</div>
+<div class="tw"><table class="c">
+<tr><th>Disturbo</th><th>Compenso atteso</th></tr>
+<tr><td>Acidosi metabolica</td><td>pCO₂ = 1,5 × HCO₃⁻ + 8 (± 2) (formula di Winters)</td></tr>
+<tr><td>Alcalosi metabolica</td><td>pCO₂ sale di circa 0,7 per ogni mmol/L di HCO₃⁻ sopra 24</td></tr>
+<tr><td>Acidosi respiratoria</td><td>Acuta: HCO₃⁻ +1 ogni 10 mmHg di pCO₂ sopra 40. Cronica: +3,5-4</td></tr>
+<tr><td>Alcalosi respiratoria</td><td>Acuta: HCO₃⁻ −2 ogni 10 mmHg di pCO₂ sotto 40. Cronica: −4-5</td></tr>
+</table></div>
+<div class="tw"><table class="c">
+<tr><th>Acidosi metabolica ad anion gap aumentato</th><th>Acidosi metabolica ad anion gap normale</th></tr>
+<tr><td>Acidosi lattica: shock, sepsi, ipossia, <b>dopo una crisi tonico-clonica</b> (transitoria), metformina, propofol ad alte dosi<br>Chetoacidosi: diabetica, alcolica, digiuno<br>Insufficienza renale<br>Tossici: metanolo, glicole etilenico, salicilati</td><td>Diarrea, fistole<br>Grandi volumi di fisiologica (acidosi ipercloremica)<br>Acidosi tubulare renale<br><b>Inibitori dell'anidrasi carbonica: acetazolamide, topiramato, zonisamide</b></td></tr>
+</table></div>
+<p><b>Acidosi respiratoria di origine neurologica:</b> depressione dei centri (sedativi, oppioidi, lesioni del tronco, stato epilettico), malattie del midollo cervicale e del motoneurone (SLA), nervo e giunzione (Guillain-Barré, miastenia), miopatie. Nel paziente neuromuscolare l'ipercapnia compare spesso prima di notte.</p>
+</section>
+
+<!-- ===================== LIQUIDI ===================== -->
+<section id="liquidi">
+<h2>6. Liquidi di mantenimento</h2>
+<p>Per il paziente che non può bere né essere alimentato per sonda (per esempio disfagia in attesa di valutazione). Appena possibile si passa alla via orale o enterale.</p>
+<div class="box">
+<div class="grid">
+<div><label for="lq-p">Peso (kg)</label><input id="lq-p" type="number" inputmode="decimal" placeholder="es. 70"></div>
+<div><label for="lq-h">Altezza (cm, se obeso)</label><input id="lq-h" type="number" inputmode="numeric" placeholder="es. 170"></div>
+<div><label for="lq-s">Sesso</label><select id="lq-s"><option value="m">Uomo</option><option value="f">Donna</option></select></div>
+</div>
+<div class="checks">
+<label><input type="checkbox" id="lq-ridotto"> Anziano o fragile, insufficienza renale o cardiaca, malnutrito</label>
+<label><input type="checkbox" id="lq-cer"> Lesione cerebrale acuta (ictus, emorragia, trauma, edema)</label>
+</div>
+<div class="out" id="o-lq"></div>
+</div>
+<ul>
+<li><b>Fabbisogno di base:</b> acqua 25-30 mL/kg/die; sodio, potassio e cloro circa 1 mmol/kg/die; glucosio 50-100 g/die per limitare la chetosi da digiuno (non copre il fabbisogno nutrizionale).</li>
+<li><b>Meno liquidi (20-25 mL/kg/die)</b> negli anziani o fragili, nell'insufficienza renale o cardiaca e nei malnutriti a rischio di sindrome da rialimentazione. Nell'obeso si calcola sul peso ideale; raramente servono più di 3 L al giorno, e oltre 2,5 L al giorno di soluzioni ipotoniche aumenta il rischio di iponatriemia.</li>
+<li><b>Lesione cerebrale acuta:</b> solo cristalloidi isotonici (fisiologica o bilanciate); evitare soluzioni ipotoniche, che peggiorano l'edema, e controllare spesso la natriemia.</li>
+<li>Il potassio si aggiunge in base alla kaliemia, con le concentrazioni e le velocità di <a href="gestione_elettroliti.html">Gestione elettroliti</a>.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>Soluzione</th><th>Na</th><th>K</th><th>Cl</th><th>Altro</th><th>Osmolarità</th></tr>
+<tr><td>NaCl 0,9% (fisiologica)</td><td>154</td><td>–</td><td>154</td><td>–</td><td>308</td></tr>
+<tr><td>Ringer lattato</td><td>130-132</td><td>4-5</td><td>109-112</td><td>Ca, lattato 28-29</td><td>≈275</td></tr>
+<tr><td>Bilanciate tipo Plasma-Lyte (in Italia anche "Elettrolitica reidratante")</td><td>140</td><td>5</td><td>98</td><td>Mg 1,5, acetato 27, gluconato 23</td><td>≈295</td></tr>
+<tr><td>Glucosata 5%</td><td>–</td><td>–</td><td>–</td><td>glucosio 50 g/L</td><td>≈278 (ipotonica una volta metabolizzato il glucosio)</td></tr>
+<tr><td>NaCl 3%</td><td>513</td><td>–</td><td>513</td><td>–</td><td>≈1027</td></tr>
+</table></div>
+<p class="hint">Valori in mmol/L e mOsm/L. La composizione delle soluzioni bilanciate e del Ringer cambia un poco tra produttori: controlla l'etichetta della sacca.</p>
+</section>
+
+<!-- ===================== TRASFUSIONI ===================== -->
+<section id="trasfusioni">
+<h2>7. Soglie trasfusionali (emazie)</h2>
+<div class="tw"><table class="c">
+<tr><th>Situazione</th><th>Trasfondere se Hb sotto</th></tr>
+<tr><td>Ricoverato emodinamicamente stabile, anche in terapia intensiva</td><td><b>7 g/dL</b></td></tr>
+<tr><td>Malattia cardiovascolare nota, chirurgia ortopedica</td><td><b>8 g/dL</b></td></tr>
+<tr><td>Cardiochirurgia</td><td>7,5 g/dL</td></tr>
+<tr><td>Lesione cerebrale acuta in terapia intensiva (trauma, emorragia subaracnoidea, emorragia intracerebrale)</td><td>Le prove spingono verso una soglia più alta, intorno a <b>9 g/dL</b> (vedi sotto)</td></tr>
+</table></div>
+<ul>
+<li>La soglia non sostituisce la clinica: sintomi di anemia, sanguinamento in corso, ischemia miocardica e instabilità emodinamica contano più del numero.</li>
+<li><b>TRAIN</b> (JAMA 2024, 850 pazienti con trauma cranico, ESA o emorragia intracerebrale): con soglia 9 g/dL gli esiti neurologici sfavorevoli a 6 mesi sono stati il 62,6% contro il 72,6% con soglia 7.</li>
+<li><b>SAHaRA</b> (NEJM 2025, ESA aneurismatica): soglia 10 contro 8 g/dL, esiti sfavorevoli a 12 mesi 33,5% contro 37,7%, differenza non significativa. Anche nel trauma cranico (HEMOTION, NEJM 2024) la strategia liberale non è risultata significativamente migliore.</li>
+<li>Nell'ictus ischemico in reparto non ci sono studi dedicati: vale la soglia generale, 8 se c'è cardiopatia.</li>
+<li>Nell'adulto medio un'unità di emazie alza l'Hb di circa 1 g/dL: si trasfonde un'unità alla volta e si ricontrolla.</li>
+</ul>
+</section>
+
+<section id="fonti">
+<h2>Fonti</h2>
+<p class="fonti">Spunto iniziale: Pietrafusa N et al., <i>Appunti di Neurologia e Medicina Interna</i>, 3ª ed. 2017 (specializzandi di Neurologia, Bari); i contenuti sono stati riverificati e aggiornati sulle fonti seguenti, e alcune parti degli appunti sono state corrette o scartate.<br>
+<b>Steroidi:</b> tabelle di equipotenza (Meikle e Tyler; Parente L, Deflazacort: therapeutic index, relative potency and equivalent doses, BMC Pharmacol Toxicol 2017) • Beuschlein F et al., ESE/Endocrine Society joint guideline on glucocorticoid-induced adrenal insufficiency, Eur J Endocrinol e J Clin Endocrinol Metab 2024 • Narum S et al., Corticosteroids and risk of gastrointestinal bleeding, BMJ Open 2014 • Nota AIFA 1 (versione vigente) • Humphrey MB et al., 2022 ACR Guideline for the prevention and treatment of glucocorticoid-induced osteoporosis, Arthritis Rheumatol 2023 • Indicazioni di profilassi per Pneumocystis (ATS; UCSF Antimicrobial Stewardship 2025).<br>
+<b>QTc:</b> Rautaharju PM et al., AHA/ACCF/HRS recommendations for the standardization and interpretation of the ECG, part IV, J Am Coll Cardiol 2009 • Drew BJ et al., Prevention of torsade de pointes in hospital settings, AHA/ACCF scientific statement, Circulation 2010 • Zeppenfeld K et al., 2022 ESC Guidelines for ventricular arrhythmias and the prevention of sudden cardiac death • Tisdale JE et al., Drug-induced arrhythmias, AHA scientific statement, Circulation 2020 • CredibleMeds.<br>
+<b>Ossigeno:</b> O'Driscoll BR et al., BTS guideline for oxygen use in adults in healthcare and emergency settings, Thorax 2017 (aggiornamento 2019).<br>
+<b>Emogas:</b> MSD Manual Professional, Acid-base disorders; UCSF Hospitalist Handbook, Algorithm for acid-base disorders.<br>
+<b>Liquidi:</b> NICE CG174, Intravenous fluid therapy in adults in hospital (agg. 2017) • Oddo M et al., Fluid therapy in neurointensive care patients: ESICM consensus, Intensive Care Med 2018.<br>
+<b>Trasfusioni:</b> Carson JL et al., Red blood cell transfusion: 2023 AABB international guidelines, JAMA 2023 • Taccone FS et al., TRAIN, JAMA 2024 • English SW et al., SAHaRA, N Engl J Med 2025 • Turgeon AF et al., HEMOTION, N Engl J Med 2024.<br>
+Revisione dicembre 2026.</p>
+</section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=$(id).value.trim().replace(",",".");if(v==="")return null;const n=parseFloat(v);return isFinite(n)?n:null};
+const f=(x,d=1)=>{if(x===null||!isFinite(x))return"–";const p=Math.pow(10,d);return(Math.round(x*p)/p).toLocaleString("it-IT",{maximumFractionDigits:d})};
+const R=(cls,tag,title,sub,list)=>'<div class="r '+cls+'">'+(tag?'<span class="tag">'+tag+'</span><br>':'')+'<b>'+title+'</b>'+(sub?'<small>'+sub+'</small>':'')+(list&&list.length?'<ul>'+list.map(x=>'<li>'+x+'</li>').join("")+'</ul>':'')+'</div>';
+
+/* ---------- Steroidi ---------- */
+const ST=[
+ {id:"idro",n:"Idrocortisone",b:"Flebocortid, Solu-Cortef",eq:20,dur:"breve (8-12 h)",mc:"alto (1)"},
+ {id:"cort",n:"Cortisone acetato",b:"Cortone acetato",eq:25,dur:"breve (8-12 h)",mc:"alto (0,8)"},
+ {id:"pdn",n:"Prednisone",b:"Deltacortene",eq:5,dur:"intermedia (12-36 h)",mc:"moderato (0,8)"},
+ {id:"pdl",n:"Prednisolone",b:"Soludacortin",eq:5,dur:"intermedia (12-36 h)",mc:"moderato (0,8)"},
+ {id:"mpd",n:"Metilprednisolone",b:"Medrol, Urbason, Solu-Medrol, Depo-Medrol",eq:4,dur:"intermedia (12-36 h)",mc:"basso (0,5)"},
+ {id:"tri",n:"Triamcinolone",b:"Ledercort, Kenacort",eq:4,dur:"intermedia (12-36 h)",mc:"nullo"},
+ {id:"dfz",n:"Deflazacort",b:"Deflan, Flantadin",eq:6,dur:"intermedia",mc:"basso"},
+ {id:"beta",n:"Betametasone",b:"Bentelan, Celestone",eq:0.6,dur:"lunga (36-54 h)",mc:"nullo"},
+ {id:"dex",n:"Desametasone",b:"Soldesam, Decadron",eq:0.75,dur:"lunga (36-54 h)",mc:"nullo"}
+];
+(function(){
+ $("st-f").innerHTML=ST.map(s=>'<option value="'+s.id+'"'+(s.id==="pdn"?" selected":"")+'>'+s.n+'</option>').join("");
+})();
+function steroidi(){
+ const s=ST.find(x=>x.id===$("st-f").value),d=num("st-d");
+ const pe=d!==null&&d>0?d/s.eq*5:null;
+ $("t-st").tBodies[0].innerHTML=ST.map(x=>'<tr'+(x.id===s.id?' class="sel"':'')+'><td>'+x.n+'<br><span class="brand">'+x.b+'</span></td><td class="num">'+f(x.eq,2)+' mg</td><td class="num">'+(pe!==null?f(pe/5*x.eq,x.eq<1?2:1)+' mg':'–')+'</td><td>'+x.dur+'</td><td>'+x.mc+'</td></tr>').join("");
+ let o="";
+ if(pe!==null){
+  o+=R("info","Equivalente",f(d,2)+" mg di "+s.n.toLowerCase()+" = "+f(pe,1)+" mg di prednisone","La colonna “Dose equivalente” della tabella riporta la stessa dose per gli altri steroidi.");
+  const flags=[];
+  if(pe>6)flags.push("Sopra la dose fisiologica (4-6 mg di prednisone): se dura più di 3-4 settimane, non sospendere di colpo ma scalare.");
+  if(pe>=20)flags.push("≥20 mg di prednisone: se prosegue per 4 settimane o più, valuta la profilassi per Pneumocystis, soprattutto con altri immunosoppressori.");
+  if(pe>=2.5)flags.push("≥2,5 mg di prednisone per più di 3 mesi: calcio, vitamina D e valutazione del rischio di frattura.");
+  flags.push("Controlla la glicemia del pomeriggio e della sera nei primi giorni.");
+  o+=R(pe>=20?"warn":"","Da ricordare","A questa dose",null,flags);
+ }
+ $("o-st").innerHTML=o;
+}
+["st-f","st-d"].forEach(i=>$(i).addEventListener("input",steroidi));
+
+/* ---------- Infusioni ---------- */
+function infusioni(){
+ const v=num("in-v"),h=num("in-h"),g=num("in-g");let o="";
+ if(v&&h&&v>0&&h>0){
+  const mlh=v/h;
+  o+=R("info","Velocità",f(mlh,1)+" mL/h","Deflussore standard: "+f(mlh/3,1)+" gocce/min (circa una goccia ogni "+f(180/mlh,1)+" secondi). Microgocciolatore: "+f(mlh,0)+" microgocce/min.");
+ }
+ if(g&&g>0){
+  const mlh=g*3;
+  o+=R("","Dalle gocce",f(g,0)+" gocce/min = "+f(mlh,0)+" mL/h",v?("I "+f(v,0)+" mL finiscono in "+f(v/mlh,1)+" ore."):"Con il microgocciolatore le stesse gocce/min corrispondono a "+f(g,0)+" mL/h.");
+ }
+ $("o-in").innerHTML=o;
+}
+["in-v","in-h","in-g"].forEach(i=>$(i).addEventListener("input",infusioni));
+
+function farmaco(){
+ const q=num("fd-q"),v=num("fd-v"),d=num("fd-d"),p=num("fd-p"),u=$("fd-u").value,du=$("fd-du").value;let o="";
+ if(!(q&&v&&q>0&&v>0)){$("o-fd").innerHTML="";return}
+ const conc=q/v;
+ const unitaUI=du==="uih"||du==="uikgh";
+ if((u==="ui")!==unitaUI){
+  $("o-fd").innerHTML=R("warn","","Unità non coerenti","Il farmaco è espresso in "+(u==="ui"?"UI":"mg")+" ma la dose in "+(unitaUI?"UI":"mg o µg")+": scegli unità compatibili.");return}
+ o+=R("","Concentrazione",f(conc,3)+" "+(u==="ui"?"UI":"mg")+"/mL",u==="mg"?"= "+f(conc*1000,1)+" µg/mL":"");
+ const perKg=["ugkgmin","mgkgh","uikgh"].includes(du);
+ if(d!==null&&d>0){
+  if(perKg&&!(p&&p>0)){o+=R("warn","","Inserisci il peso","La dose è per kg.");$("o-fd").innerHTML=o;return}
+  const k={ugkgmin:d*p*60/1000,ugmin:d*60/1000,mgmin:d*60,mgh:d,mgkgh:d*p,uih:d,uikgh:d*p}[du];
+  const mlh=k/conc;
+  o+=R(mlh>500?"warn":"info","Velocità",f(mlh,1)+" mL/h","Dose oraria: "+f(k,2)+" "+(u==="ui"?"UI":"mg")+"/h. Deflussore standard: "+f(mlh/3,1)+" gocce/min."+(mlh<1?" Velocità molto bassa: valuta una diluizione più concentrata.":"")+(mlh>500?" Velocità molto alta: controlla la diluizione.":""));
+ }
+ $("o-fd").innerHTML=o;
+}
+["fd-q","fd-u","fd-v","fd-d","fd-du","fd-p"].forEach(i=>$(i).addEventListener("input",farmaco));
+
+/* ---------- QTc ---------- */
+function qtc(){
+ const qt=num("q-qt"),fc=num("q-fc"),s=$("q-s").value,b=num("q-b");let o="";
+ if(!(qt&&fc&&qt>0&&fc>0)){$("o-q").innerHTML="";return}
+ const rr=60/fc,baz=qt/Math.sqrt(rr),fri=qt/Math.cbrt(rr);
+ const lim=s==="m"?450:460;
+ const rif=(fc>90||fc<60)?fri:baz,nome=(fc>90||fc<60)?"Fridericia":"Bazett";
+ let cls="ok",msg="Nella norma";
+ if(rif>500){cls="bad";msg="Oltre 500 ms: rischio alto di torsione di punta"}
+ else if(rif>=lim){cls="warn";msg="Prolungato (≥"+lim+" ms)"}
+ o+=R(cls,"QTc","Bazett "+f(baz,0)+" ms · Fridericia "+f(fri,0)+" ms",msg+" secondo "+nome+(nome==="Fridericia"?" (frequenza fuori da 60-90, Bazett meno affidabile).":"."));
+ if(b&&b>0){const dlt=rif-b;if(dlt>60)o+=R("bad","Variazione","+"+f(dlt,0)+" ms rispetto al basale","Aumento oltre 60 ms: rivedi i farmaci che allungano il QT.");else o+=R("","Variazione",(dlt>=0?"+":"")+f(dlt,0)+" ms rispetto al basale","")}
+ if(cls!=="ok")o+=R("info","Cosa fare","Rivedi farmaci, K e Mg",null,["Sospendi o sostituisci i farmaci non indispensabili che allungano il QT","Porta il potassio a 4,5-5 mmol/L e correggi il magnesio","Se &gt;500 ms o aumento &gt;60 ms: monitoraggio ECG continuo"]);
+ $("o-q").innerHTML=o;
+}
+["q-qt","q-fc","q-s","q-b"].forEach(i=>$(i).addEventListener("input",qtc));
+
+/* ---------- P/F ---------- */
+function pf(){
+ const p=num("pf-p");let fi=num("pf-f");
+ if(!(p&&fi&&p>0&&fi>0)){$("o-pf").innerHTML="";return}
+ if(fi<=1)fi=fi*100;
+ if(fi<21||fi>100){$("o-pf").innerHTML=R("warn","","FiO₂ fuori intervallo","Inserisci un valore tra 21 e 100%.");return}
+ const r=p/(fi/100);
+ let cls="ok",msg="Scambio dei gas conservato";
+ if(r<=100){cls="bad";msg="Ipossiemia grave"}else if(r<=200){cls="bad";msg="Ipossiemia moderata-grave"}else if(r<=300){cls="warn";msg="Ipossiemia significativa (≤300, soglia usata anche per definire l'ARDS)"}else if(r<400){cls="";msg="Lievemente ridotto"}
+ $("o-pf").innerHTML=R(cls,"P/F",f(r,0),msg+". Con FiO₂ stimata da cannule o maschera semplice il valore è solo indicativo.");
+}
+["pf-p","pf-f"].forEach(i=>$(i).addEventListener("input",pf));
+
+/* ---------- Emogas ---------- */
+function emogas(){
+ const ph=num("eg-ph"),co2=num("eg-co2"),hc=num("eg-hco3"),na=num("eg-na"),cl=num("eg-cl"),alb=num("eg-alb"),cron=$("eg-t").value==="cronico";
+ let o="";
+ if(ph&&co2&&hc){
+  const hEst=24*co2/hc,phEst=9-Math.log10(hEst);
+  if(Math.abs(phEst-ph)>0.05)o+=R("warn","Coerenza","pH, pCO₂ e HCO₃⁻ non tornano tra loro","Il pH calcolato con l'equazione di Henderson-Hasselbalch sarebbe "+f(phEst,2)+": ricontrolla i valori.");
+  let prim="",extra=[];
+  if(ph<7.35){
+   if(hc<22&&(co2<=45)){prim="Acidosi metabolica";const exp=1.5*hc+8;extra.push("pCO₂ attesa (Winters) "+f(exp-2,1)+"-"+f(exp+2,1)+" mmHg: "+(co2>exp+2?"<b>più alta</b> → associata acidosi respiratoria":co2<exp-2?"<b>più bassa</b> → associata alcalosi respiratoria":"compenso adeguato"))}
+   else if(co2>45&&hc>=22){prim="Acidosi respiratoria "+(cron?"cronica":"acuta");const exp=24+(co2-40)*(cron?0.35:0.1);extra.push("HCO₃⁻ atteso circa "+f(exp,0)+" mmol/L: "+(hc>exp+3?"<b>più alto</b> → associata alcalosi metabolica (o disturbo cronico)":hc<exp-2?"<b>più basso</b> → associata acidosi metabolica":"compenso adeguato"))}
+   else if(co2>45&&hc<22){prim="Acidosi mista, metabolica e respiratoria"}
+  }else if(ph>7.45){
+   if(hc>26&&co2>=35){prim="Alcalosi metabolica";const exp=40+0.7*(hc-24);extra.push("pCO₂ attesa circa "+f(exp,0)+" ± 5 mmHg: "+(co2>exp+5?"<b>più alta</b> → associata acidosi respiratoria":co2<exp-5?"<b>più bassa</b> → associata alcalosi respiratoria":"compenso adeguato"))}
+   else if(co2<35&&hc<=26){prim="Alcalosi respiratoria "+(cron?"cronica":"acuta");const exp=24-(40-co2)*(cron?0.45:0.2);extra.push("HCO₃⁻ atteso circa "+f(exp,0)+" mmol/L: "+(hc<exp-2?"<b>più basso</b> → associata acidosi metabolica":hc>exp+2?"<b>più alto</b> → associata alcalosi metabolica":"compenso adeguato"))}
+   else if(co2<35&&hc>26){prim="Alcalosi mista, metabolica e respiratoria"}
+  }else{
+   if((co2>45&&hc>26)||(co2<35&&hc<22))prim="pH normale con pCO₂ e HCO₃⁻ alterati: possibile disturbo misto che si compensa";
+   else if(co2>=35&&co2<=45&&hc>=22&&hc<=26)prim="Nessun disturbo acido-base evidente";
+  }
+  if(!prim)prim="Quadro non classificabile con queste regole: ricontrolla i valori";
+  o+=R(prim.startsWith("Nessun")?"ok":"info","Disturbo",prim,null,extra);
+ }
+ if(na&&cl&&hc){
+  const ag=na-cl-hc;let agc=ag,nota="";
+  if(alb&&alb>0){agc=ag+2.5*(4-alb);nota=" · corretto per albumina "+f(agc,1)}
+  let cls="",msg="Nella norma (8-12)";
+  if(agc>12){cls="warn";msg="Aumentato: acidosi lattica, chetoacidosi, insufficienza renale, tossici"}
+  else if(agc<6){msg="Basso: ipoalbuminemia non corretta, paraproteine, errore di laboratorio"}
+  const items=[];
+  if(agc>12&&hc<24){const dr=(agc-12)/(24-hc);items.push("Rapporto delta (ΔAG/ΔHCO₃⁻) "+f(dr,1)+": "+(dr<1?"associata acidosi ad anion gap normale":dr>2?"associata alcalosi metabolica":"acidosi ad anion gap aumentato pura"))}
+  if(agc<=12&&hc<22)items.push("Acidosi ad anion gap normale: diarrea, fisiologica in grandi volumi, acidosi tubulare, acetazolamide, topiramato, zonisamide");
+  o+=R(cls,"Anion gap",f(ag,1)+" mmol/L"+nota,msg,items);
+ }
+ $("o-eg").innerHTML=o;
+}
+["eg-ph","eg-co2","eg-hco3","eg-na","eg-cl","eg-alb","eg-t"].forEach(i=>$(i).addEventListener("input",emogas));
+
+/* ---------- Liquidi ---------- */
+function liquidi(){
+ const p=num("lq-p"),h=num("lq-h"),s=$("lq-s").value,rid=$("lq-ridotto").checked,cer=$("lq-cer").checked;
+ if(!(p&&p>0)){$("o-lq").innerHTML="";return}
+ let peso=p,nota="";
+ if(h&&h>100){
+  const bmi=p/Math.pow(h/100,2);
+  if(bmi>=30){const ibw=(s==="m"?50:45.5)+0.91*(h-152.4);peso=Math.max(ibw,30);nota="BMI "+f(bmi,0)+": calcolo sul peso ideale ("+f(peso,0)+" kg)."}
+ }
+ const lo=rid?20:25,hi=rid?25:30;
+ let vlo=peso*lo,vhi=Math.min(peso*hi,3000);
+ if(vlo>vhi)vlo=vhi;
+ const o=[];
+ o.push(R("info","Volume",f(vlo,0)+"-"+f(vhi,0)+" mL/die",(nota?nota+" ":"")+"Pari a "+f(vlo/24,0)+"-"+f(vhi/24,0)+" mL/h nelle 24 ore"+(rid?" (fascia ridotta 20-25 mL/kg).":" (25-30 mL/kg).")));
+ o.push(R("","Elettroliti e glucosio","Na, K e Cl circa "+f(peso,0)+" mmol/die ciascuno; glucosio 50-100 g/die",cer?"Lesione cerebrale: usa cristalloidi isotonici e aggiungi glucosio solo se serve, tenendo la glicemia nel target.":"Il glucosio corrisponde a 1-2 L di glucosata 5% nella giornata."));
+ if(cer)o.push(R("warn","Attenzione","Niente soluzioni ipotoniche","Nella lesione cerebrale acuta peggiorano l'edema: fisiologica o soluzioni bilanciate, natriemia almeno ogni giorno."));
+ $("o-lq").innerHTML=o.join("");
+}
+["lq-p","lq-h","lq-s","lq-ridotto","lq-cer"].forEach(i=>$(i).addEventListener("input",liquidi));
+["lq-ridotto","lq-cer"].forEach(i=>$(i).addEventListener("change",liquidi));
+
+steroidi();
+</script>
+</body>
+</html>
