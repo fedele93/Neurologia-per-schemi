@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sonno: insonnia e sindrome delle gambe senza riposo</title>
+<meta name="description" content="Insonnia (linea guida europea 2023: terapia cognitivo-comportamentale, ipnotici a breve termine, daridorexant) e sindrome delle gambe senza riposo (criteri IRLSSG, ferro, gabapentinoidi, augmentation, linee guida AASM 2024).">
+<meta name="theme-color" content="#1B365D">
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5f8,#11131a);--card:light-dark(#fff,#1a1d27);--ink:light-dark(#1a1c22,#e8e9ef);
+--mute:light-dark(#5b6070,#a2a7b8);--line:light-dark(#dcdfe8,#2e3242);--acc:light-dark(#1b365d,#9db9e8);
+--accbg:light-dark(#e8eef8,#1f2a40);--warn:light-dark(#9a3412,#fdba74);--warnbg:light-dark(#fff4e8,#33241a);
+--bad:light-dark(#991b1b,#fca5a5);--badbg:light-dark(#fee2e2,#3b1a1a);
+--ok:light-dark(#166534,#86efac);--okbg:light-dark(#dcfce7,#14351f);--head:light-dark(#eef0f5,#222636)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 48px}
+header.top{padding:22px 0 6px}
+.home{font-size:.9rem;color:var(--acc);text-decoration:none}
+h1{font-size:1.7rem;line-height:1.2;margin:6px 0 6px;color:var(--acc);letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 12px;font-size:.95rem}
+.avviso{background:var(--warnbg);color:var(--warn);border-left:4px solid var(--warn);padding:10px 12px;border-radius:6px;font-size:.92rem;margin:0 0 6px}
+nav.indice{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+nav.indice a{font-size:.85rem;text-decoration:none;padding:6px 10px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--acc)}
+section{margin-top:28px;scroll-margin-top:12px}
+h2{font-size:1.25rem;margin:0 0 10px;color:var(--acc);border-bottom:2px solid var(--line);padding-bottom:6px}
+h3{font-size:1.02rem;margin:16px 0 6px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-left:1.25em}
+li{margin:5px 0}
+a{color:var(--acc)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{display:block;font-size:.85rem;color:var(--mute);margin-bottom:3px}
+input,select{width:100%;font:inherit;font-size:16px;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);min-height:44px}
+input:focus,select:focus{outline:3px solid var(--accbg);border-color:var(--acc)}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 12px;margin-top:8px}
+.checks label{display:flex;align-items:center;gap:8px;font-size:.95rem;color:var(--ink);margin:0;min-height:36px}
+.checks input{width:20px;height:20px;min-height:0;margin:0}
+.hint{font-size:.82rem;color:var(--mute);margin-top:6px}
+.out{margin-top:12px;display:grid;gap:8px}
+.r{border-radius:9px;padding:10px 12px;border-left:4px solid var(--line);background:var(--head)}
+.r b{font-size:1.05rem}
+.r.ok{background:var(--okbg);border-color:var(--ok)}
+.r.warn{background:var(--warnbg);border-color:var(--warn)}
+.r.bad{background:var(--badbg);border-color:var(--bad)}
+.r.info{background:var(--accbg);border-color:var(--acc)}
+.r small{display:block;color:var(--mute);font-size:.88rem;margin-top:3px}
+.r ul{margin:4px 0 0;font-size:.92rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:1px 7px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--mute);margin-bottom:3px}
+.tw{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:560px}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--head);font-weight:600}
+tr:last-child td{border-bottom:0}
+table.c{min-width:0}
+tr.sel td{background:var(--accbg);font-weight:600}
+.brand{color:var(--mute);font-size:.82rem}
+.fonti{font-size:.85rem;color:var(--mute)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="home" href="../index.html">← Neurologia per schemi</a>
+<h1>Sonno: insonnia e gambe senza riposo</h1>
+<p class="sub">Inquadramento e terapia dell'insonnia cronica e della sindrome delle gambe senza riposo (RLS) nell'adulto.</p>
+<p class="avviso">Dosi per l'adulto. Controlla sempre interazioni, funzione renale ed epatica e la scheda tecnica del prodotto prescritto.</p>
+<nav class="indice" aria-label="Sezioni">
+<a href="#insonnia">Insonnia</a><a href="#igiene">Regole del sonno</a><a href="#ipnotici">Farmaci</a><a href="#rls">RLS: diagnosi</a><a href="#ferro">Ferro</a><a href="#rls-terapia">RLS: terapia</a><a href="#augmentation">Augmentation</a><a href="#fonti">Fonti</a>
+</nav>
+</header>
+
+<section id="insonnia">
+<h2>1. Insonnia cronica</h2>
+<div class="box"><ul>
+<li><strong>Definizione:</strong> difficoltà ad addormentarsi, a mantenere il sonno o risveglio precoce, con conseguenze diurne, almeno 3 notti a settimana da almeno 3 mesi, nonostante condizioni adeguate per dormire.</li>
+<li><strong>Valutazione:</strong> colloquio sul sonno e sulla storia medica, diario del sonno di 1–2 settimane, questionari. Cercare le cause e le comorbilità: depressione e ansia, dolore, nicturia, farmaci e sostanze (caffeina, alcol, steroidi, betabloccanti, SSRI e SNRI attivanti), apnee notturne, RLS. La polisonnografia non serve di routine: va fatta se si sospettano apnee, movimenti periodici degli arti o parasonnie, o se l'insonnia resiste alla terapia.</li>
+<li><strong>Prima scelta per tutti</strong>, anziani e pazienti con comorbilità compresi: <strong>terapia cognitivo-comportamentale per l'insonnia</strong> (CBT-I), di persona o digitale. Comprende restrizione del sonno, controllo dello stimolo, ristrutturazione cognitiva, rilassamento e regole del sonno.</li>
+<li>I farmaci si usano se la CBT-I non basta o non è disponibile, preferibilmente per un periodo breve.</li>
+</ul></div>
+</section>
+
+<section id="igiene">
+<h2>2. Regole del sonno</h2>
+<div class="box"><ul>
+<li>Orari regolari di sveglia, anche nel fine settimana; andare a letto solo quando si ha sonno.</li>
+<li>Se non si dorme dopo circa 20 minuti, alzarsi, fare un'attività tranquilla con luce bassa e tornare a letto quando arriva il sonno (controllo dello stimolo).</li>
+<li>Letto solo per dormire e per l'attività sessuale; niente schermi a letto.</li>
+<li>Niente sonnellini lunghi o tardivi; esercizio fisico regolare ma non a ridosso del sonno; luce di giorno al mattino.</li>
+<li>Evitare caffeina dal primo pomeriggio, alcol e nicotina la sera, pasti abbondanti prima di dormire.</li>
+<li>Da sole le regole del sonno sono poco efficaci: funzionano dentro la CBT-I.</li>
+</ul></div>
+</section>
+
+<section id="ipnotici">
+<h2>3. Farmaci per l'insonnia (linea guida europea 2023)</h2>
+<div class="tw"><table>
+<thead><tr><th>Farmaco</th><th>Dose serale</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>Benzodiazepine e farmaci Z<br><span class="brand">zolpidem (Stilnox), lormetazepam</span></td><td>zolpidem 10 mg; 5 mg nell'anziano</td><td>efficaci, ma solo a breve termine (fino a 4 settimane): tolleranza, dipendenza, cadute, sonnolenza al mattino. Sospensione graduale: <a href="psicofarmaci.html#benzodiazepine">benzodiazepine</a></td></tr>
+<tr><td>Daridorexant <span class="brand">Quviviq</span></td><td>50 mg; 25 mg con inibitori moderati del CYP3A4 o insufficienza epatica moderata</td><td>antagonista dei recettori dell'orexina; poca tolleranza e astinenza, utilizzabile anche più a lungo con rivalutazione periodica. Controindicato nella narcolessia</td></tr>
+<tr><td>Antidepressivi sedativi a basse dosi<br><span class="brand">trazodone, mirtazapina, doxepina</span></td><td>trazodone 25–100 mg; mirtazapina 7,5–15 mg</td><td>a breve termine; utili se c'è anche depressione. La mirtazapina può peggiorare la RLS</td></tr>
+<tr><td>Melatonina a rilascio prolungato <span class="brand">Circadin</span></td><td>2 mg 1–2 ore prima di coricarsi</td><td>autorizzata dai 55 anni; effetto modesto</td></tr>
+</tbody></table></div>
+<p><strong>Sconsigliati</strong> per l'insonnia: antipsicotici (quetiapina a basse dosi compresa), antistaminici sedativi, fitoterapici come la valeriana.</p>
+</section>
+
+<section id="rls">
+<h2>4. Sindrome delle gambe senza riposo: diagnosi</h2>
+<div class="box">
+<p><strong>Criteri IRLSSG (2014), tutti necessari:</strong></p>
+<ul>
+<li>bisogno di muovere le gambe, di solito con sensazioni sgradevoli;</li>
+<li>compare o peggiora a riposo (seduti o sdraiati);</li>
+<li>migliora in parte o del tutto con il movimento, finché ci si muove;</li>
+<li>è presente soltanto, o è peggiore, la sera o la notte;</li>
+<li>non si spiega solo con un'altra condizione (crampi, mialgie, stasi venosa, edema, artrite, disagio posturale, battere i piedi per abitudine).</li>
+</ul>
+<p><strong>Forme secondarie e fattori che peggiorano:</strong> carenza di ferro, insufficienza renale cronica, gravidanza, neuropatia periferica; farmaci come antistaminici sedativi, antidopaminergici (metoclopramide, antipsicotici) e antidepressivi serotoninergici, soprattutto mirtazapina; alcol, caffeina, privazione di sonno.</p>
+<p><strong>Esami:</strong> emocromo, ferritina e saturazione della transferrina (al mattino, a digiuno, senza integratori di ferro nelle 24 ore precedenti), funzione renale; glicemia, vitamina B12 ed ENG se si sospetta una neuropatia.</p>
+</div>
+</section>
+
+<section id="ferro">
+<h2>5. Ferro</h2>
+<div class="box"><ul>
+<li><strong>Ferritina ≤ 75 ng/mL o saturazione della transferrina &lt; 20%:</strong> dare ferro per bocca o endovena.</li>
+<li><strong>Ferritina 75–100 ng/mL:</strong> ferro endovena.</li>
+<li><strong>Per bocca:</strong> solfato ferroso (65 mg di ferro elementare) una volta al giorno o a giorni alterni, con vitamina C e lontano dai pasti; ricontrollare dopo circa 3 mesi.</li>
+<li><strong>Endovena:</strong> il ferro carbossimaltosio ha la raccomandazione più forte; utile se la ferritina non sale per bocca, se il ferro orale non è tollerato o serve un effetto più rapido.</li>
+<li>La terapia marziale va proposta anche a chi è già in trattamento con altri farmaci per la RLS.</li>
+</ul></div>
+</section>
+
+<section id="rls-terapia">
+<h2>6. Terapia della RLS (AASM 2024)</h2>
+<div class="tw"><table class="c">
+<thead><tr><th>Raccomandazione</th><th>Farmaci</th></tr></thead>
+<tbody>
+<tr><td><strong>Forte a favore</strong></td><td>gabapentin (300–1200 mg la sera), pregabalin (75–300 mg la sera), gabapentin enacarbil (non in commercio in Italia); ferro carbossimaltosio EV</td></tr>
+<tr><td>Condizionata a favore</td><td>altre formulazioni di ferro (EV o solfato ferroso orale); oppioidi a basse dosi a rilascio prolungato nelle forme resistenti o con augmentation (in Europa ossicodone-naloxone è autorizzato per la RLS grave come seconda linea); dipiridamolo; stimolazione bilaterale del nervo peroneo</td></tr>
+<tr><td>Condizionata contro (uso abituale)</td><td>agonisti dopaminergici (pramipexolo, ropinirolo, rotigotina) e levodopa, per il rischio di augmentation; clonazepam, valproato, carbamazepina, bupropione, valeriana</td></tr>
+<tr><td>Forte contro</td><td>cabergolina</td></tr>
+</tbody></table></div>
+<div class="box"><ul>
+<li>In Italia pramipexolo, ropinirolo e rotigotina hanno l'indicazione per la RLS; gabapentin e pregabalin no (uso fuori indicazione). Se si usa un agonista dopaminergico, tenere la dose più bassa possibile e controllare il ferro.</li>
+<li>Misure generali: ridurre alcol e caffeina, rivedere i farmaci che peggiorano, attività fisica, stretching e massaggi serali.</li>
+</ul></div>
+</section>
+
+<section id="augmentation">
+<h2>7. Augmentation da farmaci dopaminergici</h2>
+<div class="box"><ul>
+<li><strong>Riconoscerla:</strong> i sintomi peggiorano dopo un iniziale beneficio, iniziano prima nel pomeriggio, si estendono alle braccia o al tronco, compaiono più in fretta a riposo; aumentare la dose aiuta solo per poco. Riguarda ogni anno una quota dei pazienti trattati, quindi diventa frequente nel lungo periodo.</li>
+<li><strong>Gestirla:</strong> controllare e correggere il ferro; evitare di aumentare l'agonista; passare a gabapentin o pregabalin (o a un oppioide a basse dosi nelle forme gravi), poi ridurre e sospendere gradualmente l'agonista. Nei giorni della sospensione i sintomi peggiorano in modo transitorio.</li>
+<li>Diversa dall'<em>end-of-dose rebound</em> (ricomparsa dei sintomi al mattino quando l'effetto finisce) e dalla progressione naturale della malattia.</li>
+<li>Con gli agonisti dopaminergici controllare anche i disturbi del controllo degli impulsi.</li>
+</ul></div>
+</section>
+
+<section id="fonti">
+<h2>Fonti</h2>
+<p class="fonti">Riemann D et al., The European Insomnia Guideline: an update on the diagnosis and treatment of insomnia 2023 (J Sleep Res 2023;32:e14035) • Winkelman JW et al., Treatment of restless legs syndrome and periodic limb movement disorder: an AASM clinical practice guideline (J Clin Sleep Med 2025, versione 2024) e relativo riassunto AASM • Allen RP et al., criteri diagnostici IRLSSG (Sleep Med 2014) • Garcia-Borreguero D et al., IRLSSG: prevenzione e trattamento dell'augmentation (Sleep Med 2016) • Linee guida RLS della Società tedesca del sonno e della Società tedesca di neurologia (2024) • RCP di zolpidem, Quviviq, Circadin, pramipexolo, ropinirolo, rotigotina e ossicodone-naloxone • Spunto: Appunti di Neurologia e Medicina Interna (Pietrafusa et al., 2017).</p>
+</section>
+</div>
+</body>
+</html>
