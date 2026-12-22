@@ -105,7 +105,7 @@ tr.sel td{background:var(--accbg);font-weight:600}
 
 <section id="ledd">
 <h2>3. Dose equivalente di levodopa (LEDD)</h2>
-<p>Serve a confrontare schemi diversi, a passare da un farmaco all'altro e a stimare il cerotto di rotigotina nel paziente a digiuno. È un'approssimazione: le risposte individuali variano molto.</p>
+<p>Serve a confrontare schemi diversi e a passare da un farmaco all'altro. È un'approssimazione: le risposte individuali variano molto. La stima del cerotto di rotigotina è solo teorica (vedi <a href="#ricovero">paziente ricoverato</a>).</p>
 <div class="box">
 <div class="grid">
 <div><label for="l-ir">Levodopa a rilascio immediato (mg/die)</label><input id="l-ir" type="number" min="0" inputmode="decimal" value="0"></div>
@@ -153,15 +153,19 @@ tr.sel td{background:var(--accbg);font-weight:600}
 <div class="box"><ul>
 <li><strong>Dare la terapia agli orari di casa</strong>, anche durante il digiuno per esami o interventi: un ritardo di poche ore peggiora rigidità, deglutizione e mobilità.</li>
 <li><strong>Mai sospendere di colpo i dopaminergici:</strong> rischio di sindrome da iperpiressia-parkinsonismo (simile alla sindrome neurolettica maligna).</li>
-<li>Se non può assumere nulla per bocca: sondino nasogastrico con levodopa dispersibile, oppure cerotto di rotigotina come ponte, con dose stimata dalla LEDD (rotigotina ≈ LEDD/30), più bassa negli anziani o confusi.</li>
+<li><strong>Intervento o esame:</strong> levodopa fino alla sera prima e anche la mattina stessa se l'intervento è nel pomeriggio; riprendere tutto appena possibile dopo, con un sorso d'acqua o per sondino. Fanno eccezione gli interventi per l'impianto della DBS, prima dei quali la terapia si sospende spesso al mattino.</li>
+<li><strong>Se non può assumere nulla per bocca:</strong> prima scelta la levodopa per <strong>sondino nasogastrico</strong>, in forma dispersibile o con le compresse a rilascio immediato frantumate (le formulazioni a rilascio controllato non si frantumano). Anche gli agonisti orali si riprendono per sondino appena possibile.</li>
+<li><strong>Cerotto di rotigotina</strong> solo se la via enterale non è disponibile: raggiunge il picco circa 12 ore dopo l'applicazione e livelli stabili in 1-2 giorni, quindi non copre subito. La dose ricavata dalla LEDD (rotigotina ≈ LEDD/30) è una stima teorica, non uno schema validato: partire più bassi negli anziani o confusi e osservare la risposta.</li>
 <li><strong>Farmaci da evitare:</strong> antipsicotici tipici (aloperidolo), risperidone e olanzapina, metoclopramide, levosulpiride, proclorperazina. Per la nausea: domperidone (ECG, QT) o ondansetron. Per psicosi e agitazione: quetiapina a basse dosi o clozapina; dopo aver cercato cause come infezioni, farmaci e disidratazione (<a href="psicofarmaci.html#demenza-e-parkinson">psicofarmaci nel Parkinson</a>).</li>
+<li>Per la nausea post-operatoria evitare le fenotiazine (proclorperazina, clorpromazina) oltre a metoclopramide e levosulpiride.</li>
+<li>Disfagia e rigidità dei muscoli respiratori aumentano il rischio di polmonite: valutare la deglutizione, fisioterapia respiratoria e mobilizzazione precoce. Il paziente con Parkinson è a rischio di delirium dopo l'intervento, soprattutto con gli oppioidi.</li>
 <li>Gli inibitori delle MAO-B interagiscono con petidina, tramadolo, destrometorfano e metadone (sindrome serotoninergica).</li>
 </ul></div>
 </section>
 
 <section id="fonti">
 <h2>Fonti</h2>
-<p class="fonti">NICE NG71, Parkinson's disease in adults (2017, aggiornamenti) • Fox SH et al., International Parkinson and Movement Disorder Society evidence-based medicine review: update on treatments for the motor symptoms of Parkinson's disease (Mov Disord 2018) • Jost ST et al., Levodopa dose equivalency in Parkinson's disease: updated systematic review and proposals (Mov Disord 2023) • Schade S et al., LED conversion factors for opicapone and safinamide (Mov Disord Clin Pract 2020) • RCP (EMA/AIFA) di Sinemet, Madopar, Mirapexin, Requip, Neupro, Azilect, Xadago, Comtan, Stalevo, Ongentys, Tasmar, Mantadan, Produodopa, Duodopa • Spunto: Appunti di Neurologia e Medicina Interna (Pietrafusa et al., 2017).</p>
+<p class="fonti">NICE NG71, Parkinson's disease in adults (2017, aggiornamenti) • Fox SH et al., International Parkinson and Movement Disorder Society evidence-based medicine review: update on treatments for the motor symptoms of Parkinson's disease (Mov Disord 2018) • Jost ST et al., Levodopa dose equivalency in Parkinson's disease: updated systematic review and proposals (Mov Disord 2023) • Schade S et al., LED conversion factors for opicapone and safinamide (Mov Disord Clin Pract 2020) • RCP (EMA/AIFA) di Sinemet, Madopar, Mirapexin, Requip, Neupro, Azilect, Xadago, Comtan, Stalevo, Ongentys, Tasmar, Mantadan, Produodopa, Duodopa • Spunto: Appunti di Neurologia e Medicina Interna (Pietrafusa et al., 2017). • Merli GJ, Bell RD, Perioperative care of the surgical patient with neurologic disease (UpToDate, revisione della letteratura a novembre 2026)</p>
 </section>
 </div>
 <script>
@@ -181,7 +185,7 @@ function calc(){
   if(tot<=0){out.innerHTML='<div class="r info">Inserisci le dosi giornaliere.</div>';return;}
   const det=parts.filter(p=>p[1]>0).map(p=>'<li>'+p[0]+': '+Math.round(p[1])+' mg</li>').join('');
   const rot=Math.round(tot/30*2)/2;
-  const rtxt=rot>16?'Rotigotina equivalente se a digiuno: circa '+rot+' mg/24 h, oltre il massimo di 16 mg/24 h: il cerotto da solo non basta, serve anche la levodopa per sondino.':'Rotigotina equivalente se a digiuno: circa '+rot+' mg/24 h (partire più bassi negli anziani o confusi).';
+  const rtxt=rot>16?'Rotigotina equivalente teorica se a digiuno: circa '+rot+' mg/24 h, oltre il massimo di 16 mg/24 h: il cerotto da solo non basta, serve anche la levodopa per sondino.':'Rotigotina equivalente teorica se a digiuno: circa '+rot+' mg/24 h (partire più bassi negli anziani o confusi; picco dopo circa 12 ore, livelli stabili in 1-2 giorni: preferire la levodopa per sondino).';
   out.innerHTML='<div class="r info"><b>LEDD ≈ '+Math.round(tot)+' mg/die</b><ul>'+det+'</ul><small>'+rtxt+'</small></div>';
 }
 ids.forEach(id=>{const e=document.getElementById(id);e.addEventListener('input',calc);e.addEventListener('change',calc);});
