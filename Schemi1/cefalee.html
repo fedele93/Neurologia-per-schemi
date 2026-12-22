@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cefalee: diagnosi e terapia</title>
+<meta name="description" content="Cefalee primarie in pratica: criteri ICHD-3 di emicrania, cefalea tensiva e cefalea a grappolo, segni d'allarme, terapia dell'attacco e dei triptani, emicrania in pronto soccorso, cefalea da uso eccessivo di farmaci, profilassi con anti-CGRP e criteri AIFA.">
+<meta name="theme-color" content="#1B365D">
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5f8,#11131a);--card:light-dark(#fff,#1a1d27);--ink:light-dark(#1a1c22,#e8e9ef);
+--mute:light-dark(#5b6070,#a2a7b8);--line:light-dark(#dcdfe8,#2e3242);--acc:light-dark(#1b365d,#9db9e8);
+--accbg:light-dark(#e8eef8,#1f2a40);--warn:light-dark(#9a3412,#fdba74);--warnbg:light-dark(#fff4e8,#33241a);
+--bad:light-dark(#991b1b,#fca5a5);--badbg:light-dark(#fee2e2,#3b1a1a);
+--ok:light-dark(#166534,#86efac);--okbg:light-dark(#dcfce7,#14351f);--head:light-dark(#eef0f5,#222636)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 48px}
+header.top{padding:22px 0 6px}
+.home{font-size:.9rem;color:var(--acc);text-decoration:none}
+h1{font-size:1.7rem;line-height:1.2;margin:6px 0 6px;color:var(--acc);letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 12px;font-size:.95rem}
+.avviso{background:var(--warnbg);color:var(--warn);border-left:4px solid var(--warn);padding:10px 12px;border-radius:6px;font-size:.92rem;margin:0 0 6px}
+nav.indice{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+nav.indice a{font-size:.85rem;text-decoration:none;padding:6px 10px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--acc)}
+section{margin-top:28px;scroll-margin-top:12px}
+h2{font-size:1.25rem;margin:0 0 10px;color:var(--acc);border-bottom:2px solid var(--line);padding-bottom:6px}
+h3{font-size:1.02rem;margin:16px 0 6px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-left:1.25em}
+li{margin:5px 0}
+a{color:var(--acc)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{display:block;font-size:.85rem;color:var(--mute);margin-bottom:3px}
+input,select{width:100%;font:inherit;font-size:16px;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);min-height:44px}
+input:focus,select:focus{outline:3px solid var(--accbg);border-color:var(--acc)}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 12px;margin-top:8px}
+.checks label{display:flex;align-items:center;gap:8px;font-size:.95rem;color:var(--ink);margin:0;min-height:36px}
+.checks input{width:20px;height:20px;min-height:0;margin:0}
+.hint{font-size:.82rem;color:var(--mute);margin-top:6px}
+.out{margin-top:12px;display:grid;gap:8px}
+.r{border-radius:9px;padding:10px 12px;border-left:4px solid var(--line);background:var(--head)}
+.r b{font-size:1.05rem}
+.r.ok{background:var(--okbg);border-color:var(--ok)}
+.r.warn{background:var(--warnbg);border-color:var(--warn)}
+.r.bad{background:var(--badbg);border-color:var(--bad)}
+.r.info{background:var(--accbg);border-color:var(--acc)}
+.r small{display:block;color:var(--mute);font-size:.88rem;margin-top:3px}
+.r ul{margin:4px 0 0;font-size:.92rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:1px 7px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--mute);margin-bottom:3px}
+.tw{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:560px}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--head);font-weight:600}
+tr:last-child td{border-bottom:0}
+table.c{min-width:0}
+tr.sel td{background:var(--accbg);font-weight:600}
+.brand{color:var(--mute);font-size:.82rem}
+.fonti{font-size:.85rem;color:var(--mute)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="home" href="../index.html">← Neurologia per schemi</a>
+<h1>Cefalee: diagnosi e terapia</h1>
+<p class="sub">Emicrania, cefalea tensiva e cefalea a grappolo: criteri, segni d'allarme, attacco, pronto soccorso, uso eccessivo di farmaci e profilassi.</p>
+<p class="avviso">Dosi per l'adulto con funzione renale ed epatica normale. Controlla sempre le controindicazioni e la scheda tecnica del prodotto prescritto.</p>
+<nav class="indice" aria-label="Sezioni">
+<a href="#criteri">Criteri</a><a href="#allarme">Segni d'allarme</a><a href="#attacco">Attacco</a><a href="#triptani">Triptani</a><a href="#ps">Pronto soccorso</a><a href="#moh">Uso eccessivo di farmaci</a><a href="#profilassi">Profilassi emicrania</a><a href="#aifa">Anti-CGRP e AIFA</a><a href="#tensiva">Tensiva</a><a href="#grappolo">Grappolo</a><a href="#fonti">Fonti</a>
+</nav>
+</header>
+
+<section id="criteri">
+<h2>1. Criteri diagnostici (ICHD-3)</h2>
+<div class="tw"><table>
+<thead><tr><th></th><th>Emicrania senza aura</th><th>Cefalea tensiva</th><th>Cefalea a grappolo</th></tr></thead>
+<tbody>
+<tr><td>Attacchi</td><td>≥ 5</td><td>≥ 10 (forma episodica)</td><td>≥ 5</td></tr>
+<tr><td>Durata (non trattata)</td><td>4–72 ore</td><td>30 minuti – 7 giorni</td><td>15–180 minuti</td></tr>
+<tr><td>Caratteri del dolore</td><td>almeno 2 tra: unilaterale, pulsante, moderato-grave, peggiora con l'attività fisica</td><td>almeno 2 tra: bilaterale, gravativo o costrittivo, lieve-moderato, non peggiora con l'attività</td><td>grave, unilaterale, orbitario, sovraorbitario o temporale</td></tr>
+<tr><td>Sintomi associati</td><td>almeno 1 tra: nausea e/o vomito; fotofobia e fonofobia</td><td>niente nausea né vomito; al massimo uno tra fotofobia e fonofobia</td><td>segni autonomici dallo stesso lato (lacrimazione, iniezione congiuntivale, rinorrea, ptosi, miosi, edema palpebrale, sudorazione) e/o irrequietezza</td></tr>
+<tr><td>Frequenza</td><td>cronica se ≥ 15 giorni/mese per &gt; 3 mesi, di cui ≥ 8 con caratteri emicranici</td><td>cronica se ≥ 15 giorni/mese per &gt; 3 mesi</td><td>da 1 attacco ogni 2 giorni a 8 al giorno; cronica se le remissioni durano &lt; 3 mesi in un anno</td></tr>
+</tbody></table></div>
+<p><strong>Aura tipica:</strong> sintomi visivi, sensitivi o del linguaggio completamente reversibili; ogni sintomo si sviluppa in ≥ 5 minuti e dura 5–60 minuti. Un'aura motoria (emicrania emiplegica) o con sintomi del tronco va inquadrata a parte.</p>
+</section>
+
+<section id="allarme">
+<h2>2. Segni d'allarme (SNNOOP10)</h2>
+<div class="box"><ul>
+<li><strong>S</strong>intomi sistemici (febbre, calo ponderale), storia di <strong>n</strong>eoplasia, deficit <strong>n</strong>eurologici o confusione, esordio <strong>i</strong>mprovviso (a rombo di tuono, massimo in meno di 1 minuto), età &gt; 50 anni (<strong>o</strong>lder).</li>
+<li>Cambiamento del pattern o cefalea di nuova insorgenza, cefalea posizionale, scatenata da tosse, sforzo o Valsalva, papilledema, peggioramento progressivo o caratteri atipici, gravidanza o puerperio, dolore oculare con segni autonomici, cefalea post-traumatica, immunodepressione (HIV, terapie), uso eccessivo di analgesici o farmaci nuovi.</li>
+<li>In presenza di segni d'allarme la cefalea va considerata secondaria fino a prova contraria: neuroimmagini (TC in urgenza, RM se non urgente) e, nel sospetto di emorragia subaracnoidea con TC negativa, rachicentesi (<a href="rachicentesi.html#lettura-liquor">lettura del liquor</a>).</li>
+</ul></div>
+</section>
+
+<section id="attacco">
+<h2>3. Attacco di emicrania</h2>
+<div class="box"><ul>
+<li>Trattare <strong>presto</strong>, quando il dolore è ancora lieve. Strategia a gradini per attacco o stratificata: se gli attacchi sono gravi o con molto vomito si parte dal triptano.</li>
+<li><strong>Analgesici e FANS:</strong> acido acetilsalicilico 900–1000 mg, ibuprofene 400–600 mg, naprossene 500–550 mg, diclofenac 50–100 mg, paracetamolo 1000 mg.</li>
+<li><strong>Antiemetico</strong> (anche per favorire l'assorbimento): metoclopramide 10 mg o domperidone 10 mg.</li>
+<li><strong>Triptani</strong> (sotto) se i FANS non bastano; si possono associare a un FANS (sumatriptan + naprossene più efficace dei singoli).</li>
+<li>Se i triptani sono controindicati o inefficaci: <strong>rimegepant</strong> 75 mg (gepante, autorizzato anche per l'attacco) o lasmiditan, dove disponibili.</li>
+<li><strong>Da evitare:</strong> oppioidi e barbiturici; limitare tutti i sintomatici a meno di 10 giorni al mese (triptani, combinazioni) o di 15 giorni (analgesici semplici), altrimenti rischio di cefalea da uso eccessivo.</li>
+</ul></div>
+</section>
+
+<section id="triptani">
+<h2>4. Triptani</h2>
+<div class="tw"><table>
+<thead><tr><th>Farmaco</th><th>Dose</th><th>Massimo nelle 24 ore</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>Sumatriptan <span class="brand">Imigran</span></td><td>orale 50–100 mg<br>nasale 10–20 mg<br>sc 6 mg</td><td>orale 300 mg<br>nasale 40 mg<br>sc 12 mg</td><td>sottocute il più rapido (anche grappolo); seconda dose sc dopo almeno 1 ora</td></tr>
+<tr><td>Rizatriptan <span class="brand">Maxalt, Rizaliv</span></td><td>10 mg (anche liofilizzato orale)</td><td>20 mg</td><td>5 mg se in terapia con propranololo (massimo 10 mg)</td></tr>
+<tr><td>Zolmitriptan <span class="brand">Zomig</span></td><td>2,5–5 mg; spray nasale 5 mg</td><td>10 mg</td><td>orodispersibile disponibile</td></tr>
+<tr><td>Eletriptan <span class="brand">Relpax</span></td><td>40 mg; 80 mg negli attacchi successivi se 40 mg non basta</td><td>80 mg</td><td>interazioni con inibitori forti del CYP3A4</td></tr>
+<tr><td>Almotriptan <span class="brand">Almogran</span></td><td>12,5 mg</td><td>25 mg</td><td>ben tollerato</td></tr>
+<tr><td>Frovatriptan <span class="brand">Auradol, Rilamig</span></td><td>2,5 mg</td><td>5 mg</td><td>lento ma lungo: meno recidive (emicrania mestruale)</td></tr>
+<tr><td>Naratriptan <span class="brand">Naramig</span></td><td>2,5 mg</td><td>5 mg</td><td>lento, poche recidive</td></tr>
+</tbody></table></div>
+<div class="box"><ul>
+<li>Se il primo triptano non funziona in 3 attacchi, provare un altro triptano o un'altra via. La seconda dose si prende solo se il dolore torna dopo una risposta iniziale, a distanza di almeno 2 ore (1 ora per la via sottocutanea).</li>
+<li><strong>Controindicazioni:</strong> cardiopatia ischemica, pregresso ictus o TIA, arteriopatia periferica, ipertensione non controllata, emicrania emiplegica o con aura del tronco; non associare ad ergotamine nelle 24 ore. Con SSRI e SNRI il rischio di sindrome serotoninergica è basso: si possono associare con attenzione.</li>
+</ul></div>
+</section>
+
+<section id="ps">
+<h2>5. Emicrania in pronto soccorso</h2>
+<div class="box"><ul>
+<li><strong>Prima scelta:</strong> metoclopramide 10 mg EV o proclorperazina EV, oppure sumatriptan 6 mg sottocute (se non già assunti triptani e senza controindicazioni).</li>
+<li>Idratazione se il paziente è disidratato; FANS EV (ketorolac) come alternativa.</li>
+<li><strong>Desametasone</strong> 10–24 mg EV in dose unica riduce le recidive nei giorni successivi (non il dolore immediato).</li>
+<li><strong>Evitare oppioidi</strong> (morfina, tramadolo): meno efficaci e aumentano i ritorni in pronto soccorso.</li>
+<li>Stato emicranico (&gt; 72 ore): stessi farmaci, eventualmente blocco del nervo grande occipitale; valutare la cefalea da uso eccessivo di farmaci.</li>
+</ul></div>
+</section>
+
+<section id="moh">
+<h2>6. Cefalea da uso eccessivo di farmaci</h2>
+<div class="box"><ul>
+<li><strong>Criteri ICHD-3:</strong> cefalea ≥ 15 giorni al mese in chi ha una cefalea primaria, con uso regolare da più di 3 mesi di triptani, ergotamine, oppioidi o combinazioni per ≥ 10 giorni al mese, oppure di analgesici semplici o FANS per ≥ 15 giorni al mese.</li>
+<li><strong>Gestione:</strong> spiegare il meccanismo; sospendere o ridurre i sintomatici (brusco per analgesici e triptani, graduale per oppioidi, barbiturici e benzodiazepine); iniziare subito la profilassi. Anti-CGRP, topiramato e tossina botulinica funzionano anche in presenza di uso eccessivo.</li>
+</ul></div>
+</section>
+
+<section id="profilassi">
+<h2>7. Profilassi dell'emicrania</h2>
+<p><strong>Quando:</strong> attacchi frequenti o disabilitanti (in genere ≥ 4 giorni di emicrania al mese), sintomatici inefficaci o controindicati, rischio di uso eccessivo. Iniziare a basse dosi, valutare dopo 2–3 mesi, provare a sospendere dopo 6–12 mesi di buon controllo.</p>
+<div class="tw"><table>
+<thead><tr><th>Farmaco</th><th>Dose</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>Propranololo <span class="brand">Inderal</span></td><td>40–240 mg/die (metoprololo 50–200 mg)</td><td>evitare in asma, bradicardia, depressione; utile se ipertensione o ansia</td></tr>
+<tr><td>Topiramato <span class="brand">Topamax</span></td><td>25 mg la sera, salire di 25 mg/settimana fino a 50–100 mg/die</td><td>parestesie, calo ponderale, rallentamento cognitivo, calcolosi; <strong>in età fertile solo con contraccezione efficace</strong> (programma di prevenzione della gravidanza, EMA 2023)</td></tr>
+<tr><td>Amitriptilina <span class="brand">Laroxyl</span></td><td>10 mg la sera, fino a 25–75 mg</td><td>utile se insonnia, cefalea tensiva associata, depressione; sonnolenza, aumento di peso</td></tr>
+<tr><td>Flunarizina <span class="brand">Sibelium</span></td><td>5–10 mg la sera</td><td>sonnolenza, aumento di peso; evitare se depressione o parkinsonismo (<a href="diagnosipd.html#parkinsonismo-farmaci">parkinsonismo da farmaci</a>)</td></tr>
+<tr><td>Candesartan</td><td>16 mg/die</td><td>alternativa se ipertensione</td></tr>
+<tr><td>Valproato</td><td>500–1000 mg/die</td><td><strong>da evitare nelle donne in età fertile</strong> (teratogeno)</td></tr>
+<tr><td>Tossina botulinica A <span class="brand">Botox</span></td><td>155 U in 31 siti ogni 12 settimane</td><td>solo emicrania cronica</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="aifa">
+<h2>8. Anticorpi anti-CGRP, gepanti e criteri AIFA</h2>
+<div class="tw"><table>
+<thead><tr><th>Farmaco</th><th>Schema</th></tr></thead>
+<tbody>
+<tr><td>Erenumab <span class="brand">Aimovig</span></td><td>70 o 140 mg sottocute ogni mese (anticorpo contro il recettore; stipsi)</td></tr>
+<tr><td>Galcanezumab <span class="brand">Emgality</span></td><td>240 mg sottocute come dose di carico, poi 120 mg ogni mese</td></tr>
+<tr><td>Fremanezumab <span class="brand">Ajovy</span></td><td>225 mg ogni mese oppure 675 mg ogni 3 mesi, sottocute</td></tr>
+<tr><td>Rimegepant <span class="brand">Vydura</span></td><td>75 mg a giorni alterni (profilassi dell'emicrania episodica); 75 mg al bisogno per l'attacco</td></tr>
+</tbody></table></div>
+<div class="box"><ul>
+<li><strong>Rimborsabilità SSN (piano terapeutico, centri autorizzati):</strong> ≥ 8 giorni al mese di emicrania disabilitante negli ultimi 3 mesi, MIDAS ≥ 11, e risposta insufficiente (dopo almeno 6 settimane), intolleranza o controindicazione ad almeno <strong>3 classi</strong> di profilassi orali (per esempio betabloccanti, antidepressivi triciclici, antiepilettici).</li>
+<li>Dal 23 aprile 2025: rivalutazione ogni 6 mesi senza sospensione obbligatoria a 12 mesi, possibile passaggio da un anticorpo all'altro, associazione con tossina botulinica consentita. Rimegepant rimborsato in profilassi dell'emicrania episodica dal 18 giugno 2025, con gli stessi criteri.</li>
+<li>Gli anti-CGRP sono sconsigliati in gravidanza e allattamento; prudenza nella malattia cerebrovascolare e cardiovascolare grave (esclusa dagli studi) e nel fenomeno di Raynaud.</li>
+</ul></div>
+</section>
+
+<section id="tensiva">
+<h2>9. Cefalea tensiva</h2>
+<div class="box"><ul>
+<li><strong>Attacco:</strong> ibuprofene 200–800 mg, acido acetilsalicilico 500–1000 mg, paracetamolo 1000 mg, naprossene 375–550 mg; l'aggiunta di caffeina 130–200 mg aumenta l'efficacia. Stessi limiti di giorni al mese dell'emicrania.</li>
+<li><strong>Profilassi</strong> (forma cronica o episodica frequente): <strong>amitriptilina</strong> 10–75 mg la sera come prima scelta; mirtazapina o venlafaxina in seconda linea.</li>
+<li>Trattamenti non farmacologici: biofeedback EMG, terapia cognitivo-comportamentale, rilassamento, fisioterapia ed esercizio.</li>
+</ul></div>
+</section>
+
+<section id="grappolo">
+<h2>10. Cefalea a grappolo (EAN 2023)</h2>
+<div class="tw"><table class="c">
+<thead><tr><th>Fase</th><th>Trattamento</th></tr></thead>
+<tbody>
+<tr><td>Attacco</td><td><strong>Ossigeno 100%</strong> con maschera non-rebreather, almeno 12 L/min per 15 minuti; <strong>sumatriptan 6 mg sottocute</strong>; in alternativa zolmitriptan spray nasale 5 mg. Analgesici e oppioidi non servono.</td></tr>
+<tr><td>Ponte (in attesa della profilassi)</td><td><strong>Prednisone</strong> ≥ 100 mg/die per os (oppure fino a 500 mg/die EV) per 5 giorni, poi a scalare; <strong>blocco del nervo grande occipitale</strong> con steroide.</td></tr>
+<tr><td>Profilassi</td><td><strong>Verapamil</strong> ≥ 240 mg/die, aumentando con ECG prima e durante la titolazione (blocco AV, bradicardia); alternative: litio (controllo dei livelli), topiramato; galcanezumab solo nella forma episodica.</td></tr>
+<tr><td>Neuromodulazione</td><td>Stimolazione non invasiva del nervo vago efficace nella forma episodica.</td></tr>
+</tbody></table></div>
+<p>Al primo episodio fare una RM encefalo: le forme secondarie (lesioni ipofisarie, del seno cavernoso, dissezione carotidea) possono imitare il grappolo.</p>
+</section>
+
+<section id="fonti">
+<h2>Fonti</h2>
+<p class="fonti">Headache Classification Committee of the IHS, ICHD-3 (Cephalalgia 2018) • Do TP et al., Red and orange flags for secondary headaches: SNNOOP10 (Neurology 2019) • Eigenbrodt AK et al., Diagnosis and management of migraine in ten steps (Nat Rev Neurol 2021) • EHF consensus 2022–2024 sui farmaci anti-CGRP (Sacco S et al., J Headache Pain) • Orr SL et al., AHS guideline on acute treatment of migraine in the emergency department (Headache 2016) • Ailani J et al., AHS consensus statement 2021 (Headache 2021) • Bendtsen L et al., EFNS guideline on the treatment of tension-type headache (Eur J Neurol 2010) • May A et al., EAN guideline on the treatment of cluster headache (Eur J Neurol 2023) • Determinazioni AIFA sui farmaci anti-CGRP (aggiornamento 23/04/2025) e rimborsabilità di Vydura (18/06/2025) • EMA/PRAC 2023: misure per il topiramato in gravidanza • RCP dei triptani (dosi massime europee) • Spunto: Appunti di Neurologia e Medicina Interna (Pietrafusa et al., 2017).</p>
+</section>
+</div>
+</body>
+</html>
