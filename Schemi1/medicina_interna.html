@@ -420,6 +420,9 @@ tr.sel td{background:var(--accbg);font-weight:600}
 <option value="sla">SLA, senza ventilazione</option>
 <option value="slanv">SLA, in ventilazione non invasiva</option></select></div>
 <div><label for="nu-k">Miscela (kcal/mL)</label><select id="nu-k"><option value="1">1,0 (standard)</option><option value="1.5">1,5 (ipercalorica)</option><option value="2">2,0</option></select></div>
+<div><label for="nu-dm">Glicemia</label><select id="nu-dm"><option value="no">Non diabetico, glicemie nella norma</option><option value="si">Diabete o iperglicemia da stress (&gt;180 mg/dL)</option></select></div>
+<div><label for="nu-gi">Intestino</label><select id="nu-gi"><option value="ok">Nessun problema</option><option value="diarrea">Diarrea</option><option value="stipsi">Stipsi</option><option value="malass">Diarrea persistente o malassorbimento nonostante le fibre</option></select></div>
+<div><label for="nu-cho">Carboidrati della miscela (g/100 mL, facoltativo)</label><input id="nu-cho" type="number" inputmode="decimal" placeholder="dall'etichetta"></div>
 <div><label for="nu-o">Ore di infusione al giorno</label><select id="nu-o"><option value="24">24</option><option value="20">20</option><option value="16">16</option><option value="12">12 (notturna)</option></select></div>
 </div>
 <div class="checks"><label><input type="checkbox" id="nu-rf"> A rischio di sindrome da rialimentazione (criteri sotto)</label></div>
@@ -431,9 +434,28 @@ tr.sel td{background:var(--accbg);font-weight:600}
 <li><b>Avvio:</b> senza rischio di rialimentazione si può partire con una velocità ridotta (per esempio 20-30 mL/h) e aumentare di 10-20 mL/h ogni 4-8 ore se tollerata, secondo il protocollo locale; con rischio vale l'avvio lento descritto sotto.</li>
 <li><b>Acqua:</b> le miscele contengono circa l'84% di acqua se da 1 kcal/mL, il 76% se da 1,5 e il 70% se da 2 (controlla l'etichetta). Il resto del fabbisogno, 25-30 mL/kg/die in tutto come per i liquidi di mantenimento, si dà come lavaggi del sondino o boli d'acqua.</li>
 </ul>
+<h3 id="preparati">Quale miscela</h3>
+<div class="tw"><table>
+<thead><tr><th>Tipo</th><th>Quando</th><th>Esempi (secondo il prontuario dell'ospedale)</th></tr></thead>
+<tbody>
+<tr><td><b>Polimerica standard</b>, 1 kcal/mL, con o senza fibre</td><td>prima scelta per la maggior parte dei pazienti, compresi ictus e SLA. Con fibre se c'è diarrea o stipsi</td><td>Nutrison, Nutrison Multi Fibre; Isosource Standard, Isosource Fibre; Fresubin Original, Fresubin Original Fibre; Jevity</td></tr>
+<tr><td><b>Specifica per diabete</b>, circa 1 kcal/mL, meno carboidrati a lento assorbimento, più grassi monoinsaturi, fibre</td><td>diabete o iperglicemia da stress difficile da controllare: riduce la glicemia dopo i boli e la variabilità. Non sostituisce l'insulina</td><td>Nutrison Advanced Diason; Diben; Glucerna</td></tr>
+<tr><td><b>Ipercalorica</b>, 1,5–2 kcal/mL</td><td>restrizione di liquidi (scompenso, iponatriemia), fabbisogno alto, pazienti che non tollerano grandi volumi o nutrizione solo notturna. Aggiungere più acqua libera</td><td>Nutrison Energy; Fresubin Energy; Isosource Energy</td></tr>
+<tr><td><b>Iperproteica</b></td><td>fabbisogno proteico alto: lesioni da pressione, sarcopenia, terapia intensiva</td><td>Nutrison Protein Plus; Fresubin HP Energy</td></tr>
+<tr><td><b>Peptidica (semielementare)</b></td><td>non di routine: diarrea persistente nonostante fibre e ricerca delle cause, malassorbimento, insufficienza pancreatica</td><td>Peptamen; Survimed OPD; Nutrison Peptisorb</td></tr>
+<tr><td><b>Per nefropatia</b>, povera di elettroliti</td><td>dialisi o iperpotassiemia e iperfosforemia</td><td>Nepro</td></tr>
+</tbody></table></div>
+<ul>
+<li>Le miscele fatte in casa (frullati) non vanno usate per la nutrizione per sonda: meno efficaci e meno sicure (ESPEN).</li>
+<li><b>Diarrea</b> in nutrizione: prima di cambiare miscela cerca le cause (antibiotici e <i>Clostridioides difficile</i>, sorbitolo degli sciroppi, lassativi, magnesio, velocità troppo alta); poi miscela con fibre.</li>
+<li><b>Paziente diabetico in nutrizione continua:</b> serve quasi sempre insulina. Schema tipico: basale (glargine o degludec, 40-50% del fabbisogno giornaliero) più insulina regolare ogni 6 ore (o rapida ogni 4 ore) per i carboidrati della miscela, circa 1 unità ogni 10-15 g, più la correzione; glicemia ogni 4-6 ore; obiettivo 140-180 mg/dL. Vedi anche l'<a href="terapia_antidiabetica.html#reparto">insulina in reparto</a>.</li>
+<li><b>Se la nutrizione si interrompe</b> (sondino uscito, esame, vomito): sospendere l'insulina regolare dei pasti e iniziare subito una glucosata al 10% per evitare l'ipoglicemia; la basale si continua. Nel diabete di tipo 1 non sospendere mai tutta l'insulina.</li>
+<li>Con i boli (per esempio 4 volte al giorno) l'insulina rapida o regolare si fa prima di ogni bolo, come per i pasti.</li>
+</ul>
 <h3>Sondino, PEG e farmaci</h3>
 <ul>
 <li>Testata del letto a 30-45° durante la nutrizione.</li>
+<li>Dopo una gastrostomia (PEG) senza complicanze si può iniziare a nutrire dopo 2-4 ore: non serve aspettare il giorno dopo o la terza giornata (ESPEN).</li>
 <li>Posizione del sondino nasogastrico confermata prima del primo utilizzo, con radiografia o pH dell'aspirato secondo il protocollo; ricontrollata se il paziente tossisce, vomita o il segno di riferimento si è spostato.</li>
 <li>Il ristagno gastrico non va misurato di routine; se si misura, non si sospende la nutrizione sotto i 500 mL in assenza di altri segni di intolleranza.</li>
 <li><b>Farmaci:</b> sospendere la nutrizione, lavare il sondino con almeno 30 mL d'acqua prima e dopo, un farmaco alla volta. Non frantumare le compresse a rilascio modificato o gastroresistenti: chiedere una formulazione liquida o un'alternativa.</li>
@@ -481,7 +503,7 @@ tr.sel td{background:var(--accbg);font-weight:600}
 <b>Infezioni:</b> Meisel A et al., ESO guideline on stroke-associated pneumonia, Eur Stroke J 2026 • Kishore AK et al., PISCES consensus on antibiotic treatment of stroke-associated pneumonia, Eur Stroke J 2019 • Westendorp WF et al., PASS, Lancet 2015 • Kalra L et al., STROKE-INF, Lancet 2015 • Dziewas R et al., ESO/ESSD guideline on post-stroke dysphagia, Eur Stroke J 2021 • Metlay JP et al., ATS/IDSA guideline on community-acquired pneumonia, Am J Respir Crit Care Med 2019 • Hooton TM et al., IDSA guidelines on catheter-associated urinary tract infection, Clin Infect Dis 2010.<br>
 <b>Warfarin:</b> Holbrook A et al., Evidence-based management of anticoagulant therapy, ACCP 9th ed., Chest 2012 • scheda tecnica Kcentra (4F-PCC).<br>
 <b>Epatite B:</b> EASL Clinical Practice Guidelines on the management of hepatitis B virus infection, J Hepatol 2025 • AGA guideline on HBV reactivation, Gastroenterology 2025.<br>
-<b>Nutrizione:</b> Burgos R et al., ESPEN guideline clinical nutrition in neurology, Clin Nutr 2018 • Wunderle C et al., ESPEN practical guideline: nutritional support for polymorbid medical inpatients, Clin Nutr 2024 • McClave SA et al., SCCM/ASPEN guidelines for nutrition support in the adult critically ill patient, JPEN 2016 • Specialist Pharmacy Service (NHS), Managing interactions between medicines and enteral feeds, e Administering medicines via enteral feeding tube • MSD Manual Professional, Parenteral nutrition (2025) • Gkolfakis P et al., ESGE guideline on endoscopic management of enteral tubes in adult patients, Endoscopy 2021 • NICE CG32, Nutrition support for adults (criteri di rischio di rialimentazione) • da Silva JSV et al., ASPEN consensus recommendations for refeeding syndrome, Nutr Clin Pract 2020.<br>
+<b>Nutrizione:</b> Burgos R et al., ESPEN guideline clinical nutrition in neurology, Clin Nutr 2018 • Wunderle C et al., ESPEN practical guideline: nutritional support for polymorbid medical inpatients, Clin Nutr 2024 • McClave SA et al., SCCM/ASPEN guidelines for nutrition support in the adult critically ill patient, JPEN 2016 • Specialist Pharmacy Service (NHS), Managing interactions between medicines and enteral feeds, e Administering medicines via enteral feeding tube • MSD Manual Professional, Parenteral nutrition (2025) • Gkolfakis P et al., ESGE guideline on endoscopic management of enteral tubes in adult patients, Endoscopy 2021 • NICE CG32, Nutrition support for adults (criteri di rischio di rialimentazione) • da Silva JSV et al., ASPEN consensus recommendations for refeeding syndrome, Nutr Clin Pract 2020. Miscele e diabete: Bischoff SC et al., ESPEN guideline on home enteral nutrition (Clin Nutr 2020), raccomandazioni su miscele standard, fibre, diabete, frullati e avvio dopo PEG • Elia M et al., Enteral nutritional support and use of diabetes-specific formulas for patients with diabetes (Diabetes Care 2005) • Ojo O et al., meta-analisi sulle miscele specifiche per diabete (Nutrients 2019) • ADA, Diabetes care in the hospital: Standards of Care in Diabetes 2026 • Società di endocrinologia e AACE, schemi di insulina in nutrizione enterale continua..<br>
 <b>Favismo:</b> Gammal RS et al., Expanded CPIC guideline for medication use in the context of G6PD genotype, Clin Pharmacol Ther 2023 • Youngster I et al., Medications and G6PD deficiency: an evidence-based review, Drug Saf 2010 • Luzzatto L, Seneca E, G6PD deficiency: a classic example of pharmacogenetics with on-going clinical implications, Br J Haematol 2014.<br>
 Revisione dicembre 2026.</p>
 </section>
@@ -697,9 +719,22 @@ function nutri(){
  if(rf){const kst=10*p,rst=kst/k/ore;o+=R("warn","Avvio con rischio di rialimentazione","Primi giorni: "+f(kst,0)+" kcal/die (10 kcal/kg) ≈ "+f(rst,0)+" mL/h","Tiamina prima di iniziare; K, fosforo e Mg ogni giorno; aumento graduale fino all'obiettivo in 4-7 giorni.")}
  else o+=R("","Avvio","Per esempio 20-30 mL/h, poi +10-20 mL/h ogni 4-8 ore fino a "+f(rate,0)+" mL/h","Secondo tolleranza e protocollo locale.");
  o+=R("","Acqua","Fabbisogno circa "+f(p*25,0)+"-"+f(p*30,0)+" mL/die (25-30 mL/kg)","La miscela ne fornisce circa "+f(libera,0)+" mL: aggiungi circa "+f(extra,0)+" mL/die come lavaggi o boli d'acqua (es. "+f(extra/6,0)+" mL ogni 4 ore), meno se riceve altri liquidi EV.");
+ const dm=$("nu-dm").value==="si",gi=$("nu-gi").value,cho=num("nu-cho");
+ let tipo,perche;
+ if(gi==="malass"){tipo="Peptidica (semielementare)";perche="Solo dopo aver escluso le cause di diarrea (antibiotici, C. difficile, sorbitolo, lassativi, velocità)."}
+ else if(dm){tipo="Specifica per diabete";perche="Meno carboidrati a lento assorbimento e più grassi monoinsaturi: glicemie più stabili. L'insulina resta necessaria."}
+ else if(k>1){tipo="Ipercalorica ("+f(k,1)+" kcal/mL)";perche="Utile se servono volumi ridotti; ricorda l'acqua aggiuntiva."}
+ else {tipo="Polimerica standard 1 kcal/mL";perche="Prima scelta per la maggior parte dei pazienti."}
+ if(gi==="diarrea"||gi==="stipsi")perche+=" Scegli una versione <b>con fibre</b>"+(gi==="diarrea"?", dopo aver cercato le cause della diarrea.":".");
+ o+=R("ok","Miscela suggerita",tipo,perche+" Esempi nella tabella sotto.");
+ if(dm){
+  let sub="Basale (40-50% del fabbisogno) + regolare ogni 6 ore + correzione; glicemia ogni 4-6 ore, obiettivo 140-180 mg/dL. Se la nutrizione si ferma: stop alla regolare e glucosata 10% subito.";
+  if(cho&&cho>0){const g=mlday*cho/100,nd=Math.max(1,Math.round(ore/6));sub="Carboidrati dalla miscela: circa "+f(g,0)+" g/die → circa "+f(g/15,0)+"-"+f(g/10,0)+" U/die di insulina per la nutrizione (1 U ogni 10-15 g), cioè "+f(g/15/nd,0)+"-"+f(g/10/nd,0)+" U di regolare ogni 6 ore"+(ore<24?" durante le "+ore+" ore di infusione ("+nd+" dosi)":"")+", più la basale e la correzione. "+sub}
+  o+=R("warn","Diabete in nutrizione","Insulina programmata, non solo al bisogno",sub);
+ }
  $("o-nu").innerHTML=o;
 }
-["nu-p","nu-h","nu-c","nu-k","nu-o","nu-rf"].forEach(i=>$(i).addEventListener("input",nutri));
+["nu-p","nu-h","nu-c","nu-k","nu-o","nu-rf","nu-dm","nu-gi","nu-cho"].forEach(i=>{$(i).addEventListener("input",nutri);$(i).addEventListener("change",nutri)});
 $("nu-rf").addEventListener("change",nutri);
 
 steroidi();
