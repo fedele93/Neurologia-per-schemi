@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Medicina interna per il neurologo</title>
-<meta name="description" content="Calcolatori e schemi da corsia: conversione degli steroidi, velocità d'infusione, QTc, ossigenoterapia, emogas, liquidi di mantenimento, soglie trasfusionali.">
+<meta name="description" content="Calcolatori e schemi da corsia: conversione degli steroidi, velocità d'infusione, QTc, ossigenoterapia, emogas, liquidi di mantenimento, trasfusioni, embolia polmonare e profilassi TEV, edema polmonare, infezioni, warfarin, epatite B, nutrizione enterale.">
 <meta name="theme-color" content="#1B365D">
 <link rel="icon" href="../favicon.ico" type="image/x-icon">
 <style>
@@ -68,10 +68,10 @@ tr.sel td{background:var(--accbg);font-weight:600}
 <header class="top">
 <a class="home" href="../index.html">← Neurologia per schemi</a>
 <h1>Medicina interna per il neurologo</h1>
-<p class="sub">Calcoli e decisioni da corsia: steroidi, infusioni, QTc, ossigeno, emogas, liquidi di mantenimento e trasfusioni.</p>
+<p class="sub">Calcoli e decisioni da corsia: steroidi, infusioni, QTc, ossigeno, emogas, liquidi, trasfusioni, embolia polmonare, edema polmonare, infezioni, warfarin, epatite B e nutrizione.</p>
 <p class="avviso">Strumento di supporto: i calcoli vanno ricontrollati prima della prescrizione e adattati ai protocolli del tuo ospedale. I dati restano nel browser e non vengono salvati. Per sodio, potassio, calcio e magnesio usa <a href="gestione_elettroliti.html">Gestione elettroliti</a>; per tachi- e bradiaritmie e crisi ipertensive <a href="ipertensione_e_frequenza.html">Ipertensione e frequenza</a>; per glicemia e insulina <a href="terapia_antidiabetica.html#reparto">Terapia antidiabetica</a>.</p>
 <nav class="indice" aria-label="Sezioni">
-<a href="#steroidi">Steroidi</a><a href="#infusioni">Infusioni</a><a href="#qtc">QTc</a><a href="#ossigeno">Ossigeno</a><a href="#emogas">Emogas</a><a href="#liquidi">Liquidi</a><a href="#trasfusioni">Trasfusioni</a><a href="#fonti">Fonti</a>
+<a href="#steroidi">Steroidi</a><a href="#infusioni">Infusioni</a><a href="#qtc">QTc</a><a href="#ossigeno">Ossigeno</a><a href="#emogas">Emogas</a><a href="#liquidi">Liquidi</a><a href="#trasfusioni">Trasfusioni</a><a href="#tev">Embolia e TEV</a><a href="#epa">Edema polmonare</a><a href="#infezioni">Infezioni</a><a href="#warfarin">Warfarin</a><a href="#hbv">Epatite B</a><a href="#nutrizione">Nutrizione</a><a href="#fonti">Fonti</a>
 </nav>
 </header>
 
@@ -271,6 +271,137 @@ tr.sel td{background:var(--accbg);font-weight:600}
 </ul>
 </section>
 
+<!-- ===================== TEV / EMBOLIA POLMONARE ===================== -->
+<section id="tev">
+<h2>8. Sospetta embolia polmonare e profilassi TEV</h2>
+<div class="box">
+<h3 style="margin-top:0">Probabilità clinica (Wells) e D-dimero corretto per età</h3>
+<div class="checks" id="wells">
+<label><input type="checkbox" data-p="3"> Segni clinici di TVP (edema, dolore alla palpazione di una gamba)</label>
+<label><input type="checkbox" data-p="3"> L'EP è la diagnosi più probabile</label>
+<label><input type="checkbox" data-p="1.5"> FC &gt;100 bpm</label>
+<label><input type="checkbox" data-p="1.5"> Allettamento ≥3 giorni o chirurgia nelle ultime 4 settimane</label>
+<label><input type="checkbox" data-p="1.5"> TVP o EP pregressa</label>
+<label><input type="checkbox" data-p="1"> Emottisi</label>
+<label><input type="checkbox" data-p="1"> Tumore attivo</label>
+</div>
+<div class="grid" style="margin-top:10px">
+<div><label for="ep-eta">Età (anni)</label><input id="ep-eta" type="number" inputmode="numeric" placeholder="es. 72"></div>
+<div><label for="ep-dd">D-dimero (µg/L FEU, facoltativo)</label><input id="ep-dd" type="number" inputmode="decimal" placeholder="es. 640"></div>
+</div>
+<div class="out" id="o-ep"></div>
+<p class="hint">Il D-dimero si usa solo con probabilità bassa o intermedia: con probabilità alta si va direttamente all'angio-TC. Il cut-off corretto per età (età × 10 µg/L sopra i 50 anni) vale per i dosaggi espressi in FEU; se il laboratorio usa altre unità, chiedi il suo cut-off.</p>
+</div>
+<ul>
+<li>Il paziente con ictus recente ha spesso D-dimero alto per l'evento stesso, quindi il test serve soprattutto a escludere quando è negativo.</li>
+<li>EP confermata in un paziente con emorragia cerebrale recente o un altro sanguinamento attivo: la scelta tra anticoagulante, dosi ridotte e filtro cavale temporaneo va presa con cardiologo, neurochirurgo o angiologo. Il filtro va considerato quando l'anticoagulazione è assolutamente controindicata.</li>
+</ul>
+<h3>Profilassi nel paziente neurologico allettato</h3>
+<div class="tw"><table class="c">
+<tr><th>Situazione</th><th>Cosa fare</th></tr>
+<tr><td>Ictus ischemico con mobilità ridotta</td><td><b>Compressione pneumatica intermittente</b> (CPI) appena possibile. Eparina a basso peso molecolare o non frazionata a dose profilattica ragionevole: riduce la TEV ma non ha dimostrato effetti sulla sopravvivenza.</td></tr>
+<tr><td>Emorragia intracerebrale</td><td>CPI dal giorno della diagnosi; eparina a basse dosi da considerare dopo 24-48 ore se l'ematoma è stabile.</td></tr>
+<tr><td>Tutti</td><td><b>Niente calze elastiche graduate</b>: da sole non prevengono la TVP dopo ictus e danno lesioni cutanee.</td></tr>
+</table></div>
+<p class="hint">CLOTS 3: nei pazienti che dopo l'ictus non camminano da soli, la CPI tenuta per 30 giorni ha ridotto la TVP prossimale.</p>
+</section>
+
+<!-- ===================== EDEMA POLMONARE ===================== -->
+<section id="epa">
+<h2>9. Edema polmonare acuto</h2>
+<ul>
+<li><b>Posizione seduta</b>, monitoraggio, ECG, emogas, troponina, peptidi natriuretici, ecografia toracica e cardiaca.</li>
+<li><b>Ossigeno</b> solo se SpO₂ &lt;90% o PaO₂ &lt;60 mmHg. Ventilazione non invasiva (CPAP o NIV) precoce se c'è distress respiratorio o acidosi.</li>
+<li><b>Furosemide EV:</b> 20-40 mg se il paziente non prende diuretici; se li prende, 1-2 volte la dose orale abituale. Si può ripetere in boli 2-3 volte al giorno o dare in infusione; controllare la diuresi nelle prime ore e adeguare la dose.</li>
+<li><b>Nitrati EV</b> (nitroglicerina) se la PAS è superiore a 110 mmHg; da evitare se la PAS è sotto 90-100, nell'infarto del ventricolo destro e dopo un inibitore della fosfodiesterasi 5.</li>
+<li><b>Morfina:</b> non di routine (più effetti avversi), solo per dolore o ansia intrattabili e con prudenza.</li>
+<li>Aminofillina, dopamina a basse dosi e cocktail sedativi degli schemi più vecchi non fanno parte delle raccomandazioni attuali.</li>
+<li><b>Nel paziente neurologico:</b> pensare all'edema polmonare neurogeno (emorragia subaracnoidea, stato epilettico, trauma cranico) e alla cardiomiopatia da stress (Takotsubo) dopo ESA o ictus; e al sovraccarico da liquidi in chi riceve infusioni continue.</li>
+</ul>
+</section>
+
+<!-- ===================== INFEZIONI ===================== -->
+<section id="infezioni">
+<h2>10. Polmonite da aspirazione e infezioni urinarie</h2>
+<h3>Polmonite associata all'ictus</h3>
+<ul>
+<li><b>Prevenzione:</b> screening della disfagia prima di qualsiasi alimento o farmaco per bocca, posizione, mobilizzazione precoce, nutrizione adeguata. Gli <b>antibiotici profilattici non sono raccomandati</b> (PASS, STROKE-INF; ESO 2026): non riducono la polmonite e non migliorano l'esito.</li>
+<li><b>Diagnosi:</b> con criteri standard (clinica, imaging, esami); TC torace e PCR possono aiutare. Una volta posta la diagnosi, l'antibiotico va iniziato subito.</li>
+<li><b>Scelta empirica</b> (consenso PISCES), sempre adattata al protocollo locale:
+<ul>
+<li>entro 72 ore dall'ictus: copertura come per la polmonite comunitaria;</li>
+<li>da 72 ore a 7 giorni: comunitaria più enterobatteri, e Pseudomonas se ci sono fattori di rischio;</li>
+<li>oltre 7 giorni: come polmonite nosocomiale.</li>
+</ul></li>
+<li><b>Anaerobi:</b> disfagia e aspirazione da sole non richiedono una copertura aggiuntiva; la si aggiunge se si sospetta ascesso polmonare o empiema.</li>
+<li><b>Durata:</b> almeno 7 giorni, guidata dalla risposta clinica.</li>
+<li><b>Polmonite chimica (ab ingestis):</b> dopo un'inalazione testimoniata di contenuto gastrico spesso migliora in 24-48 ore con la sola terapia di supporto; l'antibiotico serve se compare o persiste un quadro di polmonite.</li>
+</ul>
+<h3>Catetere vescicale e infezioni urinarie</h3>
+<ul>
+<li><b>Batteriuria asintomatica:</b> non si cerca e non si tratta, nemmeno con piuria o urine torbide o maleodoranti.</li>
+<li><b>Infezione sintomatica</b> (febbre senza altra causa, dolore sovrapubico o al fianco, delirium nuovo con segni sistemici): urinocoltura prelevata dal <b>catetere nuovo</b>, che va sostituito se in sede da oltre 2 settimane e ancora necessario.</li>
+<li><b>Durata:</b> 7 giorni se i sintomi si risolvono presto, 10-14 giorni se la risposta è lenta.</li>
+<li>Il catetere si toglie appena possibile; il cateterismo intermittente espone a meno infezioni di quello a permanenza.</li>
+</ul>
+</section>
+
+<!-- ===================== WARFARIN ===================== -->
+<section id="warfarin">
+<h2>11. Warfarin: INR fuori range</h2>
+<div class="tw"><table class="c">
+<tr><th>Situazione</th><th>Cosa fare</th></tr>
+<tr><td>INR sopra il range ma &lt;4,5, senza sanguinamento</td><td>Ridurre o saltare una dose; riprendere a dose più bassa quando rientra nel range</td></tr>
+<tr><td>INR 4,5-10, senza sanguinamento</td><td>Sospendere; <b>vitamina K non di routine</b> (solo se rischio emorragico alto). Ricontrollare in 24-48 ore</td></tr>
+<tr><td>INR &gt;10, senza sanguinamento</td><td>Sospendere e dare <b>vitamina K per bocca 2,5-5 mg</b>; ricontrollare dopo 24 ore</td></tr>
+<tr><td>Sanguinamento maggiore</td><td>Sospendere, <b>vitamina K 5-10 mg EV lenta</b> e <b>concentrato di complesso protrombinico a 4 fattori (PCC)</b></td></tr>
+</table></div>
+<div class="box">
+<h3 style="margin-top:0">Dose di PCC a 4 fattori secondo l'INR</h3>
+<div class="grid">
+<div><label for="pcc-inr">INR</label><input id="pcc-inr" type="number" inputmode="decimal" step="0.1" placeholder="es. 3,2"></div>
+<div><label for="pcc-p">Peso (kg)</label><input id="pcc-p" type="number" inputmode="decimal" placeholder="es. 80"></div>
+</div>
+<div class="out" id="o-pcc"></div>
+<p class="hint">Schema per INR della scheda tecnica di Kcentra (USA), con dosi massime per peso fino a 100 kg. I PCC in commercio in Italia hanno schede tecniche con schemi un po' diversi: segui quella del prodotto disponibile e il protocollo del tuo ospedale. Nell'emorragia intracerebrale vedi <a href="gestione_ictus_emorragico.html">Ictus emorragico</a>.</p>
+</div>
+<ul>
+<li><b>Interazioni neurologiche:</b> carbamazepina, fenitoina e fenobarbitale riducono l'effetto del warfarin (induzione enzimatica): quando si introducono o si sospendono serve un controllo ravvicinato dell'INR.</li>
+</ul>
+</section>
+
+<!-- ===================== EPATITE B ===================== -->
+<section id="hbv">
+<h2>12. Epatite B prima di immunosoppressori e anti-CD20</h2>
+<p>Prima di iniziare un immunosoppressore (anti-CD20 come ocrelizumab, ofatumumab, rituximab; terapie ad alto rischio di riattivazione) si dosano <b>HBsAg e anti-HBc</b>, più anti-HBs; se HBsAg è negativo e anti-HBc positivo, anche l'<b>HBV-DNA</b>.</p>
+<div class="tw"><table class="c">
+<tr><th>Sierologia</th><th>Cosa fare (EASL 2025)</th></tr>
+<tr><td>HBsAg positivo</td><td>Profilassi con <b>entecavir o tenofovir</b> se il rischio della terapia è alto o moderato. Con rischio basso basta l'HBV-DNA ogni 3 mesi, oppure profilassi se il monitoraggio non è sicuro.</td></tr>
+<tr><td>HBsAg negativo, anti-HBc positivo, HBV-DNA positivo</td><td>Come HBsAg positivo</td></tr>
+<tr><td>HBsAg negativo, anti-HBc positivo, HBV-DNA negativo, <b>anti-CD20 o altra terapia ad alto rischio</b></td><td><b>Profilassi</b> con entecavir o tenofovir</td></tr>
+<tr><td>Stesso profilo, terapia a rischio moderato o basso</td><td>HBsAg e/o HBV-DNA ogni 3 mesi; antivirale se compaiono o se il monitoraggio non è sicuro</td></tr>
+<tr><td>Solo anti-HBs positivo, o tutto negativo</td><td>Vaccinato o mai esposto: nessuna profilassi; nei negativi valutare la vaccinazione prima della terapia</td></tr>
+</table></div>
+<p><b>Durata:</b> almeno 6-12 mesi dopo la fine dell'immunosoppressione e <b>almeno 18 mesi dopo l'ultima dose di una terapia che depleta i linfociti B</b>. La gestione va concordata con l'epatologo o l'infettivologo.</p>
+</section>
+
+<!-- ===================== NUTRIZIONE ===================== -->
+<section id="nutrizione">
+<h2>13. Nutrizione enterale, PEG e sindrome da rialimentazione</h2>
+<ul>
+<li><b>Ictus con disfagia:</b> valutare il rischio di malnutrizione entro 48 ore. Se la disfagia è grave e si prevede che duri più di una settimana, nutrizione con sondino nasogastrico <b>entro 72 ore</b>.</li>
+<li><b>Sondino o PEG:</b> sondino se la nutrizione artificiale serve per meno di 4 settimane; gastrostomia percutanea (PEG o radiologica) se si prevede che serva più a lungo.</li>
+<li><b>SLA:</b> proporre la gastrostomia per tempo, quando il calo di peso supera il 10% o la disfagia diventa importante, e preferibilmente finché la capacità vitale forzata è sopra il 50%: oltre, il rischio della procedura aumenta e si valutano tecniche alternative (radiologica, in NIV).</li>
+</ul>
+<h3>Sindrome da rialimentazione</h3>
+<p>Rischio <b>alto</b> se c'è almeno uno tra: BMI &lt;16; calo di peso involontario &gt;15% in 3-6 mesi; apporto scarso o nullo per più di 10 giorni; K, fosforo o Mg bassi prima di iniziare. Oppure almeno due tra: BMI &lt;18,5; calo &gt;10% in 3-6 mesi; apporto scarso per più di 5 giorni; abuso di alcol o farmaci come insulina, chemioterapici, antiacidi, diuretici.</p>
+<ul>
+<li><b>Prima di iniziare:</b> dosare K, fosforo, Mg e glicemia; dare <b>tiamina</b> (e un multivitaminico) prima dell'avvio e per i primi giorni. Se si sospetta un'encefalopatia di Wernicke servono dosi terapeutiche, molto più alte.</li>
+<li><b>Avvio lento:</b> nel rischio alto al massimo 10 kcal/kg/die all'inizio (5 kcal/kg/die nei casi estremi, come BMI &lt;14 o digiuno di oltre 15 giorni), poi aumenti graduali fino al fabbisogno pieno in 4-7 giorni.</li>
+<li><b>Controlli:</b> K, fosforo, Mg e glicemia ogni giorno nei primi 3-5 giorni; correggere i cali, che compaiono di solito entro 72 ore.</li>
+</ul>
+</section>
+
 <section id="fonti">
 <h2>Fonti</h2>
 <p class="fonti">Spunto iniziale: Pietrafusa N et al., <i>Appunti di Neurologia e Medicina Interna</i>, 3ª ed. 2017 (specializzandi di Neurologia, Bari); i contenuti sono stati riverificati e aggiornati sulle fonti seguenti, e alcune parti degli appunti sono state corrette o scartate.<br>
@@ -280,6 +411,12 @@ tr.sel td{background:var(--accbg);font-weight:600}
 <b>Emogas:</b> MSD Manual Professional, Acid-base disorders; UCSF Hospitalist Handbook, Algorithm for acid-base disorders.<br>
 <b>Liquidi:</b> NICE CG174, Intravenous fluid therapy in adults in hospital (agg. 2017) • Oddo M et al., Fluid therapy in neurointensive care patients: ESICM consensus, Intensive Care Med 2018.<br>
 <b>Trasfusioni:</b> Carson JL et al., Red blood cell transfusion: 2023 AABB international guidelines, JAMA 2023 • Taccone FS et al., TRAIN, JAMA 2024 • English SW et al., SAHaRA, N Engl J Med 2025 • Turgeon AF et al., HEMOTION, N Engl J Med 2024.<br>
+<b>Embolia polmonare e TEV:</b> Konstantinides SV et al., 2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism, Eur Heart J 2020 • Creager MA et al., 2026 AHA/ACC/ACCP/ACEP/CHEST/SCAI/SHM/SIR/SVM/SVN Guideline for acute pulmonary embolism, Circulation e J Am Coll Cardiol 2026 • Righini M et al., ADJUST-PE, JAMA 2014 • AHA/ASA, Guideline for the early management of acute ischemic stroke 2026 • Dennis M et al., ESO guidelines for prophylaxis of VTE in immobile patients with acute ischaemic stroke, Eur Stroke J 2016 • Greenberg SM et al., 2022 AHA/ASA Guideline for spontaneous intracerebral hemorrhage, Stroke 2022 • CLOTS 3, Lancet 2013.<br>
+<b>Edema polmonare:</b> McDonagh TA et al., 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure, Eur Heart J 2021 (e focused update 2023).<br>
+<b>Infezioni:</b> Meisel A et al., ESO guideline on stroke-associated pneumonia, Eur Stroke J 2026 • Kishore AK et al., PISCES consensus on antibiotic treatment of stroke-associated pneumonia, Eur Stroke J 2019 • Westendorp WF et al., PASS, Lancet 2015 • Kalra L et al., STROKE-INF, Lancet 2015 • Dziewas R et al., ESO/ESSD guideline on post-stroke dysphagia, Eur Stroke J 2021 • Metlay JP et al., ATS/IDSA guideline on community-acquired pneumonia, Am J Respir Crit Care Med 2019 • Hooton TM et al., IDSA guidelines on catheter-associated urinary tract infection, Clin Infect Dis 2010.<br>
+<b>Warfarin:</b> Holbrook A et al., Evidence-based management of anticoagulant therapy, ACCP 9th ed., Chest 2012 • scheda tecnica Kcentra (4F-PCC).<br>
+<b>Epatite B:</b> EASL Clinical Practice Guidelines on the management of hepatitis B virus infection, J Hepatol 2025 • AGA guideline on HBV reactivation, Gastroenterology 2025.<br>
+<b>Nutrizione:</b> Burgos R et al., ESPEN guideline clinical nutrition in neurology, Clin Nutr 2018 • Gkolfakis P et al., ESGE guideline on endoscopic management of enteral tubes in adult patients, Endoscopy 2021 • NICE CG32, Nutrition support for adults (criteri di rischio di rialimentazione) • da Silva JSV et al., ASPEN consensus recommendations for refeeding syndrome, Nutr Clin Pract 2020.<br>
 Revisione dicembre 2026.</p>
 </section>
 </div>
@@ -445,6 +582,39 @@ function liquidi(){
 }
 ["lq-p","lq-h","lq-s","lq-ridotto","lq-cer"].forEach(i=>$(i).addEventListener("input",liquidi));
 ["lq-ridotto","lq-cer"].forEach(i=>$(i).addEventListener("change",liquidi));
+
+/* ---------- Wells / D-dimero ---------- */
+function wells(){
+ let w=0;document.querySelectorAll("#wells input").forEach(c=>{if(c.checked)w+=parseFloat(c.dataset.p)});
+ const eta=num("ep-eta"),dd=num("ep-dd");let o="";
+ const prob=w>6?"alta":w>=2?"intermedia":"bassa",dic=w>4?"EP probabile":"EP improbabile";
+ o+=R(w>6?"bad":w>=2?"warn":"","Wells",f(w,1)+" punti: probabilità "+prob,"Schema a due livelli: "+dic+(w>4?" → angio-TC, senza D-dimero.":" → D-dimero."));
+ if(eta){
+  const cut=eta>50?eta*10:500;
+  let sub="Cut-off "+(eta>50?"corretto per età (età × 10)":"standard")+".";
+  let cls="";
+  if(dd!==null){
+   if(w>6){sub+=" Con probabilità alta il D-dimero negativo non basta a escludere: angio-TC.";cls="warn"}
+   else if(dd<cut){sub+=" D-dimero sotto il cut-off: EP esclusa senza imaging.";cls="ok"}
+   else{sub+=" D-dimero sopra il cut-off: angio-TC.";cls="warn"}
+  }
+  o+=R(cls,"D-dimero","Cut-off "+f(cut,0)+" µg/L FEU",sub);
+ }
+ $("o-ep").innerHTML=o;
+}
+document.querySelectorAll("#wells input").forEach(c=>c.addEventListener("change",wells));
+["ep-eta","ep-dd"].forEach(i=>$(i).addEventListener("input",wells));
+
+/* ---------- PCC ---------- */
+function pcc(){
+ const inr=num("pcc-inr"),p=num("pcc-p");
+ if(!(inr&&p&&inr>0&&p>0)){$("o-pcc").innerHTML="";return}
+ if(inr<2){$("o-pcc").innerHTML=R("","PCC","INR sotto 2: lo schema per INR non si applica","Nell'emorragia intracerebrale con INR 1,3-1,9 vedi le dosi ridotte nella pagina Ictus emorragico.");return}
+ const [k,max]=inr<4?[25,2500]:inr<=6?[35,3500]:[50,5000];
+ const dose=Math.min(k*Math.min(p,100),max);
+ $("o-pcc").innerHTML=R("info","PCC 4 fattori",f(dose,0)+" UI ("+k+" UI/kg"+(p>100?", peso massimo 100 kg":"")+")","Insieme a vitamina K 5-10 mg EV lenta. Ricontrolla l'INR dopo l'infusione.");
+}
+["pcc-inr","pcc-p"].forEach(i=>$(i).addEventListener("input",pcc));
 
 steroidi();
 </script>
