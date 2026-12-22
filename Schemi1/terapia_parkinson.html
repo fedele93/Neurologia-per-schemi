@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terapia della malattia di Parkinson</title>
+<meta name="description" content="Farmaci per la malattia di Parkinson: levodopa, agonisti dopaminergici, inibitori delle MAO-B e delle COMT, amantadina, dosi e titolazione, equivalenza in levodopa (LEDD) con calcolatore, terapie avanzate e gestione in ricovero.">
+<meta name="theme-color" content="#1B365D">
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5f8,#11131a);--card:light-dark(#fff,#1a1d27);--ink:light-dark(#1a1c22,#e8e9ef);
+--mute:light-dark(#5b6070,#a2a7b8);--line:light-dark(#dcdfe8,#2e3242);--acc:light-dark(#1b365d,#9db9e8);
+--accbg:light-dark(#e8eef8,#1f2a40);--warn:light-dark(#9a3412,#fdba74);--warnbg:light-dark(#fff4e8,#33241a);
+--bad:light-dark(#991b1b,#fca5a5);--badbg:light-dark(#fee2e2,#3b1a1a);
+--ok:light-dark(#166534,#86efac);--okbg:light-dark(#dcfce7,#14351f);--head:light-dark(#eef0f5,#222636)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 48px}
+header.top{padding:22px 0 6px}
+.home{font-size:.9rem;color:var(--acc);text-decoration:none}
+h1{font-size:1.7rem;line-height:1.2;margin:6px 0 6px;color:var(--acc);letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 12px;font-size:.95rem}
+.avviso{background:var(--warnbg);color:var(--warn);border-left:4px solid var(--warn);padding:10px 12px;border-radius:6px;font-size:.92rem;margin:0 0 6px}
+nav.indice{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+nav.indice a{font-size:.85rem;text-decoration:none;padding:6px 10px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--acc)}
+section{margin-top:28px;scroll-margin-top:12px}
+h2{font-size:1.25rem;margin:0 0 10px;color:var(--acc);border-bottom:2px solid var(--line);padding-bottom:6px}
+h3{font-size:1.02rem;margin:16px 0 6px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-left:1.25em}
+li{margin:5px 0}
+a{color:var(--acc)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{display:block;font-size:.85rem;color:var(--mute);margin-bottom:3px}
+input,select{width:100%;font:inherit;font-size:16px;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);min-height:44px}
+input:focus,select:focus{outline:3px solid var(--accbg);border-color:var(--acc)}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 12px;margin-top:8px}
+.checks label{display:flex;align-items:center;gap:8px;font-size:.95rem;color:var(--ink);margin:0;min-height:36px}
+.checks input{width:20px;height:20px;min-height:0;margin:0}
+.hint{font-size:.82rem;color:var(--mute);margin-top:6px}
+.out{margin-top:12px;display:grid;gap:8px}
+.r{border-radius:9px;padding:10px 12px;border-left:4px solid var(--line);background:var(--head)}
+.r b{font-size:1.05rem}
+.r.ok{background:var(--okbg);border-color:var(--ok)}
+.r.warn{background:var(--warnbg);border-color:var(--warn)}
+.r.bad{background:var(--badbg);border-color:var(--bad)}
+.r.info{background:var(--accbg);border-color:var(--acc)}
+.r small{display:block;color:var(--mute);font-size:.88rem;margin-top:3px}
+.r ul{margin:4px 0 0;font-size:.92rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:1px 7px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--mute);margin-bottom:3px}
+.tw{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:560px}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--head);font-weight:600}
+tr:last-child td{border-bottom:0}
+table.c{min-width:0}
+tr.sel td{background:var(--accbg);font-weight:600}
+.brand{color:var(--mute);font-size:.82rem}
+.fonti{font-size:.85rem;color:var(--mute)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="home" href="../index.html">← Neurologia per schemi</a>
+<h1>Terapia della malattia di Parkinson</h1>
+<p class="sub">Farmaci, dosi, equivalenza in levodopa, terapie avanzate e paziente ricoverato. La diagnosi è nella pagina <a href="diagnosipd.html">Diagnosi di malattia di Parkinson</a>.</p>
+<p class="avviso">Dosi orientative per l'adulto. Le modifiche di terapia vanno fatte gradualmente; non sospendere mai di colpo i dopaminergici.</p>
+<nav class="indice" aria-label="Sezioni">
+<a href="#principi">Principi</a><a href="#farmaci">Farmaci</a><a href="#ledd">LEDD</a><a href="#fluttuazioni">Fluttuazioni</a><a href="#avanzate">Terapie avanzate</a><a href="#ricovero">In ricovero</a><a href="#fonti">Fonti</a>
+</nav>
+</header>
+
+<section id="principi">
+<h2>1. Principi</h2>
+<div class="box"><ul>
+<li>Iniziare quando i sintomi disturbano la vita quotidiana. <strong>La levodopa è il farmaco più efficace</strong> e va bene come prima scelta a ogni età; agonisti dopaminergici e inibitori delle MAO-B sono alternative iniziali nei sintomi lievi, con minore efficacia.</li>
+<li>Gli agonisti dopaminergici causano più spesso sonnolenza e attacchi di sonno, edemi, allucinazioni e <strong>disturbi del controllo degli impulsi</strong> (gioco, acquisti, ipersessualità, alimentazione): informare paziente e familiari e chiedere a ogni visita. Evitare gli agonisti ergolinici (fibrosi valvolare).</li>
+<li>Esercizio fisico e fisioterapia dalla diagnosi.</li>
+</ul></div>
+</section>
+
+<section id="farmaci">
+<h2>2. Farmaci e dosi</h2>
+<div class="tw"><table>
+<thead><tr><th>Farmaco</th><th>Inizio e titolazione</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>Levodopa/carbidopa <span class="brand">Sinemet</span>; levodopa/benserazide <span class="brand">Madopar</span></td><td>50 mg ×3 ai pasti la prima settimana, poi 100 mg ×3; aumentare secondo la risposta</td><td>nausea (assumere con poco cibo; domperidone se serve), ipotensione ortostatica, allucinazioni, discinesie e fluttuazioni con gli anni. Le proteine riducono l'assorbimento: lontano dai pasti proteici se ci sono fluttuazioni. Formulazioni a rilascio controllato (CR, HBS) e dispersibili</td></tr>
+<tr><td>Pramipexolo <span class="brand">Mirapexin</span></td><td>0,088 mg di base (0,125 mg di sale) ×3, raddoppiare ogni 5–7 giorni; anche a rilascio prolungato una volta al giorno</td><td>massimo 3,3 mg di base/die; ridurre se insufficienza renale. Le dosi sono espresse come base o come sale: controlla la confezione</td></tr>
+<tr><td>Ropinirolo <span class="brand">Requip</span></td><td>rilascio prolungato 2 mg/die, +2 mg ogni settimana</td><td>dose abituale 6–16 mg/die; massimo 24 mg/die</td></tr>
+<tr><td>Rotigotina <span class="brand">Neupro</span> (cerotto)</td><td>2 mg/24 h (fase iniziale) o 4 mg/24 h (fase avanzata), +2 mg ogni settimana</td><td>massimo 8 mg/24 h in fase iniziale, 16 mg/24 h in fase avanzata; reazioni cutanee; utile se il paziente non può assumere nulla per bocca</td></tr>
+<tr><td>Rasagilina <span class="brand">Azilect</span></td><td>1 mg/die</td><td>inibitore delle MAO-B; effetto modesto; prudenza con antidepressivi serotoninergici</td></tr>
+<tr><td>Selegilina <span class="brand">Jumex</span></td><td>5 mg al mattino e 5 mg a mezzogiorno (o 10 mg al mattino)</td><td>metaboliti anfetaminici: insonnia, evitare la sera</td></tr>
+<tr><td>Safinamide <span class="brand">Xadago</span></td><td>50 mg/die, poi 100 mg/die</td><td>solo in aggiunta alla levodopa nelle fluttuazioni motorie; controindicata con altri IMAO, petidina, destrometorfano e nell'insufficienza epatica grave; cautela con SSRI e SNRI</td></tr>
+<tr><td>Entacapone <span class="brand">Comtan</span>; con levodopa e carbidopa <span class="brand">Stalevo</span></td><td>200 mg con ogni dose di levodopa</td><td>massimo 2000 mg/die (10 dosi): con Stalevo contare le compresse. Urine arancioni, diarrea; ridurre la levodopa se compaiono discinesie</td></tr>
+<tr><td>Opicapone <span class="brand">Ongentys</span></td><td>50 mg una volta al giorno al momento di coricarsi, almeno 1 ora prima o dopo la levodopa</td><td>nei primi giorni o settimane spesso serve ridurre le dosi di levodopa o allungare gli intervalli</td></tr>
+<tr><td>Tolcapone <span class="brand">Tasmar</span></td><td>100 mg ×3 (massimo 200 mg ×3)</td><td>solo se gli altri inibitori delle COMT non funzionano o non sono tollerati; <strong>rischio di danno epatico acuto</strong>: transaminasi prima di iniziare, ogni 2 settimane il primo anno, ogni 4 settimane per i 6 mesi successivi, poi ogni 8 settimane; sospendere se non c'è beneficio in 3 settimane</td></tr>
+<tr><td>Amantadina <span class="brand">Mantadan</span></td><td>100 mg/die, poi 100 mg ×2 (al mattino e a mezzogiorno)</td><td>per le discinesie; livedo reticularis, edemi, allucinazioni, confusione nell'anziano; ridurre in insufficienza renale; non sospendere bruscamente</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="ledd">
+<h2>3. Dose equivalente di levodopa (LEDD)</h2>
+<p>Serve a confrontare schemi diversi, a passare da un farmaco all'altro e a stimare il cerotto di rotigotina nel paziente a digiuno. È un'approssimazione: le risposte individuali variano molto.</p>
+<div class="box">
+<div class="grid">
+<div><label for="l-ir">Levodopa a rilascio immediato (mg/die)</label><input id="l-ir" type="number" min="0" inputmode="decimal" value="0"></div>
+<div><label for="l-cr">Levodopa a rilascio controllato (mg/die)</label><input id="l-cr" type="number" min="0" inputmode="decimal" value="0"></div>
+<div><label for="l-comt">Inibitore delle COMT</label><select id="l-comt"><option value="0">nessuno</option><option value="0.33">entacapone (anche Stalevo)</option><option value="0.5">opicapone</option><option value="0.5t">tolcapone</option></select></div>
+<div><label for="l-pra">Pramipexolo, base (mg/die)</label><input id="l-pra" type="number" min="0" step="0.01" inputmode="decimal" value="0"></div>
+<div><label for="l-rop">Ropinirolo (mg/die)</label><input id="l-rop" type="number" min="0" inputmode="decimal" value="0"></div>
+<div><label for="l-rot">Rotigotina (mg/24 h)</label><input id="l-rot" type="number" min="0" inputmode="decimal" value="0"></div>
+<div><label for="l-ras">Rasagilina (mg/die)</label><input id="l-ras" type="number" min="0" step="0.5" inputmode="decimal" value="0"></div>
+<div><label for="l-saf">Safinamide (mg/die)</label><input id="l-saf" type="number" min="0" step="50" inputmode="decimal" value="0"></div>
+<div><label for="l-ama">Amantadina (mg/die)</label><input id="l-ama" type="number" min="0" inputmode="decimal" value="0"></div>
+<div><label for="l-apo">Apomorfina (mg/die)</label><input id="l-apo" type="number" min="0" inputmode="decimal" value="0"></div>
+</div>
+<div class="out" id="l-out"></div>
+<p class="hint">Fattori (Jost et al., 2023): levodopa a rilascio immediato ×1; a rilascio controllato ×0,75; entacapone = levodopa ×0,33; opicapone e tolcapone = levodopa ×0,5; pramipexolo ×100; ropinirolo ×20; rotigotina ×30; rasagilina ×100; safinamide 100 mg qualunque sia la dose (proposta Schade 2020); amantadina ×1; apomorfina ×10.</p>
+</div>
+</section>
+
+<section id="fluttuazioni">
+<h2>4. Fluttuazioni motorie e discinesie</h2>
+<div class="box"><ul>
+<li><strong>Fine dose (wearing-off):</strong> frazionare la levodopa in dosi più frequenti; aggiungere un inibitore delle COMT (opicapone o entacapone), un inibitore delle MAO-B (safinamide, rasagilina) o un agonista dopaminergico.</li>
+<li><strong>Off mattutino o ritardo del beneficio:</strong> levodopa dispersibile al risveglio, a stomaco vuoto; controllare stipsi e pasti proteici.</li>
+<li><strong>Off improvvisi:</strong> apomorfina sottocute con penna (1–10 mg al bisogno); domperidone nei primi giorni contro la nausea, dopo un ECG.</li>
+<li><strong>Discinesie da picco di dose:</strong> ridurre la singola dose di levodopa e aumentarne la frequenza; ridurre o togliere inibitori delle COMT o delle MAO-B; amantadina.</li>
+<li>Se le fluttuazioni restano invalidanti nonostante la terapia orale ottimizzata: valutare le terapie avanzate presto, non solo in fase terminale.</li>
+</ul></div>
+</section>
+
+<section id="avanzate">
+<h2>5. Terapie avanzate</h2>
+<div class="tw"><table class="c">
+<thead><tr><th>Terapia</th><th>Quando e cosa considerare</th></tr></thead>
+<tbody>
+<tr><td>Stimolazione cerebrale profonda (DBS) del subtalamico o del pallido</td><td>fluttuazioni e discinesie invalidanti o tremore resistente, buona risposta alla levodopa, senza demenza né psicosi o depressione non controllate; l'età avanzata e la fragilità riducono il beneficio</td></tr>
+<tr><td>Apomorfina in infusione sottocutanea continua</td><td>fluttuazioni gravi; nodi sottocutanei, ipotensione, allucinazioni; anemia emolitica rara (Coombs)</td></tr>
+<tr><td>Foslevodopa-foscarbidopa in infusione sottocutanea 24 ore <span class="brand">Produodopa</span></td><td>fluttuazioni gravi; senza chirurgia; reazioni e infezioni nel sito di infusione</td></tr>
+<tr><td>Levodopa-carbidopa in gel intestinale <span class="brand">Duodopa</span></td><td>fluttuazioni gravi; richiede PEG-J; complicanze della sonda; controllare vitamina B12 e B6 e la neuropatia</td></tr>
+<tr><td>Ultrasuoni focalizzati guidati dalla RM (MRgFUS)</td><td>tremore resistente unilaterale; intervento lesionale senza incisione</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="ricovero">
+<h2>6. Il paziente con Parkinson in ricovero</h2>
+<div class="box"><ul>
+<li><strong>Dare la terapia agli orari di casa</strong>, anche durante il digiuno per esami o interventi: un ritardo di poche ore peggiora rigidità, deglutizione e mobilità.</li>
+<li><strong>Mai sospendere di colpo i dopaminergici:</strong> rischio di sindrome da iperpiressia-parkinsonismo (simile alla sindrome neurolettica maligna).</li>
+<li>Se non può assumere nulla per bocca: sondino nasogastrico con levodopa dispersibile, oppure cerotto di rotigotina come ponte, con dose stimata dalla LEDD (rotigotina ≈ LEDD/30), più bassa negli anziani o confusi.</li>
+<li><strong>Farmaci da evitare:</strong> antipsicotici tipici (aloperidolo), risperidone e olanzapina, metoclopramide, levosulpiride, proclorperazina. Per la nausea: domperidone (ECG, QT) o ondansetron. Per psicosi e agitazione: quetiapina a basse dosi o clozapina; dopo aver cercato cause come infezioni, farmaci e disidratazione (<a href="psicofarmaci.html#demenza-e-parkinson">psicofarmaci nel Parkinson</a>).</li>
+<li>Gli inibitori delle MAO-B interagiscono con petidina, tramadolo, destrometorfano e metadone (sindrome serotoninergica).</li>
+</ul></div>
+</section>
+
+<section id="fonti">
+<h2>Fonti</h2>
+<p class="fonti">NICE NG71, Parkinson's disease in adults (2017, aggiornamenti) • Fox SH et al., International Parkinson and Movement Disorder Society evidence-based medicine review: update on treatments for the motor symptoms of Parkinson's disease (Mov Disord 2018) • Jost ST et al., Levodopa dose equivalency in Parkinson's disease: updated systematic review and proposals (Mov Disord 2023) • Schade S et al., LED conversion factors for opicapone and safinamide (Mov Disord Clin Pract 2020) • RCP (EMA/AIFA) di Sinemet, Madopar, Mirapexin, Requip, Neupro, Azilect, Xadago, Comtan, Stalevo, Ongentys, Tasmar, Mantadan, Produodopa, Duodopa • Spunto: Appunti di Neurologia e Medicina Interna (Pietrafusa et al., 2017).</p>
+</section>
+</div>
+<script>
+(function(){
+const ids=['l-ir','l-cr','l-comt','l-pra','l-rop','l-rot','l-ras','l-saf','l-ama','l-apo'];
+const v=id=>{const x=parseFloat(document.getElementById(id).value);return isFinite(x)&&x>0?x:0};
+function calc(){
+  const ir=v('l-ir'),cr=v('l-cr');
+  const c=document.getElementById('l-comt').value;
+  const f=c==='0'?0:(c==='0.33'?0.33:0.5);
+  const base=ir+cr*0.75;
+  const comt=base*f;
+  const saf=v('l-saf');
+  const parts=[['Levodopa',base],['Inibitore COMT',comt],['Pramipexolo',v('l-pra')*100],['Ropinirolo',v('l-rop')*20],['Rotigotina',v('l-rot')*30],['Rasagilina',v('l-ras')*100],['Safinamide',saf>0?100:0],['Amantadina',v('l-ama')],['Apomorfina',v('l-apo')*10]];
+  const tot=parts.reduce((a,p)=>a+p[1],0);
+  const out=document.getElementById('l-out');
+  if(tot<=0){out.innerHTML='<div class="r info">Inserisci le dosi giornaliere.</div>';return;}
+  const det=parts.filter(p=>p[1]>0).map(p=>'<li>'+p[0]+': '+Math.round(p[1])+' mg</li>').join('');
+  const rot=Math.round(tot/30*2)/2;
+  const rtxt=rot>16?'Rotigotina equivalente se a digiuno: circa '+rot+' mg/24 h, oltre il massimo di 16 mg/24 h: il cerotto da solo non basta, serve anche la levodopa per sondino.':'Rotigotina equivalente se a digiuno: circa '+rot+' mg/24 h (partire più bassi negli anziani o confusi).';
+  out.innerHTML='<div class="r info"><b>LEDD ≈ '+Math.round(tot)+' mg/die</b><ul>'+det+'</ul><small>'+rtxt+'</small></div>';
+}
+ids.forEach(id=>{const e=document.getElementById(id);e.addEventListener('input',calc);e.addEventListener('change',calc);});
+calc();
+})();
+</script>
+</body>
+</html>

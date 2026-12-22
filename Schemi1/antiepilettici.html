@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antiepilettici: scelta, dosi, interazioni</title>
+<meta name="description" content="Antiepilettici nell'adulto: spettro d'azione, titolazione e dosi, effetti avversi, interazioni, dosaggi plasmatici, gravidanza e valproato (misure EMA anche per gli uomini).">
+<meta name="theme-color" content="#1B365D">
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5f8,#11131a);--card:light-dark(#fff,#1a1d27);--ink:light-dark(#1a1c22,#e8e9ef);
+--mute:light-dark(#5b6070,#a2a7b8);--line:light-dark(#dcdfe8,#2e3242);--acc:light-dark(#1b365d,#9db9e8);
+--accbg:light-dark(#e8eef8,#1f2a40);--warn:light-dark(#9a3412,#fdba74);--warnbg:light-dark(#fff4e8,#33241a);
+--bad:light-dark(#991b1b,#fca5a5);--badbg:light-dark(#fee2e2,#3b1a1a);
+--ok:light-dark(#166534,#86efac);--okbg:light-dark(#dcfce7,#14351f);--head:light-dark(#eef0f5,#222636)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 48px}
+header.top{padding:22px 0 6px}
+.home{font-size:.9rem;color:var(--acc);text-decoration:none}
+h1{font-size:1.7rem;line-height:1.2;margin:6px 0 6px;color:var(--acc);letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 12px;font-size:.95rem}
+.avviso{background:var(--warnbg);color:var(--warn);border-left:4px solid var(--warn);padding:10px 12px;border-radius:6px;font-size:.92rem;margin:0 0 6px}
+nav.indice{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+nav.indice a{font-size:.85rem;text-decoration:none;padding:6px 10px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--acc)}
+section{margin-top:28px;scroll-margin-top:12px}
+h2{font-size:1.25rem;margin:0 0 10px;color:var(--acc);border-bottom:2px solid var(--line);padding-bottom:6px}
+h3{font-size:1.02rem;margin:16px 0 6px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-left:1.25em}
+li{margin:5px 0}
+a{color:var(--acc)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{display:block;font-size:.85rem;color:var(--mute);margin-bottom:3px}
+input,select{width:100%;font:inherit;font-size:16px;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);min-height:44px}
+input:focus,select:focus{outline:3px solid var(--accbg);border-color:var(--acc)}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 12px;margin-top:8px}
+.checks label{display:flex;align-items:center;gap:8px;font-size:.95rem;color:var(--ink);margin:0;min-height:36px}
+.checks input{width:20px;height:20px;min-height:0;margin:0}
+.hint{font-size:.82rem;color:var(--mute);margin-top:6px}
+.out{margin-top:12px;display:grid;gap:8px}
+.r{border-radius:9px;padding:10px 12px;border-left:4px solid var(--line);background:var(--head)}
+.r b{font-size:1.05rem}
+.r.ok{background:var(--okbg);border-color:var(--ok)}
+.r.warn{background:var(--warnbg);border-color:var(--warn)}
+.r.bad{background:var(--badbg);border-color:var(--bad)}
+.r.info{background:var(--accbg);border-color:var(--acc)}
+.r small{display:block;color:var(--mute);font-size:.88rem;margin-top:3px}
+.r ul{margin:4px 0 0;font-size:.92rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:1px 7px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--mute);margin-bottom:3px}
+.tw{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:560px}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--head);font-weight:600}
+tr:last-child td{border-bottom:0}
+table.c{min-width:0}
+tr.sel td{background:var(--accbg);font-weight:600}
+.brand{color:var(--mute);font-size:.82rem}
+.fonti{font-size:.85rem;color:var(--mute)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="home" href="../index.html">← Neurologia per schemi</a>
+<h1>Antiepilettici: scelta, dosi, interazioni</h1>
+<p class="sub">Farmaci per l'epilessia nell'adulto: quale scegliere, come titolare, cosa controllare.</p>
+<p class="avviso">Dosi orientative per l'adulto con funzione renale ed epatica normale. Controlla sempre la scheda tecnica del prodotto. Per lo stato epilettico vedi la <a href="stato_epilettico.html">pagina dedicata</a>.</p>
+<nav class="indice" aria-label="Sezioni">
+<a href="#spettro">Spettro</a><a href="#tabella">Dosi e effetti</a><a href="#interazioni">Interazioni</a><a href="#livelli">Dosaggi plasmatici</a><a href="#gravidanza">Gravidanza e valproato</a><a href="#ev">Vie EV</a><a href="#fonti">Fonti</a>
+</nav>
+</header>
+
+<section id="spettro">
+<h2>1. Spettro d'azione</h2>
+<div class="tw"><table class="c">
+<thead><tr><th>Gruppo</th><th>Farmaci</th></tr></thead>
+<tbody>
+<tr><td>Ampio spettro (crisi focali e generalizzate)</td><td>valproato, levetiracetam, brivaracetam, lamotrigina, topiramato, zonisamide, perampanel, clobazam</td></tr>
+<tr><td>Solo crisi focali</td><td>carbamazepina, oxcarbazepina, eslicarbazepina, lacosamide, fenitoina, cenobamato, gabapentin, pregabalin</td></tr>
+<tr><td>Possono peggiorare assenze e mioclonie</td><td>carbamazepina, oxcarbazepina, fenitoina, gabapentin, pregabalin, vigabatrin, tiagabina; la lamotrigina può peggiorare le mioclonie</td></tr>
+</tbody></table></div>
+<p>Se il tipo di epilessia non è chiaro, scegliere un farmaco ad ampio spettro. Nelle donne in età fertile preferire lamotrigina o levetiracetam.</p>
+</section>
+
+<section id="tabella">
+<h2>2. Dosi ed effetti avversi</h2>
+<div class="tw"><table>
+<thead><tr><th>Farmaco</th><th>Inizio e titolazione</th><th>Mantenimento (massimo)</th><th>Da sapere</th></tr></thead>
+<tbody>
+<tr><td>Levetiracetam <span class="brand">Keppra</span></td><td>500 mg ×2; +500 mg ×2 ogni 2–4 settimane</td><td>1000–3000 mg/die (3000)</td><td>irritabilità, depressione, aggressività. Rene: CrCl 50–79 → 500–1000 mg ×2; 30–49 → 250–750 mg ×2; &lt; 30 → 250–500 mg ×2. Quasi nessuna interazione</td></tr>
+<tr><td>Brivaracetam <span class="brand">Briviact</span></td><td>50 o 100 mg/die in 2 dosi, senza titolazione</td><td>50–200 mg/die</td><td>meno effetti comportamentali del levetiracetam; non associarli. Epatopatia: massimo 150 mg/die. La rifampicina ne riduce i livelli</td></tr>
+<tr><td>Valproato <span class="brand">Depakin</span></td><td>10–15 mg/kg/die, salire gradualmente</td><td>20–30 mg/kg/die</td><td>tremore, aumento di peso, alopecia, piastrinopenia, iperammoniemia, epatotossicità (controindicato nelle malattie mitocondriali POLG), pancreatite. <strong>Gravidanza: vedi sotto</strong></td></tr>
+<tr><td>Lamotrigina <span class="brand">Lamictal</span></td><td>25 mg/die ×2 settimane, 50 mg/die ×2 settimane, poi +50–100 mg ogni 1–2 settimane. Con valproato: 25 mg a giorni alterni ×2 settimane, poi 25 mg/die ×2 settimane</td><td>100–200 mg/die (fino a 500); con valproato 100–200; con induttori 200–400</td><td><strong>rash</strong> e Stevens-Johnson, più frequenti con titolazione rapida o con valproato: sospendere se compare un rash. Insonnia, vertigini. Ricominciare la titolazione se sospesa per più di 5 emivite</td></tr>
+<tr><td>Carbamazepina <span class="brand">Tegretol</span></td><td>100–200 mg 1–2 volte al giorno, salire lentamente</td><td>800–1200 mg/die</td><td>iponatriemia, leucopenia, blocco AV, rash e Stevens-Johnson (test HLA-B*15:02 nei pazienti di origine asiatica), induttore potente e autoinduzione</td></tr>
+<tr><td>Oxcarbazepina <span class="brand">Tolep</span></td><td>300 mg ×2; +600 mg/die ogni settimana</td><td>600–2400 mg/die</td><td>iponatriemia più frequente che con carbamazepina (controllare il sodio, soprattutto nell'anziano e con diuretici); reazioni crociate cutanee con carbamazepina</td></tr>
+<tr><td>Eslicarbazepina <span class="brand">Zebinix</span></td><td>400 mg 1 volta al giorno; 800 mg dopo 1–2 settimane</td><td>800–1200 mg/die (1600 in monoterapia)</td><td>iponatriemia, vertigini, allungamento del PR; una sola somministrazione al giorno</td></tr>
+<tr><td>Lacosamide <span class="brand">Vimpat</span></td><td>50 mg ×2; +50 mg ×2 ogni settimana</td><td>200–400 mg/die (600 in monoterapia)</td><td>vertigini, diplopia, <strong>allungamento del PR e blocco AV</strong> (ECG prima se cardiopatia o farmaci che allungano il PR); disponibile EV</td></tr>
+<tr><td>Topiramato <span class="brand">Topamax</span></td><td>25 mg la sera; +25–50 mg ogni settimana</td><td>100–200 mg/die (400)</td><td>rallentamento cognitivo e del linguaggio, parestesie, calo ponderale, calcolosi renale, acidosi metabolica, glaucoma acuto ad angolo chiuso. <strong>Programma di prevenzione della gravidanza</strong></td></tr>
+<tr><td>Zonisamide <span class="brand">Zonegran</span></td><td>50 mg/die in 2 dosi; 100 mg la 2ª settimana, poi +100 mg ogni settimana</td><td>300–500 mg/die</td><td>sulfonamide (evitare se allergia), calcolosi renale, calo ponderale, ipoidrosi</td></tr>
+<tr><td>Perampanel <span class="brand">Fycompa</span></td><td>2 mg la sera; +2 mg non prima di ogni settimana (ogni 2 settimane senza induttori)</td><td>4–8 mg/die (12)</td><td>vertigini, sonnolenza, <strong>aggressività e disturbi psichiatrici</strong>; gli induttori ne abbassano i livelli</td></tr>
+<tr><td>Cenobamato <span class="brand">Ontozry</span></td><td>12,5 mg/die per 2 settimane, poi 25, 50, 100, 150 mg ogni 2 settimane, senza accelerare</td><td>200 mg/die (400, con aumenti di 50 mg ogni 2 settimane)</td><td>crisi focali farmacoresistenti (dopo almeno 2 farmaci). DRESS se titolato troppo in fretta; <strong>accorcia il QT</strong>: controindicato nella sindrome del QT corto familiare; transaminasi prima e durante</td></tr>
+<tr><td>Fenitoina <span class="brand">Dintoina</span></td><td>carico 15–20 mg/kg</td><td>4–5 mg/kg/die (circa 300 mg)</td><td>cinetica non lineare: piccoli aumenti di dose, grandi aumenti dei livelli. Atassia, nistagmo, iperplasia gengivale, osteoporosi; EV: ipotensione e aritmie</td></tr>
+<tr><td>Fenobarbital <span class="brand">Gardenale, Luminale</span></td><td>basse dosi la sera</td><td>1–3 mg/kg/die (60–180 mg)</td><td>sedazione, depressione, osteoporosi; induttore; emivita lunghissima</td></tr>
+<tr><td>Clobazam <span class="brand">Frisium</span></td><td>10 mg la sera</td><td>10–30 mg/die</td><td>aggiuntivo o per periodi a rischio (ciclo mestruale); tolleranza e dipendenza</td></tr>
+</tbody></table></div>
+<p>Per tutti: rischio di ideazione suicidaria, da discutere con il paziente; sospensione graduale, mai brusca.</p>
+</section>
+
+<section id="interazioni">
+<h2>3. Interazioni principali</h2>
+<div class="box"><ul>
+<li><strong>Induttori enzimatici</strong> (carbamazepina, fenitoina, fenobarbital, primidone; in misura minore oxcarbazepina, eslicarbazepina, topiramato ad alte dosi, perampanel ad alte dosi, cenobamato): riducono i livelli di contraccettivi ormonali, anticoagulanti orali (anche DOAC), statine, steroidi, chemioterapici, immunosoppressori e di altri antiepilettici (lamotrigina, valproato, perampanel).</li>
+<li><strong>Valproato inibitore:</strong> raddoppia i livelli di lamotrigina (titolazione dimezzata) e aumenta quelli di fenobarbital.</li>
+<li><strong>Carbapenemi</strong> (meropenem, imipenem, ertapenem): abbattono i livelli di valproato in poche ore; scegliere un altro antibiotico o un altro antiepilettico.</li>
+<li><strong>Estrogeni</strong> (pillola, terapia ormonale, gravidanza): riducono i livelli di lamotrigina.</li>
+<li><strong>Cenobamato:</strong> aumenta fenitoina, fenobarbital e il metabolita del clobazam; riduce lamotrigina, carbamazepina e contraccettivi orali.</li>
+<li>Farmaci senza interazioni rilevanti, utili nei pazienti in politerapia: levetiracetam, brivaracetam (salvo rifampicina), lacosamide.</li>
+</ul></div>
+</section>
+
+<section id="livelli">
+<h2>4. Dosaggi plasmatici</h2>
+<div class="tw"><table class="c">
+<thead><tr><th>Farmaco</th><th>Intervallo di riferimento</th></tr></thead>
+<tbody>
+<tr><td>Fenitoina</td><td>10–20 mg/L (correggere per l'albumina bassa: conta la quota libera)</td></tr>
+<tr><td>Valproato</td><td>50–100 mg/L</td></tr>
+<tr><td>Carbamazepina</td><td>4–12 mg/L</td></tr>
+<tr><td>Fenobarbital</td><td>15–40 mg/L</td></tr>
+</tbody></table></div>
+<p>I livelli servono soprattutto per fenitoina, per sospetta tossicità o scarsa aderenza, in gravidanza (lamotrigina e levetiracetam calano) e nelle interazioni. Il prelievo va fatto prima della dose del mattino. Si cura il paziente, non il valore.</p>
+</section>
+
+<section id="gravidanza">
+<h2>5. Gravidanza e valproato</h2>
+<div class="box"><ul>
+<li><strong>Lamotrigina e levetiracetam</strong> sono i farmaci più sicuri in gravidanza: non aumentano in modo dimostrato le malformazioni maggiori. Carbamazepina, fenobarbital, fenitoina e topiramato le aumentano.</li>
+<li><strong>Valproato nelle donne:</strong> circa 1 bambino esposto su 10 ha una malformazione maggiore, e il rischio di disturbi del neurosviluppo è molto più alto. Non va usato in bambine, ragazze e donne in età fertile, salvo che altri farmaci siano inefficaci o non tollerati, e solo con il programma di prevenzione della gravidanza (contraccezione efficace, test di gravidanza, revisione annuale con modulo firmato).</li>
+<li><strong>Valproato negli uomini</strong> (misure EMA, gennaio 2024): possibile lieve aumento dei disturbi del neurosviluppo nei figli di padri trattati nei 3 mesi prima del concepimento. Inizio e sorveglianza da parte dello specialista; informare il paziente e valutare una contraccezione efficace per lui e la partner durante il trattamento e per 3 mesi dopo; rivalutare la terapia se pianifica un figlio.</li>
+<li><strong>Topiramato:</strong> programma di prevenzione della gravidanza (EMA 2023) per malformazioni, basso peso alla nascita e possibili disturbi del neurosviluppo.</li>
+<li>Acido folico prima del concepimento in tutte le donne in terapia antiepilettica. Non sospendere la terapia senza parlarne: le crisi tonico-cloniche sono un rischio per madre e feto.</li>
+</ul></div>
+</section>
+
+<section id="ev">
+<h2>6. Farmaci disponibili per via endovenosa</h2>
+<p>Levetiracetam, brivaracetam, lacosamide, valproato, fenitoina e fenobarbital: utili nel paziente che non può assumere nulla per bocca, con passaggio alla stessa dose (1:1) per levetiracetam, brivaracetam e lacosamide. Dosi di carico nello stato epilettico: <a href="stato_epilettico.html">pagina dedicata</a>.</p>
+</section>
+
+<section id="fonti">
+<h2>Fonti</h2>
+<p class="fonti">RCP (EMA/AIFA) di Keppra, Briviact, Depakin, Lamictal, Tegretol, Tolep, Zebinix, Vimpat, Topamax, Zonegran, Fycompa, Ontozry • EMA/CMDh, misure precauzionali per gli uomini trattati con valproato (gennaio 2024) • EMA/PRAC, valproato (2018) e topiramato (2023): programmi di prevenzione della gravidanza • MHRA, Antiepileptic drugs: review of safety of use during pregnancy (2021) • Battino D et al., EURAP, JAMA Neurol 2024 • NICE NG217, Epilepsies in children, young people and adults (2022) • Patsalos PN et al., ILAE position paper on therapeutic drug monitoring (Epilepsia 2008) • Spunto: Appunti di Neurologia e Medicina Interna (Pietrafusa et al., 2017).</p>
+</section>
+</div>
+</body>
+</html>
