@@ -372,7 +372,7 @@ function terapia(d){
   const tg=target(fr,t.ins||t.su);
   o+=R("info","Obiettivo",tg.txt,hb!==null&&hb!==undefined?(hb>tg.v?"Ora "+f(hb,1)+"%: "+f(hb-tg.v,1)+" punti sopra il target.":"Ora "+f(hb,1)+"%: a target."):"");
 
-  if(!os)o+=R("warn","Fase acuta","Il paziente non si alimenta per bocca","Per ora solo insulina secondo il protocollo del reparto (basale + correzione o schema per nutrizione enterale), target 140-180 mg/dL: vedi <a href=\"emergenze_glicemia.html\">Gestione glicemia</a>. Le indicazioni sotto valgono per la dimissione, quando mangerà regolarmente.");
+  if(!os)o+=R("warn","Fase acuta","Il paziente non si alimenta per bocca","Per ora solo insulina secondo il protocollo del reparto (basale + correzione o schema per nutrizione enterale), target 140-180 mg/dL: vedi <a href=\"emergenze_glicemia.html\">Gestione glicemia</a>; se è in nutrizione per sondino, <a href=\"medicina_interna.html#preparati\">schema per la nutrizione enterale</a>. Le indicazioni sotto valgono per la dimissione, quando mangerà regolarmente.");
 
   if(d.tipo==="probabile")o+=R("warn","Prima","Diagnosi ancora da confermare","Avvia la terapia solo dopo il secondo test alterato.");
   const grave=(hb!=null&&hb>10)||(gmax!=null&&gmax>=300)||(fpg!=null&&fpg>250)||sint!=="no";
