@@ -147,6 +147,12 @@ Da questo numero `version-from-tag.sh` ricava il `versionCode`
 aggiornamento. Deve sempre crescere: **non riusare né tornare indietro** con
 i tag, e tieni `MINOR` e `PATCH` sotto 100.
 
+Attenzione agli zeri: `v2.08` vale `20800` (2.08 = MINOR 8), mentre `v2.0.8`
+vale `20008`. Dopo `v2.08` un tag come `v2.1` o `v2.0.9` darebbe un numero più
+basso e l'aggiornamento non verrebbe visto: si prosegue con `v2.09`, `v2.10`…
+oppure si passa a `v3.0.0`. Il workflow di release ora si ferma se il
+`versionCode` non supera quello delle release già pubblicate.
+
 ### Cosa rilasciare e quando
 
 Una cadenza ragionevole: una release per ogni "blocco" di contenuti
