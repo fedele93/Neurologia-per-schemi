@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Medicina interna per il neurologo</title>
-<meta name="description" content="Calcolatori e schemi da corsia: conversione degli steroidi, velocità d'infusione, QTc, ossigenoterapia, emogas, liquidi di mantenimento, trasfusioni, embolia polmonare e profilassi TEV, edema polmonare, infezioni e sepsi, shock, warfarin, epatite B, nutrizione enterale, farmaci nel favismo.">
+<meta name="description" content="Calcolatori e schemi da corsia: conversione degli steroidi, velocità d'infusione, QTc, ossigenoterapia, emogas, liquidi di mantenimento, trasfusioni, embolia polmonare e profilassi TEV, edema polmonare, infezioni e sepsi (SOFA, antibiotici empirici), shock, warfarin, epatite B, nutrizione enterale, farmaci nel favismo.">
 <meta name="theme-color" content="#1B365D">
 <link rel="icon" href="../favicon.ico" type="image/x-icon">
 <style>
@@ -362,11 +362,11 @@ tr.sel td{background:var(--accbg);font-weight:600}
 <li>Il catetere si toglie appena possibile; il cateterismo intermittente espone a meno infezioni di quello a permanenza.</li>
 </ul>
 <h3 id="sepsi">Sepsi e shock settico: riconoscimento e trattamento</h3>
-<p class="hint">Linee guida Surviving Sepsis Campaign 2026 (aggiornano quelle del 2021).</p>
+<p class="hint">Linee guida Surviving Sepsis Campaign 2026 (aggiornano quelle del 2021). Più sotto: <a href="#sofa">calcolatore SOFA</a>, <a href="#sepsi-supporto">terapia di supporto</a>, <a href="#sepsi-antibiotici">antibiotici empirici per focolaio</a>.</p>
 <ul>
-<li><b>Definizioni (Sepsis-3):</b> sepsi = disfunzione d'organo da risposta disregolata a un'infezione, cioè aumento del punteggio SOFA di almeno 2 punti; <b>shock settico</b> = vasopressori necessari per una PAM ≥ 65 mmHg e lattati &gt; 2 mmol/L nonostante un adeguato riempimento.</li>
+<li><b>Definizioni (Sepsis-3):</b> sepsi = disfunzione d'organo da risposta disregolata a un'infezione, cioè aumento del punteggio SOFA di almeno 2 punti (<a href="#sofa">calcolatore</a>); <b>shock settico</b> = vasopressori necessari per una PAM ≥ 65 mmHg e lattati &gt; 2 mmol/L nonostante un adeguato riempimento.</li>
 <li><b>Screening:</b> nei ricoverati usare NEWS/NEWS2, MEWS o SIRS invece del qSOFA come unico strumento. Con NEWS2 5-6 serve una valutazione urgente, con ≥ 7 una risposta d'emergenza. La sepsi non si conferma né si esclude con un solo esame o biomarcatore.</li>
-<li><b>Antibiotico:</b> subito, idealmente <b>entro 1 ora</b>, nello shock settico e nella sepsi probabile o certa; se la sepsi è solo possibile e non c'è shock, valutazione rapida e antibiotico entro 3 ore se il sospetto resta. Emocolture prima, se non lo ritardano. La procalcitonina non serve a decidere se iniziare. Scelta empirica secondo il protocollo locale.</li>
+<li><b>Antibiotico:</b> subito, idealmente <b>entro 1 ora</b>, nello shock settico e nella sepsi probabile o certa; se la sepsi è solo possibile e non c'è shock, valutazione rapida e antibiotico entro 3 ore se il sospetto resta. Emocolture prima, se non lo ritardano. La procalcitonina non serve a decidere se iniziare. Scelta empirica secondo il protocollo locale (vedi <a href="#sepsi-antibiotici">Antibiotici empirici per focolaio</a>).</li>
 <li><b>Liquidi:</b> cristalloidi come prima scelta, preferibilmente bilanciati (nel trauma cranico la fisiologica); con ipoperfusione o shock almeno 30 mL/kg entro 3 ore (raccomandazione condizionale); se l'ipotensione persiste dopo il bolo, vasopressore. L'albumina aggiunta ai cristalloidi non è suggerita; no amidi, no gelatine.</li>
 <li><b>Come rivalutare:</b> preferire misure dinamiche (sollevamento passivo delle gambe, variazione della gittata) all'esame obiettivo o ai parametri statici; usare come complemento il tempo di riempimento capillare e i lattati seriati.</li>
 <li><b>Pressione e vasopressori:</b> obiettivo PAM 65 mmHg (raccomandazione forte); sopra i 65 anni 60-65 mmHg. <b>Noradrenalina</b> di prima scelta, che si può iniziare da una vena periferica senza aspettare l'accesso centrale. Con dosi crescenti di noradrenalina aggiungere <b>vasopressina</b> (in pratica il panel la avvia intorno a 0,3 µg/kg/min di noradrenalina, range 0,2-0,5); se la PAM resta inadeguata, aggiungere <b>adrenalina</b>. Coinvolgere presto il rianimatore (vedi <a href="#shock">Shock</a>).</li>
@@ -374,6 +374,216 @@ tr.sel td{background:var(--accbg);font-weight:600}
 <li><b>Cuore:</b> con disfunzione cardiaca e ipoperfusione persistente nonostante volume e pressione adeguati, aggiungere dobutamina alla noradrenalina oppure usare l'adrenalina da sola; il levosimendan non è suggerito.</li>
 <li><b>Fonte dell'infezione:</b> controllo precoce, idealmente <b>entro 6 ore</b> dalla diagnosi (drenaggio, intervento); rimuovere subito un accesso vascolare che possa essere la fonte, dopo averne posizionato un altro.</li>
 <li><b>Dopo:</b> restringere lo spettro dell'antibiotico quando c'è una diagnosi microbiologica; preferire durate brevi se la fonte è controllata, con procalcitonina e clinica per decidere quando sospendere se la durata è incerta. Trasfusioni con strategia restrittiva (di solito emoglobina 7 g/dL). Insulina se la glicemia è ≥ 180 mg/dL. Niente bicarbonato per migliorare l'emodinamica (solo con pH ≤ 7,2 e danno renale acuto AKIN 2-3); niente vitamina C EV.</li>
+</ul>
+<h3 id="sofa">Calcolatore SOFA</h3>
+<p class="hint">Sepsi = aumento acuto del SOFA di almeno 2 punti dovuto a un'infezione. Se non si conosce una disfunzione d'organo precedente, il basale si considera 0. Il SOFA descrive la disfunzione d'organo e non serve per lo screening, per cui in reparto si usa il NEWS2. Per ogni organo si sceglie il valore peggiore delle ultime 24 ore.</p>
+<div class="box">
+<div class="grid">
+<div><label for="so-ver">Versione</label><select id="so-ver"><option value="1">SOFA originale (Sepsis-3)</option><option value="2">SOFA-2 (2025)</option></select></div>
+<div><label for="so-b">SOFA basale (prima dell'infezione)</label><input id="so-b" type="number" inputmode="numeric" min="0" max="24" placeholder="0 se non noto"></div>
+</div>
+<div class="grid" id="so-org" style="margin-top:10px;grid-template-columns:1fr"></div>
+<p class="hint" id="so-note"></p>
+<div class="out" id="o-so"></div>
+</div>
+
+<h3 id="sepsi-supporto">Terapia di supporto</h3>
+<p class="hint">Raccomandazioni Surviving Sepsis Campaign 2026, con forza e certezza delle prove.</p>
+<ul>
+<li><b>Profilassi del tromboembolismo:</b> farmacologica, salvo controindicazioni (forte, certezza moderata), con <b>eparina a basso peso molecolare</b> invece dell'eparina non frazionata (forte, moderata). Non si aggiunge la compressione meccanica a quella farmacologica (condizionale, moderata). Dosi e insufficienza renale: vedi <a href="#tev">Embolia e TEV</a>.</li>
+<li><b>Gastroprotezione:</b> <b>inibitore di pompa</b> solo nel paziente con fattori di rischio di sanguinamento gastrointestinale (condizionale, moderata), per esempio coagulopatia, shock o epatopatia cronica (esempi della SSC 2021). Non va data a tutti. La ranitidina non è più in commercio: l'EMA ne ha sospeso l'autorizzazione nel 2020 per le impurità di NDMA.</li>
+<li><b>Nutrizione:</b> enterale precoce, <b>entro 72 ore</b>, se il paziente la tollera (condizionale, certezza molto bassa). Fabbisogni, miscele e rialimentazione: vedi <a href="#nutrizione">Nutrizione</a>.</li>
+<li><b>Glicemia, trasfusioni, bicarbonato:</b> vedi sopra (insulina da 180 mg/dL; strategia trasfusionale restrittiva; bicarbonato solo con pH ≤ 7,2 e danno renale acuto AKIN 2-3).</li>
+<li><b>Rene:</b> la dialisi non si avvia senza un'indicazione certa (condizionale, moderata). Se serve, continua o intermittente sono equivalenti (condizionale, bassa).</li>
+<li><b>Ventilazione nell'ARDS</b> (decide il rianimatore):
+ <ul>
+ <li>volume corrente di <b>6 mL/kg di peso ideale</b> (forte, alta);</li>
+ <li>pressione di plateau non oltre 30 cmH2O (forte, alta);</li>
+ <li>nell'ARDS moderato-grave, PEEP più alta (condizionale) e prono per più di 12 ore al giorno (condizionale);</li>
+ <li>nell'ipossiemia senza ARDS, 6-8 mL/kg (condizionale, bassa).</li>
+ </ul></li>
+<li><b>Non suggeriti:</b> immunoglobuline EV, vitamina C EV, emoperfusione con polimixina B o altre tecniche di depurazione del sangue.</li>
+</ul>
+
+<h3 id="sepsi-antibiotici">Antibiotici empirici per focolaio</h3>
+<p class="avviso"><b>Questi schemi non sostituiscono il protocollo del tuo ospedale.</b> Lo schema empirico dipende dall'antibiogramma locale, dalle colonizzazioni note del paziente, dalle allergie e dalla funzione renale ed epatica. Con un sospetto di germi multiresistenti o con uno shock che non risponde, chiama subito l'infettivologo. Dosi per l'adulto con funzione renale normale.</p>
+<p><b>Regole generali</b> (Surviving Sepsis Campaign 2026)</p>
+<ul>
+<li>Coprire i germi multiresistenti solo nel paziente ad alto rischio, e non in quello a basso rischio (condizionale, certezza molto bassa).</li>
+<li>Coprire gli anaerobi solo con fattori di rischio, per esempio un focolaio addominale. Non servono nella maggior parte delle polmoniti e delle infezioni urinarie.</li>
+<li>Nessun antifungino empirico di routine: si valuta caso per caso nel paziente ad alto rischio.</li>
+<li><b>Beta-lattamici:</b> dopo la prima dose piena, mantenimento in <b>infusione prolungata</b> invece che in bolo (forte, moderata). Il dosaggio dei livelli (TDM) si decide caso per caso.</li>
+<li><b>Prima dose:</b> sempre piena, anche con insufficienza renale. Le dosi successive si adeguano al filtrato.</li>
+<li><b>Dopo le colture:</b> restringere lo spettro quando c'è il germe. Se il focolaio è controllato, preferire la durata più breve.</li>
+</ul>
+<div class="r warn"><span class="tag">Italia, dati AR-ISS 2024</span><br><b>Perché lo schema dipende dal reparto</b><ul>
+<li><i>S. aureus</i> resistente alla meticillina (MRSA): 25,7%.</li>
+<li><i>E. coli</i> resistente alle cefalosporine di III generazione: 27,7%. Resistente ai fluorochinoloni: 34,5%. Per questo la ciprofloxacina empirica è da evitare.</li>
+<li><i>K. pneumoniae</i> resistente ai carbapenemi: 24,0%, soprattutto per KPC. <i>P. aeruginosa</i> resistente ai carbapenemi: 13,8%. <i>Acinetobacter</i> resistente ai carbapenemi: 74,3%.</li>
+<li><i>E. faecium</i> resistente alla vancomicina: 34,9%.</li>
+</ul></div>
+
+<div class="box">
+<b>Polmonite comunitaria grave</b> <span class="brand">(ATS/IDSA 2019, ERS/ESICM/ESCMID/ALAT 2023, ATS 2025)</span>
+<ul>
+<li><b>Prima scelta:</b> ceftriaxone 1-2 g ogni 24 h (o cefotaxime 1-2 g ogni 8 h) <b>più azitromicina 500 mg ogni 24 h</b>, di solito per 3-5 giorni. Nella polmonite grave le linee guida europee preferiscono il macrolide al fluorochinolone.</li>
+<li><b>Allergia grave ai beta-lattamici:</b> levofloxacina 750 mg ogni 24 h o moxifloxacina 400 mg ogni 24 h.</li>
+<li><b>Aggiungere la copertura per MRSA o Pseudomonas</b> nei pazienti a rischio:
+ <ul>
+ <li>chi ha già avuto quel germe nelle vie respiratorie;</li>
+ <li>chi è stato ricoverato di recente e ha ricevuto antibiotici EV negli ultimi 90 giorni, in base ai fattori di rischio validati nel proprio ospedale.</li>
+ </ul>
+ Per MRSA si usa vancomicina o linezolid 600 mg ogni 12 h. Per Pseudomonas si usa piperacillina-tazobactam 4,5 g ogni 6 h, cefepime 2 g ogni 8 h o meropenem 1 g ogni 8 h. Prima si fanno le colture e la PCR nasale per MRSA, che permette di sospendere la copertura se negativa.</li>
+<li><b>Ab ingestis:</b> si usa lo schema standard, senza aggiungere una copertura specifica per gli anaerobi.</li>
+<li><b>Influenza confermata o sospetta in stagione:</b> oseltamivir. Gli antibiotici si danno comunque, perché nel ricoverato la coinfezione batterica è frequente.</li>
+<li><b>Corticosteroidi:</b> suggeriti nella polmonite grave (condizionale), salvo che sia da influenza. Lo schema più studiato è l'<b>idrocortisone 200 mg/die</b> in infusione continua per 4-7 giorni, poi scalato, per un totale di 8-14 giorni. Non si usano nella polmonite non grave (raccomandazione forte contro). Le linee guida europee li riservano alla polmonite con shock.</li>
+<li><b>Durata:</b> almeno 5 giorni (forte).</li>
+</ul></div>
+
+<div class="box">
+<b>Polmonite nosocomiale e da ventilatore</b> <span class="brand">(IDSA/ATS 2016)</span>
+<ul>
+<li><b>Prima scelta:</b> un beta-lattamico antipseudomonas, cioè piperacillina-tazobactam 4,5 g ogni 6 h, cefepime 2 g ogni 8 h o meropenem 1 g ogni 8 h.</li>
+<li><b>Aggiungere un farmaco per MRSA</b> (vancomicina o linezolid 600 mg ogni 12 h) in questi casi:
+ <ul>
+ <li>antibiotici EV negli ultimi 90 giorni;</li>
+ <li>reparto in cui MRSA supera il 20% degli <i>S. aureus</i> isolati (10-20% per la polmonite da ventilatore) o in cui la percentuale non è nota;</li>
+ <li>alto rischio di morte, cioè ventilazione resa necessaria dalla polmonite o shock settico.</li>
+ </ul>
+ Con i dati italiani la soglia è spesso superata.</li>
+<li><b>Aggiungere un secondo antipseudomonas di classe diversa</b> (amikacina, oppure un fluorochinolone se il germe è sensibile) in questi casi:
+ <ul>
+ <li>alto rischio di morte;</li>
+ <li>antibiotici EV negli ultimi 90 giorni;</li>
+ <li>per la polmonite da ventilatore, anche shock settico, ARDS, almeno 5 giorni di ricovero prima dell'esordio o dialisi acuta.</li>
+ </ul>
+ L'aminoglicoside non va mai usato da solo.</li>
+<li><b>Durata:</b> 7 giorni.</li>
+</ul></div>
+
+<div class="box">
+<b>Infezione intra-addominale</b> <span class="brand">(raccomandazioni italiane, Sartelli et al., World J Emerg Surg 2024)</span>
+<ul>
+<li>Il <b>controllo della fonte</b> (drenaggio, chirurgia) conta più della scelta dell'antibiotico.</li>
+<li><b>Paziente non critico, fonte controllata:</b> amoxicillina-clavulanato 2/0,2 g ogni 8 h.</li>
+<li><b>Paziente critico o immunodepresso:</b> piperacillina-tazobactam 6/0,75 g come carico, poi 4/0,5 g ogni 6 h (oppure 16/2 g al giorno in infusione continua).</li>
+<li><b>Rischio di ESBL o controllo della fonte inadeguato o tardivo:</b> ertapenem 1 g ogni 24 h. Sono fattori di rischio per ESBL:
+ <ul>
+ <li>ricovero di almeno 48 ore negli ultimi 90 giorni;</li>
+ <li>almeno 5 giorni di antibiotici ad ampio spettro negli ultimi 90 giorni;</li>
+ <li>colonizzazione intestinale nota;</li>
+ <li>provenienza da strutture con molti germi multiresistenti.</li>
+ </ul></li>
+<li><b>Shock settico:</b> meropenem 1 g ogni 6 h in infusione prolungata o continua (oppure imipenem 500 mg ogni 6 h).</li>
+<li><b>Sospetto di germi multiresistenti</b> (per esempio colonizzazione da KPC), con l'infettivologo:
+ <ul>
+ <li>ceftazidime-avibactam 2,5 g ogni 8 h più metronidazolo 500 mg ogni 8 h;</li>
+ <li>oppure meropenem-vaborbactam 2/2 g ogni 8 h;</li>
+ <li>oppure imipenem-relebactam 1,25 g ogni 6 h.</li>
+ </ul>
+ A ciascuno si aggiunge linezolid 600 mg ogni 12 h o teicoplanina (12 mg/kg ogni 12 h per 3 dosi, poi 6 mg/kg ogni 12 h).</li>
+<li><b>Enterococco:</b> nelle infezioni comunitarie non si copre di routine. Si valuta invece in questi casi:
+ <ul>
+ <li>infezione nosocomiale o postoperatoria;</li>
+ <li>paziente immunodepresso;</li>
+ <li>cefalosporine o altri antibiotici ad ampio spettro ricevuti di recente;</li>
+ <li>valvulopatia o protesi intravascolare.</li>
+ </ul></li>
+<li><b>Candida:</b> antifungino empirico da considerare nello shock settico con insufficienza multiorgano da infezione nosocomiale, soprattutto dopo chirurgia recente o con deiscenza anastomotica. Per esempio caspofungina 70 mg, poi 50 mg al giorno.</li>
+<li><b>Durata:</b> 4 giorni dopo un controllo adeguato della fonte. Se i segni di infezione persistono dopo 7 giorni, il paziente va rivalutato.</li>
+</ul></div>
+
+<div class="box">
+<b>Infezione urinaria con sintomi sistemici e urosepsi</b> <span class="brand">(EAU 2026)</span>
+<ul>
+<li><b>Prima scelta EV:</b> una cefalosporina di III generazione, cioè ceftriaxone 2 g ogni 24 h (alta dose 2 g ogni 12 h) o cefotaxime 2 g ogni 8 h. In alternativa, una cefalosporina di II generazione più un aminoglicoside: gentamicina 6-7 mg/kg ogni 24 h, oppure amikacina alla dose unica giornaliera indicata dall'EAU di 25-30 mg/kg, con controllo dei livelli.</li>
+<li><b>Rischio di ESBL</b> (colonizzazione o infezione nota, antibiotici o ricovero recenti): lo schema empirico deve coprirli. Nel paziente grave in pratica si usa un carbapenemico, per esempio meropenem 1 g ogni 8 h, che è anche la terapia mirata raccomandata dall'ESCMID 2022 per gli Enterobacterales resistenti alle cefalosporine di III generazione nelle infezioni gravi. Piperacillina-tazobactam ad alta dose è 4,5 g ogni 6 h in infusione prolungata.</li>
+<li><b>Ciprofloxacina:</b> solo se la resistenza locale è sotto il 10% e ci sono controindicazioni alle alternative. Non va usata se il paziente ha preso un fluorochinolone negli ultimi 6 mesi o è ricoverato in urologia. In Italia la resistenza di <i>E. coli</i> è al 34,5%.</li>
+<li><b>Controllo della fonte:</b> decomprimere un'ostruzione con stent o nefrostomia e drenare gli ascessi. Se c'è un catetere, va sostituito o tolto prima di iniziare l'antibiotico, e l'urinocoltura si preleva da quello nuovo.</li>
+<li><b>Durata:</b> 7-14 giorni. Nell'uomo 14 giorni, se non si può escludere la prostatite.</li>
+</ul></div>
+
+<div class="box">
+<b>Meningite batterica</b> <span class="brand">(ESCMID 2016; IDSA 2017 per la forma nosocomiale)</span>
+<ul>
+<li><b>Antibiotico entro 1 ora:</b> non va ritardato per la TC o la puntura lombare. Le emocolture si prelevano prima. Puntura lombare: vedi <a href="rachicentesi.html">Rachicentesi</a>.</li>
+<li><b>Forma comunitaria:</b> ceftriaxone 2 g ogni 12 h (o cefotaxime 2 g ogni 4-6 h) più <b>desametasone 10 mg ogni 6 h per 4 giorni</b>. Il desametasone va dato prima della prima dose di antibiotico o insieme; secondo l'ESCMID si può iniziare fino a 4 ore dopo. Il beneficio è dimostrato soprattutto nella meningite pneumococcica. Se la meningite batterica viene esclusa, si sospende.</li>
+<li><b>Aggiungere ampicillina o amoxicillina 2 g ogni 4 h</b> per coprire la <i>Listeria</i> oltre i 50 anni o con fattori di rischio per <i>Listeria</i>, come immunodepressione, diabete, alcolismo o gravidanza.</li>
+<li><b>Aggiungere vancomicina o rifampicina</b> dove lo pneumococco resistente alle cefalosporine è frequente, o se il paziente viene da un'area simile.</li>
+<li><b>Sospetta encefalite erpetica:</b> aggiungere aciclovir 10 mg/kg ogni 8 h.</li>
+<li><b>Dopo neurochirurgia o con derivazione liquorale:</b> vancomicina più un beta-lattamico antipseudomonas, cioè meropenem 2 g ogni 8 h, cefepime 2 g ogni 8 h o ceftazidime 2 g ogni 8 h.</li>
+</ul></div>
+
+<div class="box">
+<b>Infezione necrotizzante dei tessuti molli (fascite)</b> <span class="brand">(IDSA 2014, WSES/SIS-E 2018)</span>
+<ul>
+<li><b>Chirurgo subito:</b> il trattamento principale è lo sbrigliamento urgente. L'imaging non deve ritardarlo. I segni d'allarme sono:
+ <ul>
+ <li>dolore sproporzionato rispetto all'aspetto della cute;</li>
+ <li>bolle, necrosi o crepitio;</li>
+ <li>shock.</li>
+ </ul></li>
+<li><b>Empirica:</b> vancomicina (o linezolid 600 mg ogni 12 h, o teicoplanina) più piperacillina-tazobactam 4,5 g ogni 6-8 h (o un carbapenemico) più <b>clindamicina 600-900 mg ogni 8 h</b>, che blocca la produzione di tossine di streptococco e clostridi.</li>
+<li><b>Streptococco di gruppo A accertato:</b> penicillina più clindamicina.</li>
+</ul></div>
+
+<div class="box">
+<b>Neutropenia febbrile ad alto rischio</b> <span class="brand">(IDSA 2010, ESMO 2016)</span>
+<ul>
+<li><b>Monoterapia</b> con un beta-lattamico antipseudomonas: cefepime 2 g ogni 8 h, piperacillina-tazobactam 4,5 g ogni 6 h o meropenem 1 g ogni 8 h. Il carbapenemico si usa se il paziente è instabile o a rischio di ESBL.</li>
+<li><b>Aggiungere vancomicina</b> se c'è almeno una di queste condizioni:
+ <ul>
+ <li>instabilità emodinamica;</li>
+ <li>sospetta infezione del catetere;</li>
+ <li>infezione di cute o tessuti molli;</li>
+ <li>polmonite;</li>
+ <li>colonizzazione nota da MRSA.</li>
+ </ul>
+ Se le colture non confermano un germe gram-positivo resistente, la vancomicina si sospende.</li>
+<li><b>Febbre che persiste dopo 4-7 giorni</b> senza causa: valutare un antifungino.</li>
+</ul></div>
+
+<div class="box">
+<b>Infezione da catetere venoso centrale</b> <span class="brand">(IDSA 2009)</span>
+<ul>
+<li><b>Vancomicina</b> empirica dove MRSA è frequente. Il linezolid non va usato come empirico.</li>
+<li><b>Copertura dei gram-negativi</b> secondo l'antibiogramma locale e la gravità, per esempio con cefepime, un carbapenemico o piperacillina-tazobactam. Si usano due farmaci se il paziente è neutropenico, settico grave o colonizzato da germi multiresistenti.</li>
+<li><b>Echinocandina</b> se il paziente è settico e ha almeno uno di questi fattori:
+ <ul>
+ <li>nutrizione parenterale;</li>
+ <li>antibiotici ad ampio spettro prolungati;</li>
+ <li>neoplasia ematologica o trapianto;</li>
+ <li>catetere femorale;</li>
+ <li>colonizzazione da <i>Candida</i> in più sedi.</li>
+ </ul></li>
+<li><b>Catetere:</b> nella sepsi va tolto, dopo aver posizionato un altro accesso.</li>
+</ul></div>
+
+<div class="box">
+<b>Shock settico senza focolaio evidente</b>
+<ul>
+<li>Le linee guida non danno uno schema unico, che dipende dal protocollo locale. Si sceglie un beta-lattamico ad ampio spettro attivo su <i>Pseudomonas</i>.</li>
+<li>Si aggiungono, in base ai fattori di rischio del paziente:
+ <ul>
+ <li>la copertura per MRSA (antibiotici EV recenti, colonizzazione nota, dialisi, cateteri);</li>
+ <li>quella per ESBL o KPC (colonizzazione, ricoveri recenti, provenienza da strutture);</li>
+ <li>quella per gli anaerobi.</li>
+ </ul></li>
+<li>Il focolaio va cercato attivamente: torace, urine, addome con ecografia o TC, cute, cateteri, liquor, endocardio.</li>
+</ul></div>
+
+<p><b>Note sui farmaci</b></p>
+<ul>
+<li><b>Vancomicina</b> (ASHP/IDSA 2020):
+ <ul>
+ <li>nel paziente critico, carico di 20-35 mg/kg di peso reale, senza superare 3 g (20-25 mg/kg nell'obeso);</li>
+ <li>poi 15-20 mg/kg ogni 8-12 h;</li>
+ <li>la dose si guida con l'AUC, con obiettivo 400-600 mg·h/L, chiedendo alla farmacia o all'infettivologo.</li>
+ </ul></li>
+<li><b>Aminoglicosidi:</b> dose unica giornaliera, per pochi giorni, con livelli. Nefro- e ototossici: cautela con insufficienza renale e con altri nefrotossici.</li>
+<li><b>Linezolid:</b> emocromo ogni settimana, perché causa mielosoppressione, soprattutto oltre 2 settimane di terapia. Rischio di sindrome serotoninergica con SSRI, SNRI e IMAO.</li>
+<li><b>Carbapenemi e valproato:</b> i carbapenemi abbattono i livelli di valproato in 24-48 ore, e l'aumento della dose non compensa. Nel paziente con epilessia in valproato si sceglie un altro antibiotico o un altro antiepilettico (vedi <a href="antiepilettici.html">Antiepilettici</a>).</li>
+<li><b>Cefepime:</b> causa encefalopatia e stato epilettico non convulsivo, soprattutto con insufficienza renale e dose non ridotta. Nel paziente confuso in cefepime va fatto un EEG (vedi <a href="stato_epilettico.html#salisburgo">criteri di Salisburgo</a>).</li>
 </ul>
 </section>
 
@@ -559,7 +769,7 @@ tr.sel td{background:var(--accbg);font-weight:600}
 <b>Embolia polmonare e TEV:</b> Konstantinides SV et al., 2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism, Eur Heart J 2020 • Creager MA et al., 2026 AHA/ACC/ACCP/ACEP/CHEST/SCAI/SHM/SIR/SVM/SVN Guideline for acute pulmonary embolism, Circulation e J Am Coll Cardiol 2026 • Righini M et al., ADJUST-PE, JAMA 2014 • AHA/ASA, Guideline for the early management of acute ischemic stroke 2026 • Dennis M et al., ESO guidelines for prophylaxis of VTE in immobile patients with acute ischaemic stroke, Eur Stroke J 2016 • Greenberg SM et al., 2022 AHA/ASA Guideline for spontaneous intracerebral hemorrhage, Stroke 2022 • CLOTS 3, Lancet 2013.<br>
 <b>Edema polmonare:</b> McDonagh TA et al., 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure, Eur Heart J 2021 (e focused update 2023).<br>
 <b>Infezioni:</b> Meisel A et al., ESO guideline on stroke-associated pneumonia, Eur Stroke J 2026 • Kishore AK et al., PISCES consensus on antibiotic treatment of stroke-associated pneumonia, Eur Stroke J 2019 • Westendorp WF et al., PASS, Lancet 2015 • Kalra L et al., STROKE-INF, Lancet 2015 • Dziewas R et al., ESO/ESSD guideline on post-stroke dysphagia, Eur Stroke J 2021 • Metlay JP et al., ATS/IDSA guideline on community-acquired pneumonia, Am J Respir Crit Care Med 2019 • Hooton TM et al., IDSA guidelines on catheter-associated urinary tract infection, Clin Infect Dis 2010.<br>
-<b>Sepsi:</b> Singer M et al., The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3), JAMA 2016 • Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026, Intensive Care Med 2026 e Crit Care Med 2026 • Evans L et al., Surviving Sepsis Campaign 2021, Crit Care Med 2021 (rimozione degli accessi vascolari, soglia trasfusionale) • Royal College of Physicians, National Early Warning Score (NEWS) 2, 2017 • spunto: sito "Ictus cerebrale ischemico" (ictus5.wordpress.com).<br>
+<b>Sepsi:</b> Singer M et al., The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3), JAMA 2016 • Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026, Intensive Care Med 2026 e Crit Care Med 2026 • Evans L et al., Surviving Sepsis Campaign 2021, Crit Care Med 2021 (rimozione degli accessi vascolari, soglia trasfusionale) • Royal College of Physicians, National Early Warning Score (NEWS) 2, 2017 • spunto: sito "Ictus cerebrale ischemico" (ictus5.wordpress.com).<br><b>SOFA:</b> Vincent JL et al., The SOFA score to describe organ dysfunction/failure, Intensive Care Med 1996 (tabella in Singer M et al., Sepsis-3, JAMA 2016) • Ranzani OT, Singer M, Salluh JIF et al., Development and validation of the Sequential Organ Failure Assessment (SOFA)-2 score, JAMA 2025;334(23):2090-2103 • Moreno R et al., Rationale and methodological approach underlying the development of the SOFA-2 score, JAMA Netw Open 2025 • Lobo SM et al., Using the SOFA 2.0 score: a quick guide, Crit Care Sci 2025.<br><b>Antibiotici empirici:</b> Surviving Sepsis Campaign 2026 (copertura dei multiresistenti e degli anaerobi, antifungini, infusione prolungata dei beta-lattamici, profilassi TEV, gastroprotezione, nutrizione, ventilazione) • Istituto Superiore di Sanità, sorveglianza AR-ISS, dati 2024 (EpiCentro) • Metlay JP et al., ATS/IDSA guideline on community-acquired pneumonia, Am J Respir Crit Care Med 2019 • Martin-Loeches I et al., ERS/ESICM/ESCMID/ALAT guidelines for the management of severe community-acquired pneumonia, Intensive Care Med 2023 • ATS, Diagnosis and management of community-acquired pneumonia, Am J Respir Crit Care Med 2025 • Dequin PF et al., CAPE COD, N Engl J Med 2023 • Kalil AC et al., IDSA/ATS guidelines on hospital-acquired and ventilator-associated pneumonia, Clin Infect Dis 2016 • Sartelli M et al., Management of intra-abdominal infections: recommendations by the Italian council for the optimization of antimicrobial use, World J Emerg Surg 2024 • EAU Guidelines on Urological Infections 2026 (pocket) e 2025 (testo completo) • Paul M et al., ESCMID guidelines for the treatment of infections caused by multidrug-resistant Gram-negative bacilli, Clin Microbiol Infect 2022 • van de Beek D et al., ESCMID guideline: diagnosis and treatment of acute bacterial meningitis, Clin Microbiol Infect 2016 • Tunkel AR et al., IDSA guidelines for healthcare-associated ventriculitis and meningitis, Clin Infect Dis 2017 • Stevens DL et al., IDSA practice guidelines for skin and soft tissue infections, Clin Infect Dis 2014 • Sartelli M et al., WSES/SIS-E consensus conference on necrotizing soft-tissue infections, World J Emerg Surg 2018 • Freifeld AG et al., IDSA guideline on neutropenic patients with cancer, Clin Infect Dis 2011 • Klastersky J et al., ESMO guidelines on febrile neutropenia, Ann Oncol 2016 • Mermel LA et al., IDSA guidelines on intravascular catheter-related infection, Clin Infect Dis 2009 • Rybak MJ et al., ASHP/IDSA/PIDS/SIDP consensus on vancomycin monitoring, Am J Health Syst Pharm 2020 • MHRA, Carbapenems: concomitant use with valproic acid not recommended, Drug Safety Update 2010 • FDA Drug Safety Communication, Cefepime and risk of seizure in patients not receiving dosage adjustments for kidney impairment, 2012 • EMA, sospensione dei medicinali a base di ranitidina, 2020.<br>
 <b>Shock:</b> Cecconi M et al., Consensus on circulatory shock and hemodynamic monitoring, ESICM task force, Intensive Care Med 2014 • Monnet X et al., ESICM guidelines on circulatory shock and hemodynamic monitoring 2025, Intensive Care Med 2025;51:1971-2012 • Vincent JL, De Backer D, Circulatory shock, N Engl J Med 2013 • McDonagh TA et al., 2021 ESC Guidelines on heart failure (shock cardiogeno) • Resuscitation Council UK, Emergency treatment of anaphylaxis, 2021 • Kwon BK et al., AO Spine/Praxis guideline on hemodynamic management of acute spinal cord injury, Global Spine J 2024 • Zaeem Z et al., Autonomic involvement in Guillain-Barré syndrome: an update, Clin Auton Res 2019 • van Doorn PA et al., EAN/PNS guideline on Guillain-Barré syndrome, Eur J Neurol 2023.<br>
 <b>Warfarin:</b> Holbrook A et al., Evidence-based management of anticoagulant therapy, ACCP 9th ed., Chest 2012 • scheda tecnica Kcentra (4F-PCC).<br>
 <b>Epatite B:</b> EASL Clinical Practice Guidelines on the management of hepatitis B virus infection, J Hepatol 2025 • AGA guideline on HBV reactivation, Gastroenterology 2025.<br>
@@ -799,6 +1009,54 @@ function nutri(){
 $("nu-rf").addEventListener("change",nutri);
 
 steroidi();
+
+/* ---------- SOFA (Sepsis-3) e SOFA-2 ---------- */
+const SOFA={
+ "1":{
+  note:"SOFA originale (Vincent 1996, tabella di Sepsis-3). Catecolamine in µg/kg/min, date per almeno 1 ora. Il supporto respiratorio è richiesto per 3 e 4 punti.",
+  org:[
+   {id:"r",n:"Respiro (PaO2/FiO2, mmHg)",o:["≥ 400","< 400","< 300","< 200 con supporto respiratorio","< 100 con supporto respiratorio"]},
+   {id:"c",n:"Coagulazione (piastrine ×10³/µL)",o:["≥ 150","< 150","< 100","< 50","< 20"]},
+   {id:"l",n:"Fegato (bilirubina, mg/dL)",o:["< 1,2","1,2-1,9","2,0-5,9","6,0-11,9","> 12,0"]},
+   {id:"v",n:"Cardiovascolare",o:["PAM ≥ 70 mmHg","PAM < 70 mmHg","dopamina < 5 o dobutamina a qualsiasi dose","dopamina 5,1-15, oppure adrenalina ≤ 0,1, oppure noradrenalina ≤ 0,1","dopamina > 15, oppure adrenalina > 0,1, oppure noradrenalina > 0,1"]},
+   {id:"n",n:"Sistema nervoso (GCS)",o:["15","13-14","10-12","6-9","< 6"]},
+   {id:"k",n:"Rene (creatinina mg/dL o diuresi)",o:["< 1,2","1,2-1,9","2,0-3,4","3,5-4,9 oppure diuresi < 500 mL/die","> 5,0 oppure diuresi < 200 mL/die"]}
+  ]},
+ "2":{
+  note:"SOFA-2 (Ranzani, JAMA 2025). Sedato: si usa l'ultimo GCS prima della sedazione, e se non è noto vale 0. I punteggi 3 e 4 del respiro richiedono supporto avanzato (alti flussi, CPAP, NIV, ventilazione invasiva); senza supporto il massimo è 2. SpO2/FiO2 solo se manca l'emogas e la SpO2 è < 98%: le soglie sono > 300, ≤ 300, ≤ 250, ≤ 200 e ≤ 120. Noradrenalina come base, in infusione continua da almeno 1 ora. Con la sola dopamina: ≤ 20 µg/kg/min vale 2, > 20-40 vale 3, > 40 vale 4. Rene 4 anche senza dialisi se creatinina > 1,2 o diuresi < 0,3 mL/kg/h per più di 6 h, e insieme potassio ≥ 6,0 mmol/L o pH ≤ 7,20 con bicarbonati ≤ 12 mmol/L.",
+  org:[
+   {id:"n",n:"Cervello",o:["GCS 15","GCS 13-14, o farmaci per il delirium","GCS 9-12","GCS 6-8","GCS 3-5"]},
+   {id:"r",n:"Respiro (PaO2/FiO2, mmHg)",o:["> 300","≤ 300","≤ 225","≤ 150 con supporto respiratorio avanzato","≤ 75 con supporto avanzato, oppure ECMO"]},
+   {id:"v",n:"Cardiovascolare (noradrenalina + adrenalina, µg/kg/min)",o:["PAM ≥ 70 mmHg senza farmaci vasoattivi","PAM < 70 mmHg senza farmaci vasoattivi","somma ≤ 0,2, oppure un altro vasopressore o inotropo a qualsiasi dose","somma > 0,2-0,4, oppure ≤ 0,2 più un altro farmaco","somma > 0,4, oppure > 0,2-0,4 più un altro farmaco, oppure supporto meccanico"]},
+   {id:"l",n:"Fegato (bilirubina, mg/dL)",o:["≤ 1,2","> 1,2-3,0","> 3,0-6,0","> 6,0-12,0","> 12,0"]},
+   {id:"k",n:"Rene",o:["creatinina ≤ 1,2 mg/dL","creatinina > 1,2-2,0, oppure diuresi < 0,5 mL/kg/h per 6-12 h","creatinina > 2,0-3,5, oppure diuresi < 0,5 mL/kg/h per ≥ 12 h","creatinina > 3,5, oppure diuresi < 0,3 mL/kg/h per ≥ 24 h, oppure anuria per ≥ 12 h","dialisi in corso o criteri per iniziarla"]},
+   {id:"c",n:"Emostasi (piastrine ×10³/µL)",o:["> 150","≤ 150","≤ 100","≤ 80","≤ 50"]}
+  ]}
+};
+function sofaBuild(){
+ const v=SOFA[$("so-ver").value];
+ $("so-org").innerHTML=v.org.map(o=>'<div><label for="so-'+o.id+'">'+o.n+'</label><select id="so-'+o.id+'">'+o.o.map((t,i)=>'<option value="'+i+'">'+i+' · '+t+'</option>').join("")+'</select></div>').join("");
+ $("so-note").textContent=v.note;
+ v.org.forEach(o=>$("so-"+o.id).addEventListener("input",sofaCalc));
+ sofaCalc();
+}
+function sofaCalc(){
+ const ver=$("so-ver").value,v=SOFA[ver];
+ let t=0;const det=[];
+ v.org.forEach(o=>{const p=+$("so-"+o.id).value;t+=p;if(p>0)det.push(o.n.split(" (")[0]+": "+p)});
+ let b=num("so-b");if(b===null||b<0)b=0;
+ const d=t-b;
+ let o=R("info","Totale","SOFA"+(ver==="2"?"-2":"")+" = "+t+" su 24",det.length?det.join(" • "):"Nessuna disfunzione d'organo selezionata.");
+ if(d>=2){
+  o+=R("bad","Sepsi","Aumento di "+d+" punti rispetto al basale ("+b+")",(ver==="1"?"Con un'infezione sospetta o certa è sepsi secondo Sepsis-3. Nei dati di Sepsis-3 un SOFA ≥ 2 corrispondeva a un rischio di morte di circa il 10% tra i ricoverati con infezione sospetta.":"Con un'infezione è disfunzione d'organo di rilievo. Attenzione: la definizione Sepsis-3 è stata costruita sul SOFA originale, e il SOFA-2 non è ancora stato adottato nei criteri di sepsi."),["Antibiotico entro 1 ora se c'è shock o la sepsi è probabile.","Lattati, emocolture e controllo della fonte (vedi sopra)."]);
+ }else{
+  o+=R(d===1?"warn":"ok","Variazione","Aumento di "+Math.max(d,0)+(d===1?" punto":" punti")+" rispetto al basale ("+b+")","Sotto la soglia di 2 punti. Se il sospetto clinico resta, si rivaluta: il punteggio cambia nel tempo.");
+ }
+ $("o-so").innerHTML=o;
+}
+$("so-ver").addEventListener("input",sofaBuild);
+$("so-b").addEventListener("input",sofaCalc);
+sofaBuild();
 </script>
 </body>
 </html>
