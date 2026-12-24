@@ -196,6 +196,23 @@
             border-radius: 3px;
         }
         
+        .eeg-box {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-left: 4px solid #f39c12;
+            padding: 8px 10px;
+            font-size: clamp(10px, 3.2vw, 13px);
+            text-align: left;
+            line-height: 1.45;
+            margin-bottom: 8px;
+            border-radius: 6px;
+        }
+        .eeg-box h3 { font-size: clamp(11px, 3.6vw, 15px); margin: 2px 0 6px; color: #b35c00; }
+        .eeg-box h4 { font-size: clamp(10px, 3.3vw, 13px); margin: 10px 0 4px; }
+        .eeg-box ul, .eeg-box ol { margin: 4px 0; padding-left: 1.2em; }
+        .eeg-box li { margin: 3px 0; }
+        .eeg-box .nota { color: #666; font-size: 0.92em; }
+
         .references {
             font-size: clamp(8px, 2.5vw, 11px);
             color: #666;
@@ -415,14 +432,44 @@
         <div class="emergency-note" id="forme-particolari">
             FORME PARTICOLARI<br>
             <strong>SE di assenza e SE mioclonico nelle epilessie generalizzate idiopatiche:</strong> in genere cede a basse dosi di benzodiazepina EV; il valproato EV è utile per completare il trattamento e prevenire le recidive. <strong>Evitare fenitoina e carbamazepina</strong>, che possono peggiorare assenze e mioclonie fino a scatenare lo stato di male; da evitare anche vigabatrin e tiagabina. Raramente serve la terapia intensiva.<br>
-            <strong>SE non convulsivo nel paziente confuso o comatoso:</strong> la diagnosi è all'EEG. Nelle forme focali con coscienza conservata si evita l'anestesia precoce; il SE <em>subdolo</em> (coma con minime clonie dopo un SE convulsivo non controllato) è invece la fase tardiva di uno stato convulsivo e va trattato in terapia intensiva.<br>
+            <strong>SE non convulsivo nel paziente confuso o comatoso:</strong> la diagnosi è all'EEG (<a href="#salisburgo" style="color:white;text-decoration:underline">criteri di Salisburgo</a>). Nelle forme focali con coscienza conservata si evita l'anestesia precoce; il SE <em>subdolo</em> (coma con minime clonie dopo un SE convulsivo non controllato) è invece la fase tardiva di uno stato convulsivo e va trattato in terapia intensiva.<br>
             <strong>Mioclono dopo arresto cardiaco:</strong> lo stato mioclonico nelle prime 72 h è uno dei segni di prognosi sfavorevole, ma da solo non basta: la prognosi richiede almeno due predittori concordi (pupille e riflesso corneale a ≥72 h, EEG, SSEP, enolasi, RM/TC). Il mioclono con EEG reattivo e coscienza in ripresa può essere la sindrome di Lance-Adams, con prognosi diversa. Per le crisi ERC-ESICM suggerisce levetiracetam o valproato, insieme ai sedativi.
+        </div>
+
+
+        <div class="eeg-box" id="salisburgo">
+            <h3>Diagnosi EEG dello stato epilettico non convulsivo: criteri di Salisburgo</h3>
+            <p class="nota">Si applicano a pattern EEG continui per almeno 10 secondi, nel paziente con alterazione clinica (coscienza, comportamento, deficit) sospetta per uno stato non convulsivo.</p>
+            <h4>Paziente senza encefalopatia epilettica nota</h4>
+            <ol>
+                <li><strong>Scariche epilettiformi &gt; 2,5 Hz</strong> (più di 25 in 10 secondi) → stato non convulsivo. <em>Oppure:</em></li>
+                <li><strong>Scariche epilettiformi ≤ 2,5 Hz, oppure attività ritmica delta/theta &gt; 0,5 Hz</strong>, più almeno uno tra:
+                    <ul>
+                        <li><strong>a.</strong> miglioramento <strong>sia EEG sia clinico</strong> dopo un antiepilettico EV;</li>
+                        <li><strong>b.</strong> fenomeni clinici ictali subdoli durante il pattern (per esempio piccole clonie della bocca, delle palpebre o degli arti);</li>
+                        <li><strong>c.</strong> <strong>evoluzione spazio-temporale tipica</strong>: esordio crescente (aumento di voltaggio e cambio di frequenza), evoluzione del pattern (cambio di frequenza &gt; 1 Hz o di sede) o fine decrescente (di voltaggio o di frequenza).</li>
+                    </ul>
+                </li>
+            </ol>
+            <h4>Paziente con encefalopatia epilettica nota</h4>
+            <p>Oltre ai criteri sopra serve un <strong>aumento della prominenza o della frequenza</strong> rispetto al tracciato di base con un cambiamento clinico osservabile, oppure il miglioramento clinico ed EEG dopo un antiepilettico EV.</p>
+            <h4>Stato non convulsivo "possibile"</h4>
+            <p>Il pattern migliora all'EEG dopo il farmaco EV <strong>ma la clinica no</strong>, oppure <strong>fluttua senza una vera evoluzione</strong> (fluttuazione = almeno 3 cambiamenti in un minuto di frequenza, morfologia o sede, senza evoluzione). Va interpretato insieme alla clinica e spesso con un EEG prolungato.</p>
+            <h4>Quanto sono affidabili</h4>
+            <p>Nella validazione originale (Leitinger 2016) sensibilità 97,7% e specificità circa 90%. Nelle validazioni esterne la specificità è più bassa (77-89%) e il valore predittivo positivo modesto: soprattutto la categoria "possibile" produce falsi positivi, mentre un risultato negativo esclude bene lo stato non convulsivo (valore predittivo negativo 95-99%). Il disaccordo tra lettori riguarda soprattutto le encefalopatie epilettiche.</p>
+            <h4>Terminologia ACNS 2021 per l'EEG in terapia intensiva (costruita sugli stessi criteri)</h4>
+            <ul>
+                <li><strong>Crisi elettrografica:</strong> scariche epilettiformi &gt; 2,5 Hz per almeno 10 s, oppure qualsiasi pattern con evoluzione definita per almeno 10 s.</li>
+                <li><strong>Stato epilettico elettrografico:</strong> crisi elettrografica per almeno 10 minuti continui, oppure per almeno il 20% di qualsiasi ora di registrazione.</li>
+                <li><strong>Crisi elettroclinica:</strong> correlato clinico definito e sincrono al pattern (di qualsiasi durata), oppure miglioramento EEG e clinico con un antiepilettico parenterale. Lo stato elettroclinico richiede gli stessi tempi (10 minuti o 20% dell'ora; 5 minuti se convulsivo).</li>
+                <li><strong>Continuum ictale-interictale:</strong> scariche periodiche o punta-onda tra 1 e 2,5 Hz; oppure tra 0,5 e 1 Hz con modificatore "plus" o fluttuazione; oppure attività delta ritmica lateralizzata &gt; 1 Hz per almeno 10 s con "plus" o fluttuazione, senza i criteri di crisi. Se un pattern del continuum dura almeno 10 minuti (o oltre il 20% dell'ora) e migliora all'EEG con il farmaco ma non clinicamente, si parla di stato elettroclinico possibile.</li>
+            </ul>
         </div>
 
         <div class="references">
             <strong>Monitoraggio:</strong> SatO₂, PA, ECG, Glicemia; EEG se non recupera coscienza entro 30-60 min (sospetto SE non convulsivo)<br>
             <strong>Definizione ILAE 2015 (t1 = crisi da considerare SE / t2 = rischio di danno a lungo termine):</strong> Tonico-clonico t1 5 min / t2 30 min • Focale con alterazione di coscienza t1 10 min / t2 60 min • Assenze t1 10-15 min / t2 sconosciuto<br>
-            <strong>Fonti:</strong> Trinka et al., ILAE definizione e classificazione dello SE, Epilepsia 2015 • Glauser et al., AES guideline, Epilepsy Curr 2016 • Kapur et al., ESETT, NEJM 2019 • Rathore et al., Current concepts in the management of idiopathic generalized epilepsies (Ann Indian Acad Neurol 2022) • Holtkamp, Meierkord, Nonconvulsive status epilepticus (Ther Adv Neurol Disord 2011) • Nolan et al., ERC-ESICM guidelines 2021: post-resuscitation care (Intensive Care Med 2021) • Minicucci et al., LICE position paper, Epilepsy Behav 2020 • Silbergleit et al., RAMPART, NEJM 2012 • Revisione editoriale ottobre 2026
+            <strong>Fonti:</strong> Trinka et al., ILAE definizione e classificazione dello SE, Epilepsia 2015 • Glauser et al., AES guideline, Epilepsy Curr 2016 • Kapur et al., ESETT, NEJM 2019 • Rathore et al., Current concepts in the management of idiopathic generalized epilepsies (Ann Indian Acad Neurol 2022) • Holtkamp, Meierkord, Nonconvulsive status epilepticus (Ther Adv Neurol Disord 2011) • Nolan et al., ERC-ESICM guidelines 2021: post-resuscitation care (Intensive Care Med 2021) • Minicucci et al., LICE position paper, Epilepsy Behav 2020 • Silbergleit et al., RAMPART, NEJM 2012 • Beniczky S et al., Unified EEG terminology and criteria for nonconvulsive status epilepticus (Epilepsia 2013) • Leitinger M et al., Salzburg Consensus Criteria for NCSE: approach to clinical application (Epilepsy Behav 2015) • Leitinger M et al., Diagnostic accuracy of the Salzburg EEG criteria for NCSE (Lancet Neurol 2016) • Goselink RJM et al., External validation of the Salzburg criteria (Epilepsia Open 2019) • Ulvin LB et al., Sensitivity and specificity of the Salzburg EEG criteria for NCSE (Ann Clin Transl Neurol 2024) • Hirsch LJ et al., ACNS Standardized Critical Care EEG Terminology: 2021 version (J Clin Neurophysiol 2021) • Revisione editoriale dicembre 2026
         </div>
     </div>
     <div class="back-link">
