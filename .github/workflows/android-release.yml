@@ -65,6 +65,29 @@ jobs:
         working-directory: android
         run: ./version-from-tag.sh "${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
 
+      - name: Controlla che il versionCode cresca
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          CODE: ${{ steps.version.outputs.VERSION_CODE }}
+        # Android installa l'APK come aggiornamento solo se il versionCode e'
+        # piu' alto, e l'avviso nell'app compare solo in quel caso. Con tag
+        # come v2.08 seguito da v2.1 il numero tornerebbe indietro: qui ci si
+        # ferma prima di pubblicare.
+        run: |
+          max=0; maxtag=""
+          for t in $(gh release list --limit 100 --json tagName --jq '.[].tagName'); do
+            [ "$t" = "$TAG" ] && continue
+            c=$(android/version-from-tag.sh "$t" 2>/dev/null | sed -n 's/^VERSION_CODE=//p') || true
+            [ -n "$c" ] || continue
+            if [ "$c" -gt "$max" ]; then max=$c; maxtag=$t; fi
+          done
+          echo "versionCode di $TAG: $CODE; massimo tra le release precedenti: $max ($maxtag)"
+          if [ "$CODE" -le "$max" ]; then
+            echo "::error::Il tag $TAG da' versionCode $CODE, non superiore a $max di $maxtag: le app installate non vedrebbero l'aggiornamento. Usa un tag con numero piu' alto."
+            exit 1
+          fi
+
       - name: Ripristina il keystore dai secret
         env:
           KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
