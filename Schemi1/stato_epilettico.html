@@ -213,6 +213,12 @@
         .eeg-box li { margin: 3px 0; }
         .eeg-box .nota { color: #666; font-size: 0.92em; }
 
+        .tw-se { overflow-x: auto; margin: 6px 0; }
+        .tab-se { width: 100%; border-collapse: collapse; font-size: 0.95em; }
+        .tab-se th, .tab-se td { border: 1px solid #ddd; padding: 4px 5px; vertical-align: top; text-align: left; }
+        .tab-se th { background: #fff3e0; }
+        .tab-se td:first-child { white-space: nowrap; }
+
         .references {
             font-size: clamp(8px, 2.5vw, 11px);
             color: #666;
@@ -424,11 +430,71 @@
         
         <div class="emergency-note">
             SE REFRATTARIO = persiste dopo BDZ + 1 farmaco di 2ª linea a dose piena (in genere &gt;30-60 min): Terapia intensiva + intubazione + EEG continuo + anestetici EV<br>
-            Midazolam 0,2 mg/kg bolo → 0,1-2 mg/kg/h • Propofol 1-2 mg/kg → 2-10 mg/kg/h (max 48 h: rischio PRIS) • Ketamina 1-3 mg/kg → 1-10 mg/kg/h (non ipotensiva) • Tiopentale 2-5 mg/kg → 3-7 mg/kg/h<br>
-            Obiettivo: controllo delle crisi o burst-suppression EEG per 24-48 h, poi svezzamento graduale con AED di copertura<br>
+            Midazolam 0,2 mg/kg → 0,05-2 mg/kg/h • Propofol 1-2 mg/kg → 30-200 µg/kg/min (cautela &gt;80 µg/kg/min per &gt;48 h: PRIS) • Tiopentale 2-7 mg/kg → 0,5-5 mg/kg/h • Ketamina 1-2 mg/kg → 1-10 mg/kg/h, di solito in aggiunta (non ipotensiva)<br>
+            Obiettivo: stop delle crisi all'EEG (o burst suppression) per 24-48 h, poi svezzamento graduale con AED di copertura — <a href="#refrattario" style="color:white;text-decoration:underline">scelta, dosi e svezzamento</a><br>
             SE SUPER-REFRATTARIO = persiste o recidiva ≥24 h dall'inizio dell'anestesia: valutare encefalite autoimmune (NORSE/FIRES), immunoterapia, dieta chetogenica
         </div>
         
+
+        <div class="eeg-box" id="refrattario">
+            <h3>Stato refrattario: coma farmacologico, scelta del farmaco, dosi e svezzamento</h3>
+            <p class="nota">Nessuno studio randomizzato di qualità guida la scelta: quasi tutte le raccomandazioni sono opinione di esperti. Dosi dalla linea guida della Neurocritical Care Society (NCS 2012) e da UpToDate (2025), da adattare al protocollo della propria rianimazione.</p>
+
+            <h4>Quando iniziare</h4>
+            <ul>
+                <li>Stato refrattario = crisi che continuano dopo una benzodiazepina e un farmaco di seconda linea a dose piena. Per la NCS, se i boli falliscono si passa <strong>subito</strong> all'infusione continua, senza periodi di attesa, in terapia intensiva con intubazione ed <strong>EEG continuo</strong>.</li>
+                <li><strong>Stato convulsivo generalizzato</strong> (e stato subdolo): anestesia senza ritardi.</li>
+                <li><strong>Stato motorio focale e stato non convulsivo focale senza coma</strong>: approccio meno aggressivo, evitando se possibile sedazione profonda e intubazione; prova prima gli antiepilettici EV abituali. Nelle coorti gli anestetici si associano a più infezioni e mortalità (rischio di morte circa 2,9 volte; effetto maggiore negli stati focali con alterazione della coscienza), anche se in parte perché vengono usati nei casi più gravi.</li>
+                <li>Prima dell'induzione: linea arteriosa e accesso centrale, vasopressore pronto (tutti gli anestetici tranne la ketamina abbassano la pressione).</li>
+            </ul>
+
+            <h4>I farmaci</h4>
+            <div class="tw-se"><table class="tab-se">
+                <thead><tr><th>Farmaco</th><th>Carico</th><th>Infusione</th><th>Pro e contro</th></tr></thead>
+                <tbody>
+                <tr><td><strong>Midazolam</strong></td><td>0,2 mg/kg a 2 mg/min; ripeti ogni 5 min finché le crisi cessano (fino a 2 mg/kg in totale)</td><td>Parti da 0,1 mg/kg/h; range 0,05-2 mg/kg/h (fino a 3 in UpToDate). Crisi intercorrenti: bolo 0,1-0,2 mg/kg e +0,05-0,1 mg/kg/h ogni 3-4 h. Se non funziona entro 45-60 min: propofol o barbiturico</td><td>Meno ipotensione di propofol e barbiturici. Emivita 1-4 h che si allunga molto dopo giorni di infusione; tachifilassi; alla sospensione l'effetto cessa in fretta (crisi da sospensione); il metabolita attivo si accumula nell'insufficienza renale (risveglio lento); fenitoina e fenobarbital ne abbassano i livelli. Dosi più alte (fino a 2,9 mg/kg/h) hanno dato meno crisi alla sospensione e minore mortalità, con più ipotensione</td></tr>
+                <tr><td><strong>Propofol</strong></td><td>1-2 mg/kg in circa 5 min; ripeti 0,5-2 mg/kg finché le crisi cessano (fino a 10 mg/kg in totale)</td><td>Parti da 20 µg/kg/min (1,2 mg/kg/h), titola in 20-60 min; range 30-200 µg/kg/min (circa 2-12 mg/kg/h). Crisi intercorrenti: bolo 0,5-2 mg/kg ogni 3-5 min e +5-10 µg/kg/min ogni 5 min. Se non funziona entro circa 60 min: aggiungi o passa a midazolam o barbiturico</td><td>Azione e risveglio rapidi; utile nell'insufficienza renale. Ipotensione, mal tollerata nell'ipovolemico e nell'anziano: correggi prima la volemia. <strong>PRIS</strong> (acidosi lattica, rabdomiolisi, iperkaliemia, insufficienza renale, aritmie, scompenso): più frequente oltre 48 h e sopra 5 mg/kg/h (circa 80 µg/kg/min), rischio maggiore con catecolamine e steroidi; acidosi più probabile con acetazolamide, topiramato o zonisamide. Controlla emogas, lattati, CK, trigliceridi, amilasi, lipasi e potassio; trigliceridi &gt;400 mg/dL → altro farmaco. Apporta 1,1 kcal/mL</td></tr>
+                <tr><td><strong>Tiopentale</strong></td><td>2-7 mg/kg a ≤50 mg/min; poi boli di 1-2 mg/kg</td><td>0,5-5 mg/kg/h, aumenti di 0,5-1 mg/kg/h ogni 12 h</td><td>Il barbiturico usato in Europa (negli USA il pentobarbital: 5 mg/kg in 10 min, ripetibile, poi 1 mg/kg/h fino a 5). In una meta-analisi meno fallimenti precoci e crisi intercorrenti di midazolam e propofol, ma emivita 11-36 h con accumulo (risveglio in giorni), ipotensione marcata e depressione cardiaca, ileo, immunodepressione e polmonite (circa 30%), ipotermia. Dà un controllo più duraturo ma sedazione di giorni: di solito dopo midazolam e propofol</td></tr>
+                <tr><td><strong>Ketamina</strong></td><td>1-2 mg/kg (UpToDate: 2 mg/kg)</td><td>1-10 mg/kg/h (UpToDate: 1,5-10), titolata alla soppressione delle crisi; dose media nella casistica più ampia 2,2 mg/kg/h</td><td>Antagonista NMDA: agisce quando i recettori GABA sono ridotti nello stato prolungato. Non abbassa la pressione e riduce il fabbisogno di vasopressori; nessun aumento della pressione intracranica nei pazienti monitorati. Quasi sempre in aggiunta a un GABAergico. Cautela in coronaropatia e cardiomiopatia; ipersalivazione</td></tr>
+                </tbody>
+            </table></div>
+
+            <h4>Quale scegliere</h4>
+            <ul>
+                <li>UpToDate suggerisce di iniziare con il <strong>midazolam</strong>, per il profilo di sicurezza migliore ad alte dosi. Midazolam e propofol sono preferibili ai barbiturici perché permettono una sedazione più breve, importante in chi rischia la dipendenza dal ventilatore (cardiopatia o pneumopatia grave, fragilità, tumore); il rischio è svezzarli troppo in fretta.</li>
+                <li>Le linee guida indicano <strong>midazolam o propofol</strong> come prima scelta (tutte e 12 quelle che trattano lo stato refrattario), i <strong>barbiturici</strong> come alternativa o passo successivo (11 su 12), la ketamina in poche. In un registro europeo midazolam e propofol sono risultati ugualmente efficaci; una revisione sistematica del 2024 (66 studi) non ha trovato un farmaco migliore degli altri.</li>
+                <li><strong>Pressione instabile:</strong> midazolam, eventualmente con ketamina.</li>
+                <li><strong>Insufficienza renale:</strong> preferisci il propofol (il midazolam si accumula).</li>
+                <li><strong>Catecolamine o steroidi ad alte dosi, trigliceridi alti, pancreatite:</strong> evita il propofol ad alte dosi o prolungato.</li>
+                <li><strong>Se il primo non basta:</strong> sali di dose, poi aggiungi o passa all'altro GABAergico (midazolam + propofol); aggiungi la ketamina quando i GABAergici non bastano o la pressione non tollera altro; i barbiturici sono l'ultimo passo, per lo stato super-refrattario.</li>
+                <li>In generale scegli il farmaco che tu e la rianimazione conoscete meglio, considerando urgenza, farmaci già falliti, rischio di ipotensione e di ventilazione prolungata.</li>
+                <li><strong>Interazioni:</strong> induttori (fenitoina, fenobarbital) riducono midazolam e ketamina; il valproato aumenta i barbiturici; i barbiturici riducono la lamotrigina.</li>
+            </ul>
+
+            <h4>Obiettivo all'EEG e durata</h4>
+            <ul>
+                <li>L'<strong>EEG continuo</strong> guida la terapia, non i livelli dei farmaci. Per la NCS l'obiettivo è la <strong>cessazione delle crisi elettrografiche</strong> (classe I, livello B); la burst suppression o la soppressione completa sono un'alternativa (classe IIb, livello C).</li>
+                <li>Le linee guida non sono d'accordo tra soppressione delle crisi e burst suppression. Nella revisione del 2002 la soppressione del tracciato ha dato meno crisi intercorrenti (4% contro 53%) ma più ipotensione (76% contro 29%), con mortalità simile (48%). Più soppressione significa più sedazione e una degenza in terapia intensiva più lunga; UpToDate mira al controllo completo delle crisi, cliniche ed elettriche. Nella pratica comune: soppressione delle crisi con midazolam e ketamina; burst suppression con barbiturici e propofol ad alte dosi, o se le crisi persistono.</li>
+                <li><strong>Durata:</strong> di solito 24-48 h di controllo elettrografico prima dello svezzamento. Prolunga se persistono scariche rapide e ritmiche che suggeriscono crisi in corso, non per semplici scariche epilettiformi isolate.</li>
+            </ul>
+
+            <h4>Svezzamento</h4>
+            <ul>
+                <li>Prima di scalare, porta gli <strong>antiepilettici di mantenimento</strong> a livelli terapeutici; prima di sospendere un barbiturico, il fenobarbital riduce le crisi da sospensione.</li>
+                <li>Riduci <strong>gradualmente</strong> in 12-24 h, un farmaco alla volta, sotto EEG continuo (propofol: circa 5% all'ora; il pentobarbital, per l'emivita lunga, non richiede sempre lo scalaggio). Proseguire l'EEG almeno 24 h dopo la fine delle crisi e durante lo svezzamento, almeno 48 h nei pazienti in coma.</li>
+                <li>Se le crisi tornano all'EEG di solito annunciano la recidiva: riprendi la dose efficace o una più alta, per più tempo, e alza gli antiepilettici prima del tentativo successivo. Scariche isolate non richiedono più terapia; qualche crisi breve, focale e senza clinica può essere tollerata pur di svezzare.</li>
+                <li>Non sospendere il trattamento troppo presto nei giovani o quando non c'è una causa devastante: non esiste una durata oltre la quale sia sicuramente inutile, e ci sono guarigioni dopo settimane o mesi.</li>
+            </ul>
+
+            <h4>Stato super-refrattario (crisi che persistono o tornano ≥24 h dopo l'inizio dell'anestesia)</h4>
+            <ul>
+                <li><strong>Ricerca la causa</strong>: encefalite infettiva o autoimmune, NORSE/FIRES. Nel NORSE immunoterapia di prima linea entro 24-72 h: metilprednisolone 20-30 mg/kg/die (massimo 1 g) per 3-5 giorni, immunoglobuline 2 g/kg in 2-5 giorni o plasmaferesi; se non migliora, dieta chetogenica e seconda linea entro 7 giorni (rituximab se la causa è anticorpale, anakinra o tocilizumab nelle forme criptogeniche).</li>
+                <li>Antiepilettici aggiuntivi (casistiche): topiramato per sondino fino a 1600 mg/die (acidosi, attenzione con il propofol), clobazam 10-60 mg/die, perampanel (dose iniziale mediana 4 mg/die; risposta in circa un terzo), brivaracetam EV 50-300 mg di carico.</li>
+                <li>Altre opzioni, tutte con prove deboli: ketamina, combinazioni di anestetici, anestetici inalatori (isoflurano o desflurano: ipotensione e recidive allo svezzamento), dieta chetogenica, immunoterapia, elettroconvulsivoterapia, stimolazione vagale, chirurgia. L'ipotermia è proposta da alcune linee guida ma sconsigliata da quella tedesco-austriaca; in un trial randomizzato non ha dato beneficio nello stato convulsivo.</li>
+                <li>Prognosi: nelle casistiche, i trattamenti oltre 28 giorni hanno ottenuto più spesso la fine dello stato, ma con alto rischio di disabilità moderata-grave alla dimissione.</li>
+            </ul>
+        </div>
+
         <div class="emergency-note" id="forme-particolari">
             FORME PARTICOLARI<br>
             <strong>SE di assenza e SE mioclonico nelle epilessie generalizzate idiopatiche:</strong> in genere cede a basse dosi di benzodiazepina EV; il valproato EV è utile per completare il trattamento e prevenire le recidive. <strong>Evitare fenitoina e carbamazepina</strong>, che possono peggiorare assenze e mioclonie fino a scatenare lo stato di male; da evitare anche vigabatrin e tiagabina. Raramente serve la terapia intensiva.<br>
@@ -469,7 +535,7 @@
         <div class="references">
             <strong>Monitoraggio:</strong> SatO₂, PA, ECG, Glicemia; EEG se non recupera coscienza entro 30-60 min (sospetto SE non convulsivo)<br>
             <strong>Definizione ILAE 2015 (t1 = crisi da considerare SE / t2 = rischio di danno a lungo termine):</strong> Tonico-clonico t1 5 min / t2 30 min • Focale con alterazione di coscienza t1 10 min / t2 60 min • Assenze t1 10-15 min / t2 sconosciuto<br>
-            <strong>Fonti:</strong> Trinka et al., ILAE definizione e classificazione dello SE, Epilepsia 2015 • Glauser et al., AES guideline, Epilepsy Curr 2016 • Kapur et al., ESETT, NEJM 2019 • Rathore et al., Current concepts in the management of idiopathic generalized epilepsies (Ann Indian Acad Neurol 2022) • Holtkamp, Meierkord, Nonconvulsive status epilepticus (Ther Adv Neurol Disord 2011) • Nolan et al., ERC-ESICM guidelines 2021: post-resuscitation care (Intensive Care Med 2021) • Minicucci et al., LICE position paper, Epilepsy Behav 2020 • Silbergleit et al., RAMPART, NEJM 2012 • Beniczky S et al., Unified EEG terminology and criteria for nonconvulsive status epilepticus (Epilepsia 2013) • Leitinger M et al., Salzburg Consensus Criteria for NCSE: approach to clinical application (Epilepsy Behav 2015) • Leitinger M et al., Diagnostic accuracy of the Salzburg EEG criteria for NCSE (Lancet Neurol 2016) • Goselink RJM et al., External validation of the Salzburg criteria (Epilepsia Open 2019) • Ulvin LB et al., Sensitivity and specificity of the Salzburg EEG criteria for NCSE (Ann Clin Transl Neurol 2024) • Hirsch LJ et al., ACNS Standardized Critical Care EEG Terminology: 2021 version (J Clin Neurophysiol 2021) • Revisione editoriale dicembre 2026
+            <strong>Fonti:</strong> Trinka et al., ILAE definizione e classificazione dello SE, Epilepsia 2015 • Glauser et al., AES guideline, Epilepsy Curr 2016 • Kapur et al., ESETT, NEJM 2019 • Rathore et al., Current concepts in the management of idiopathic generalized epilepsies (Ann Indian Acad Neurol 2022) • Holtkamp, Meierkord, Nonconvulsive status epilepticus (Ther Adv Neurol Disord 2011) • Nolan et al., ERC-ESICM guidelines 2021: post-resuscitation care (Intensive Care Med 2021) • Minicucci et al., LICE position paper, Epilepsy Behav 2020 • Silbergleit et al., RAMPART, NEJM 2012 • Beniczky S et al., Unified EEG terminology and criteria for nonconvulsive status epilepticus (Epilepsia 2013) • Leitinger M et al., Salzburg Consensus Criteria for NCSE: approach to clinical application (Epilepsy Behav 2015) • Leitinger M et al., Diagnostic accuracy of the Salzburg EEG criteria for NCSE (Lancet Neurol 2016) • Goselink RJM et al., External validation of the Salzburg criteria (Epilepsia Open 2019) • Ulvin LB et al., Sensitivity and specificity of the Salzburg EEG criteria for NCSE (Ann Clin Transl Neurol 2024) • Hirsch LJ et al., ACNS Standardized Critical Care EEG Terminology: 2021 version (J Clin Neurophysiol 2021) • Brophy GM et al., Guidelines for the evaluation and management of status epilepticus, Neurocritical Care Society (Neurocrit Care 2012) • Vignatelli L et al., Clinical practice guidelines on the management of status epilepticus in adults: a systematic review (Epilepsia 2024) • Au YK et al., Treatment of refractory status epilepticus with continuous intravenous anesthetic drugs: a systematic review (JAMA Neurol 2024) • Reznik ME, Berger K, Claassen J, Comparison of intravenous anesthetic agents for the treatment of RSE (J Clin Med 2016) • Fernandez A et al., High-dose midazolam infusion for RSE (Neurology 2014) • Alkhachroum A et al., Ketamine to treat super-refractory status epilepticus (Neurology 2020) • Sutter R et al., Anesthetic drugs in status epilepticus: risk or rescue? (Neurology 2014) • Marchi NA et al., Status epilepticus: impact of therapeutic coma on outcome (Crit Care Med 2015) • Wickstrom R et al., International consensus recommendations for NORSE/FIRES (Epilepsia 2022) • SENSE-II/AROUSE, registro EAN dello stato refrattario • Drislane FW, Refractory status epilepticus in adults (UpToDate, aggiornato settembre 2025) • Revisione editoriale dicembre 2026
         </div>
     </div>
     <div class="back-link">
