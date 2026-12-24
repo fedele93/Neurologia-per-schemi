@@ -16,9 +16,11 @@ if [[ ! "$tag" =~ ^v([0-9]+)\.([0-9]+)(\.([0-9]+))?(-.*)?$ ]]; then
     echo "Tag non valido: '$tag' (atteso vMAJOR.MINOR[.PATCH][-suffisso], es. v1.4.2)" >&2
     exit 1
 fi
-major="${BASH_REMATCH[1]}"
-minor="${BASH_REMATCH[2]}"
-patch="${BASH_REMATCH[4]:-0}"
+# 10# forza la base 10: senza, bash legge "08" e "09" come numeri ottali
+# non validi e lo script si ferma (tag v2.08 non compilato).
+major=$(( 10#${BASH_REMATCH[1]} ))
+minor=$(( 10#${BASH_REMATCH[2]} ))
+patch=$(( 10#${BASH_REMATCH[4]:-0} ))
 
 if (( minor > 99 || patch > 99 )); then
     echo "MINOR e PATCH devono essere <= 99 (tag: $tag)" >&2
