@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trauma cranico: quando fare la TC e quando ripeterla</title>
+<meta name="description" content="Trauma cranico nell'adulto: criteri NICE e Canadian CT Head Rule per la prima TC, paziente anticoagulato, TC di controllo (BIG, progressione emorragica), osservazione, neurochirurgo, acido tranexamico, profilassi delle crisi e dimissione.">
+<meta name="theme-color" content="#1B365D">
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5f8,#11131a);--card:light-dark(#fff,#1a1d27);--ink:light-dark(#1a1c22,#e8e9ef);
+--mute:light-dark(#5b6070,#a2a7b8);--line:light-dark(#dcdfe8,#2e3242);--acc:light-dark(#1b365d,#9db9e8);
+--accbg:light-dark(#e8eef8,#1f2a40);--warn:light-dark(#9a3412,#fdba74);--warnbg:light-dark(#fff4e8,#33241a);
+--bad:light-dark(#991b1b,#fca5a5);--badbg:light-dark(#fee2e2,#3b1a1a);
+--ok:light-dark(#166534,#86efac);--okbg:light-dark(#dcfce7,#14351f);--head:light-dark(#eef0f5,#222636)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 48px}
+header.top{padding:22px 0 6px}
+.home{font-size:.9rem;color:var(--acc);text-decoration:none}
+h1{font-size:1.7rem;line-height:1.2;margin:6px 0 6px;color:var(--acc);letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 12px;font-size:.95rem}
+.avviso{background:var(--warnbg);color:var(--warn);border-left:4px solid var(--warn);padding:10px 12px;border-radius:6px;font-size:.92rem;margin:0 0 6px}
+nav.indice{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+nav.indice a{font-size:.85rem;text-decoration:none;padding:6px 10px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--acc)}
+section{margin-top:28px;scroll-margin-top:12px}
+h2{font-size:1.25rem;margin:0 0 10px;color:var(--acc);border-bottom:2px solid var(--line);padding-bottom:6px}
+h3{font-size:1.02rem;margin:16px 0 6px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-left:1.25em}
+li{margin:5px 0}
+a{color:var(--acc)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:8px 0}
+.checks{display:grid;grid-template-columns:1fr;gap:4px;margin-top:6px}
+.checks label{display:flex;align-items:flex-start;gap:10px;font-size:.95rem;color:var(--ink);margin:0;min-height:36px;padding:4px 0}
+.checks input{width:20px;height:20px;margin:2px 0 0;flex:0 0 auto}
+.gtitle{font-size:.85rem;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.03em;margin:12px 0 2px}
+.hint{font-size:.82rem;color:var(--mute);margin-top:6px}
+.out{margin-top:12px;display:grid;gap:8px}
+.r{border-radius:9px;padding:10px 12px;border-left:4px solid var(--line);background:var(--head)}
+.r b{font-size:1.05rem}
+.r.ok{background:var(--okbg);border-color:var(--ok)}
+.r.warn{background:var(--warnbg);border-color:var(--warn)}
+.r.bad{background:var(--badbg);border-color:var(--bad)}
+.r.info{background:var(--accbg);border-color:var(--acc)}
+.r small{display:block;color:var(--mute);font-size:.88rem;margin-top:3px}
+.tw{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--head);font-weight:600}
+tr:last-child td{border-bottom:0}
+table.big{font-size:.8rem}table.big th,table.big td{padding:6px 5px}
+.fonti{font-size:.85rem;color:var(--mute)}
+.fonti li{margin:4px 0}
+button{font:inherit;font-size:.9rem;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--acc);min-height:40px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="home" href="../index.html">← Neurologia per schemi</a>
+<h1>Trauma cranico nell'adulto</h1>
+<p class="sub">Chi deve fare la TC e quanto in fretta, il paziente in terapia antitrombotica, quando ripetere la TC, osservazione, neurochirurgo e dimissione.</p>
+<p class="avviso">Vale per chi ha 16 anni o più. Sintesi di NICE NG232 (2023), ACEP (2023), Brain Injury Guidelines e ACS (2024). Sulla TC di controllo le linee guida non fissano un'ora precisa: dove indico tempi, riporto i dati degli studi. Se l'ospedale ha un protocollo concordato con la neurochirurgia di riferimento, prevale quello.</p>
+<nav class="indice" aria-label="Sezioni">
+<a href="#gravita">Gravità</a><a href="#prima-tc">Prima TC</a><a href="#cchr">Canadian CT Head Rule</a><a href="#antitrombotici">Anticoagulati</a><a href="#controllo">TC di controllo</a><a href="#big">BIG</a><a href="#osservazione">Osservazione</a><a href="#neurochirurgo">Neurochirurgo</a><a href="#terapia">Terapia</a><a href="#dimissione">Dimissione</a><a href="#fonti">Fonti</a>
+</nav>
+</header>
+
+<section id="gravita">
+<h2>1. Gravità e prima valutazione</h2>
+<div class="tw"><table>
+<tr><th>Trauma cranico</th><th>GCS</th><th>Cosa comporta</th></tr>
+<tr><td><b>Lieve</b></td><td>13–15</td><td>La maggior parte dei casi. La TC si decide con una regola clinica (sotto).</td></tr>
+<tr><td><b>Moderato</b></td><td>9–12</td><td>TC subito; per NICE un GCS ≤ 12 al primo esame è già un criterio per la TC entro 1 ora. Ricovero.</td></tr>
+<tr><td><b>Grave</b></td><td>3–8</td><td>Proteggere le vie aeree (intubazione), TC subito, neurochirurgo e terapia intensiva.</td></tr>
+</table></div>
+<ul>
+<li><b>Da chiedere sempre:</b> anticoagulanti o antiaggreganti (quale, dose, ora dell'ultima assunzione), perdita di coscienza, amnesia, vomito, crisi, alcol o sostanze, dinamica del trauma, demenza o deficit di base.</li>
+<li><b>Da esaminare:</b> GCS (scrivere le tre componenti, non solo il totale), pupille, deficit focali, segni di frattura della base (ematoma periorbitario a occhiali, ecchimosi retroauricolare di Battle, emotimpano, otoliquorrea o rinoliquorrea).</li>
+<li><b>Colonna cervicale:</b> va valutata insieme al cranio; per NICE, se c'è un fattore di rischio di lesione vertebrale, la TC cervicale si fa entro 1 ora.</li>
+<li>Un GCS basso in un paziente intossicato non va attribuito all'alcol finché la TC non è negativa.</li>
+</ul>
+</section>
+
+<section id="prima-tc">
+<h2>2. Quando fare la prima TC (NICE NG232)</h2>
+<div class="box">
+<p class="gtitle">Fattori di rischio: TC entro 1 ora</p>
+<div class="checks" id="g1">
+<label><input type="checkbox" value="GCS ≤ 12 al primo esame in PS"> GCS ≤ 12 al primo esame in pronto soccorso</label>
+<label><input type="checkbox" value="GCS &lt; 15 a 2 ore dal trauma"> GCS &lt; 15 a 2 ore dal trauma</label>
+<label><input type="checkbox" value="sospetta frattura aperta o affossata"> Sospetta frattura cranica aperta o affossata</label>
+<label><input type="checkbox" value="segni di frattura della base"> Segni di frattura della base cranica</label>
+<label><input type="checkbox" value="crisi post-traumatica"> Crisi epilettica dopo il trauma</label>
+<label><input type="checkbox" value="deficit neurologico focale"> Deficit neurologico focale</label>
+<label><input type="checkbox" value="più di un episodio di vomito"> Più di un episodio di vomito</label>
+</div>
+<p class="gtitle">Perdita di coscienza o amnesia</p>
+<div class="checks">
+<label><input type="checkbox" id="pdc"> C'è stata perdita di coscienza o amnesia dopo il trauma</label>
+</div>
+<p class="gtitle">Se c'è stata: TC entro 8 ore con uno di questi</p>
+<div class="checks" id="g2">
+<label><input type="checkbox" value="età ≥ 65 anni"> Età ≥ 65 anni</label>
+<label><input type="checkbox" value="disturbo della coagulazione o terapia antitrombotica"> Disturbo dell'emostasi (insufficienza epatica, emofilia) o anticoagulanti o antiaggreganti</label>
+<label><input type="checkbox" value="dinamica pericolosa"> Dinamica pericolosa: pedone o ciclista investito, sbalzato dal veicolo, caduta da più di 1 metro o da più di 5 gradini</label>
+<label><input type="checkbox" value="amnesia retrograda &gt; 30 minuti"> Amnesia retrograda di più di 30 minuti</label>
+</div>
+<p class="gtitle">Senza nessuno dei precedenti</p>
+<div class="checks">
+<label><input type="checkbox" id="at"> Anticoagulante (AVK, DOAC, eparina) o antiaggregante diverso dalla sola aspirina</label>
+</div>
+<p class="gtitle">Tempo dal trauma</p>
+<div class="checks">
+<label><input type="checkbox" id="tardi"> Arriva più di 8 ore dopo il trauma</label>
+</div>
+<div class="out" id="out-tc" aria-live="polite"></div>
+<p class="hint">Per gli adulti con fattori di rischio NICE chiede anche un referto scritto provvisorio entro 1 ora dalla TC. Lo strumento aiuta a ricordare i criteri; non sostituisce la valutazione clinica.</p>
+<button type="button" id="reset-tc">Azzera</button>
+</div>
+</section>
+
+<section id="cchr">
+<h2>3. Canadian CT Head Rule</h2>
+<p>È la regola raccomandata dall'ACEP (livello A) per decidere la TC nel trauma lieve. Si applica a chi ha GCS 13–15 e una perdita di coscienza testimoniata, un'amnesia certa o un disorientamento testimoniato. La TC serve se c'è anche uno solo di questi segni:</p>
+<div class="tw"><table>
+<tr><th>Rischio</th><th>Criteri</th></tr>
+<tr><td><b>Alto</b><br><small>lesione da operare</small></td><td>GCS &lt; 15 a 2 ore dal trauma · sospetta frattura aperta o affossata · segni di frattura della base · vomito per 2 o più volte · età ≥ 65 anni</td></tr>
+<tr><td><b>Medio</b><br><small>lesione alla TC</small></td><td>Amnesia per i fatti prima dell'impatto di 30 minuti o più · dinamica pericolosa (pedone investito, sbalzato dal veicolo, caduta da più di 90 cm o da 5 gradini)</td></tr>
+</table></div>
+<p><b>Non si applica</b> a chi prende anticoagulanti o ha una coagulopatia, a chi ha avuto una crisi, a chi ha meno di 16 anni e a chi ha una frattura aperta evidente. Per questi pazienti nessuna regola clinica esclude con sicurezza la necessità della TC (ACEP, livello C).</p>
+</section>
+
+<section id="antitrombotici">
+<h2>4. Paziente in terapia anticoagulante o antiaggregante</h2>
+<h3>La prima TC</h3>
+<ul>
+<li><b>Anticoagulanti</b> (AVK, DOAC, eparine) <b>e antiaggreganti diversi dalla sola aspirina</b>: considerare la TC anche senza altri criteri, entro 8 ore dal trauma (entro 1 ora se arrivano più tardi). La <b>sola aspirina</b> non è di per sé un'indicazione (NICE).</li>
+<li>Con perdita di coscienza o amnesia, la terapia antitrombotica rientra nei criteri per la TC entro 8 ore.</li>
+<li>Controllare INR (AVK), emocromo e funzione renale; segnare l'ora dell'ultima dose di DOAC.</li>
+</ul>
+<h3>TC iniziale negativa: serve una seconda TC?</h3>
+<p>Il rischio è l'emorragia tardiva, cioè assente alla prima TC e comparsa dopo. Dalla letteratura:</p>
+<ul>
+<li><b>AVK:</b> emorragia alla TC delle 24 ore nello 0,6% dei casi; intervento neurochirurgico o morte nello 0,13% (meta-analisi di Chauny, 2016).</li>
+<li><b>DOAC:</b> emorragia tardiva nel 2,4% circa, come con il warfarin; nell'86% dei casi senza conseguenze cliniche; morte nello 0,16% (meta-analisi di Puzio, 2021).</li>
+<li><b>Dati italiani</b> (Turcato, 2022, 4 pronto soccorso): con DOAC, TC di controllo dopo 24 ore di osservazione positiva nell'1,5%; nessuno ha avuto bisogno del neurochirurgo né è morto entro 30 giorni. Erano più a rischio i pazienti con perdita di coscienza, amnesia o un altro fattore di rischio arrivati entro 8 ore dal trauma.</li>
+</ul>
+<p><b>Cosa dicono le linee guida:</b></p>
+<ul>
+<li><b>ACEP 2023 (livello B):</b> se la TC è negativa e l'esame neurologico è normale, non ripetere la TC di routine e non ricoverare né osservare di routine, salvo altri motivi.</li>
+<li><b>NICE NG232:</b> nessuna TC di controllo di routine; si ripete se il paziente peggiora.</li>
+<li><b>Linee guida scandinave (SNC 2013):</b> TC e ricovero in osservazione per gli anticoagulati anche con TC negativa (raccomandazione debole); nessun consenso sulla TC di controllo.</li>
+<li>In molti pronto soccorso italiani si fanno ancora 24 ore di osservazione e una TC di controllo: è la pratica studiata da Turcato.</li>
+</ul>
+<div class="r info"><b>In pratica</b><small>Dopo una TC negativa la TC delle 24 ore non va fatta a tutti. Ha più senso nei pazienti a rischio maggiore:<br>
+• dinamica ad alta energia;<br>
+• qualsiasi peggioramento neurologico;<br>
+• INR sopra il range terapeutico;<br>
+• anticoagulante più antiaggregante;<br>
+• perdita di coscienza o amnesia;<br>
+• nessuno che possa sorvegliarlo a casa.<br>
+Chi va a casa deve avere un adulto con sé e le istruzioni scritte per tornare (Chauny 2016, Turcato 2022, ACEP 2023).</small></div>
+<h3>TC positiva</h3>
+<ul>
+<li>Correggere subito la coagulazione: dosi e farmaci nella pagina <a href="gestione_ictus_emorragico.html#reversal">Gestione ictus emorragico</a>. Per l'ACS il beneficio prevale se l'ultima dose di DOAC è stata presa entro 8–12 ore o se l'INR è ≥ 1,5.</li>
+<li>La trasfusione di piastrine per annullare l'effetto degli antiaggreganti non è raccomandata di routine; si valuta prima di un intervento neurochirurgico (ACS 2024).</li>
+<li>Il paziente in terapia antitrombotica con emorragia è sempre <b>BIG 3</b>: ricovero, TC di controllo e consulenza neurochirurgica.</li>
+</ul>
+</section>
+
+<section id="controllo">
+<h2>5. Quando ripetere la TC</h2>
+<div class="tw"><table>
+<tr><th>Situazione</th><th>TC di controllo</th></tr>
+<tr><td>Qualsiasi peggioramento (vedi <a href="#osservazione">criteri</a>)</td><td><b>Subito</b>, in qualsiasi categoria</td></tr>
+<tr><td>Prima TC normale, nessun antitrombotico, GCS tornato a 15</td><td>No: si dimette con i criteri di <a href="#dimissione">dimissione</a></td></tr>
+<tr><td>Prima TC normale, ma GCS ancora &lt; 15 dopo 24 ore di osservazione</td><td>Considerare una nuova TC o la RM, parlandone con il radiologo (NICE)</td></tr>
+<tr><td>Prima TC normale, in terapia antitrombotica</td><td>Non di routine; vedi la <a href="#antitrombotici">sezione 4</a></td></tr>
+<tr><td>Lesione minima con esame normale (BIG 1)</td><td>No: 6 ore di osservazione in PS</td></tr>
+<tr><td>Lesione intermedia con esame normale (BIG 2)</td><td>Non di routine: ricovero in osservazione</td></tr>
+<tr><td>BIG 3: esame anormale, terapia antitrombotica, emorragie più grandi o multiple, emorragia ventricolare, frattura scomposta</td><td>Sì, con consulenza neurochirurgica</td></tr>
+<tr><td>Trauma moderato o grave con emorragia non operata</td><td>Sì, programmata anche se il paziente è stabile; prima se la prima TC è stata molto precoce (sotto)</td></tr>
+<tr><td>Prima di iniziare la profilassi della trombosi venosa con eparina</td><td>Sì, entro 24 ore dalla prima TC, salvo emorragie minime (ACS 2024)</td></tr>
+</table></div>
+<h3>Perché conta l'ora della prima TC</h3>
+<ul>
+<li>Le emorragie traumatiche crescono soprattutto nelle prime ore. Nello studio di Oertel (2002) la progressione c'era nel 42% dei pazienti e nel 49% di quelli che avevano fatto la prima TC entro 2 ore. La seconda TC era stata fatta in media 7 ore dopo la prima.</li>
+<li>Nello stesso studio la progressione era più frequente nelle <b>contusioni</b> (51%) che negli ematomi epidurali (22%), nell'emorragia subaracnoidea (17%) e negli ematomi subdurali (11%). Un quarto delle craniotomie è stato deciso dopo la seconda TC.</li>
+<li>Nel trauma moderato o grave il 33% degli ematomi smette di crescere entro 3 ore e il <b>94% entro 24 ore</b>; le contusioni crescono di più e più a lungo degli ematomi extra-assiali (Fletcher-Sandersjöö, 2023).</li>
+<li>Una revisione sistematica del 2026 (Taddei) suggerisce di programmare comunque una TC di controllo quando la prima è stata fatta entro 2–3 ore dal trauma, e di riservare la TC di routine ai traumi moderati e gravi.</li>
+</ul>
+<h3>Trauma lieve con emorragia: routine o al bisogno?</h3>
+<p>In una meta-analisi di 37 studi (17.857 pazienti) l'intervento neurochirurgico è stato necessario con la stessa frequenza con la TC di controllo programmata (2,8%) e con quella fatta solo al peggioramento (3,2%) (Taddei, 2025). Il peggioramento clinico era più probabile con:</p>
+<ul>
+<li>emorragia di più di 10 mL;</li>
+<li>più lesioni;</li>
+<li>contusione temporale.</li>
+</ul>
+<div class="r info"><b>In pratica</b><small>Le linee guida non indicano un'ora fissa. Dai dati:<br>
+• TC subito a ogni peggioramento;<br>
+• nel trauma moderato o grave, e in chi ha contusioni o prende antitrombotici, la TC di controllo si programma entro 24 ore, prima (a circa 6–8 ore) se la prima TC è stata fatta entro 2–3 ore dal trauma;<br>
+• nel trauma lieve con piccola emorragia ed esame stabile basta l'osservazione clinica (BIG 1–2).<br>
+L'intervallo di 6–8 ore riprende quello dello studio di Oertel: non è una raccomandazione di linea guida.</small></div>
+</section>
+
+<section id="big">
+<h2>6. Brain Injury Guidelines (BIG)</h2>
+<p>Classificano il trauma con emorragia alla TC per decidere ricovero, TC di controllo e neurochirurgo. Sono nate da uno studio retrospettivo (2014) e sono state validate in uno studio prospettico in 9 centri traumatologici (2022); la versione modificata (mBIG) è più prudente.</p>
+<div class="tw"><table class="big">
+<tr><th>Variabile</th><th>BIG 1</th><th>BIG 2</th><th>BIG 3</th></tr>
+<tr><td>Esame neurologico</td><td>Normale</td><td>Normale</td><td>Anormale</td></tr>
+<tr><td>Intossicazione</td><td>No</td><td>Sì o no</td><td>Sì o no</td></tr>
+<tr><td>Anticoagulanti o antiaggreganti</td><td>No</td><td>No</td><td>Sì</td></tr>
+<tr><td>Frattura cranica</td><td>No</td><td>Composta</td><td>Scomposta</td></tr>
+<tr><td>Ematoma subdurale</td><td>≤ 4 mm</td><td>5–7 mm</td><td>≥ 8 mm</td></tr>
+<tr><td>Ematoma epidurale</td><td>≤ 4 mm</td><td>5–7 mm</td><td>≥ 8 mm</td></tr>
+<tr><td>Emorragia intraparenchimale</td><td>≤ 4 mm, una sede</td><td>4–7 mm, 2 sedi</td><td>≥ 8 mm, più sedi</td></tr>
+<tr><td>Emorragia subaracnoidea</td><td>Minima</td><td>Localizzata</td><td>Diffusa</td></tr>
+<tr><td>Emorragia ventricolare</td><td>No</td><td>No</td><td>Sì</td></tr>
+<tr><th>Gestione</th><th>BIG 1</th><th>BIG 2</th><th>BIG 3</th></tr>
+<tr><td>Ricovero</td><td>No: 6 ore di osservazione</td><td>Sì</td><td>Sì</td></tr>
+<tr><td>TC di controllo</td><td>No</td><td>No</td><td>Sì</td></tr>
+<tr><td>Neurochirurgo</td><td>No</td><td>No</td><td>Sì</td></tr>
+</table></div>
+<p class="hint">Nello studio di validazione (2.033 pazienti) nessun BIG 1 è peggiorato clinicamente e l'1,3% è progredito alla TC senza cambiare gestione; il 2,4% dei BIG 2 sarebbe passato a BIG 3, ma nessun BIG 1 o 2 ha avuto bisogno di intervento. Tutti gli interventi neurochirurgici sono stati nei BIG 3. Le BIG nascono negli Stati Uniti per i centri traumatologici: in un ospedale senza neurochirurgia va concordato con il centro di riferimento chi trasferire e chi tenere.</p>
+</section>
+
+<section id="osservazione">
+<h2>7. Osservazione e segni di peggioramento</h2>
+<ul>
+<li><b>Frequenza (NICE):</b> con GCS &lt; 15, controllo ogni 30 minuti finché il GCS torna a 15. Con GCS 15: ogni 30 minuti per 2 ore, poi ogni ora per 4 ore, poi ogni 2 ore. Se peggiora dopo le prime 2 ore, si torna ai controlli ogni 30 minuti.</li>
+<li><b>Ogni controllo:</b> GCS nelle tre componenti, pupille, forza degli arti, frequenza respiratoria e cardiaca, pressione, temperatura, saturazione.</li>
+</ul>
+<p><b>Rivalutazione urgente</b> (e di solito TC subito) se compare uno di questi segni:</p>
+<ul>
+<li>agitazione o comportamento anomalo;</li>
+<li>calo di 1 punto del GCS che dura almeno 30 minuti (pesa di più la risposta motoria);</li>
+<li>calo di 3 o più punti nella risposta oculare o verbale, o di 2 o più in quella motoria;</li>
+<li>cefalea forte o in peggioramento, oppure vomito persistente;</li>
+<li>nuovi segni neurologici, come anisocoria o asimmetria della forza.</li>
+</ul>
+<p>Il peggioramento va confermato, dove possibile, da un secondo operatore; poi si avvisa il medico, che considera una TC immediata.</p>
+</section>
+
+<section id="neurochirurgo">
+<h2>8. Quando chiamare il neurochirurgo (NICE)</h2>
+<ul>
+<li>Nuova lesione chirurgicamente rilevante alla TC (cosa sia rilevante lo stabilisce il centro neurochirurgico di riferimento).</li>
+<li><b>Anche con TC negativa:</b>
+<ul>
+<li>coma che persiste (GCS ≤ 8) dopo la rianimazione;</li>
+<li>confusione che dura più di 4 ore;</li>
+<li>calo del GCS dopo il ricovero, soprattutto nella risposta motoria;</li>
+<li>segni focali che progrediscono;</li>
+<li>crisi senza recupero completo;</li>
+<li>lesione penetrante certa o sospetta;</li>
+<li>perdita di liquor.</li>
+</ul></li>
+</ul>
+</section>
+
+<section id="terapia">
+<h2>9. Altri provvedimenti</h2>
+<ul>
+<li><b>Acido tranexamico:</b> NICE suggerisce 2 g EV in bolo, il prima possibile ed entro 2 ore dal trauma, prima della TC, se il GCS è ≤ 12 e non si sospetta un sanguinamento extracranico attivo. Nello studio CRASH-3 lo schema era 1 g in 10 minuti più 1 g in 8 ore, entro 3 ore. È un uso fuori indicazione.</li>
+<li><b>Profilassi delle crisi (ACS 2024):</b> nel trauma grave con fattori di rischio, levetiracetam o fenitoina per 7 giorni, per prevenire le crisi precoci. Il valproato non è indicato: rispetto alla fenitoina ha mostrato una mortalità più alta. La profilassi non serve senza emorragia intracranica o con la sola emorragia subaracnoidea traumatica. Per le crisi in atto: pagina <a href="stato_epilettico.html">Stato epilettico</a>.</li>
+<li><b>Profilassi della trombosi venosa con eparina:</b> se l'emorragia è a basso rischio, può iniziare entro 24 ore quando la TC di controllo è stabile; se il rischio è moderato o alto, dopo 24–48 ore. Se l'emorragia è cresciuta, si aspetta che risulti stabile a una nuova TC (ACS 2024).</li>
+<li><b>Ripresa degli antitrombotici dopo un'emorragia (ACS 2024):</b> gli anticoagulanti entro 2 settimane nei pazienti ad alto rischio trombotico, dopo 7–8 settimane in quelli a basso rischio, comunque entro 90 giorni; prima se l'emorragia è piccola e stabile alla TC di controllo. Gli antiaggreganti già da 4 giorni dopo il trauma. La decisione va condivisa con il neurochirurgo.</li>
+<li><b>Pressione nel trauma grave</b> (Brain Trauma Foundation 2016): pressione sistolica ≥ 100 mmHg tra 50 e 69 anni, ≥ 110 mmHg tra 15 e 49 anni e oltre i 70. Evitare soluzioni ipotoniche, che peggiorano l'edema.</li>
+</ul>
+</section>
+
+<section id="dimissione">
+<h2>10. Dimissione e istruzioni</h2>
+<p><b>Si può dimettere (NICE)</b> chi:</p>
+<ul>
+<li>ha di nuovo GCS 15, o il suo livello abituale se aveva già un deficit cognitivo;</li>
+<li>non ha altri motivi per restare: intossicazione, altre lesioni, sospetto maltrattamento, perdita di liquor;</li>
+<li>ha chi lo sorvegli a casa: un adulto responsabile dovrebbe restare con lui per le prime 24 ore.</li>
+</ul>
+<p><b>Istruzioni scritte:</b> tornare subito in pronto soccorso se compaiono sonnolenza o confusione, cefalea in peggioramento, vomito ripetuto, crisi, debolezza o formicolii, disturbi della vista o della parola, perdita di liquido chiaro dal naso o dall'orecchio. Negli anziani in terapia antitrombotica un ematoma subdurale cronico può comparire settimane dopo, con cefalea, confusione o deficit lievi.</p>
+<p>Per chi prende anticoagulanti, l'ACEP suggerisce di valutare dopo la dimissione il rischio di cadute e il rapporto tra rischi e benefici della terapia.</p>
+</section>
+
+<section id="fonti">
+<h2>Fonti</h2>
+<ul class="fonti">
+<li>NICE NG232, Head injury: assessment and early management (maggio 2023).</li>
+<li>Valente JH et al., ACEP Clinical Policy: Critical Issues in the Management of Adult Patients Presenting to the ED With Mild Traumatic Brain Injury. Ann Emerg Med 2023;81:e63–e105. <a href="https://doi.org/10.1016/j.annemergmed.2023.01.014">DOI</a></li>
+<li>Stiell IG et al., The Canadian CT Head Rule for patients with minor head injury. Lancet 2001;357:1391–6.</li>
+<li>Undén J et al., Scandinavian guidelines for initial management of minimal, mild and moderate head injuries in adults. BMC Med 2013;11:50.</li>
+<li>American College of Surgeons, Best Practices Guidelines: The Management of Traumatic Brain Injury (2024).</li>
+<li>Joseph B et al., The BIG (brain injury guidelines) project. J Trauma Acute Care Surg 2014;76:965–9; Joseph B et al., Validating the Brain Injury Guidelines: AAST prospective multi-institutional trial. J Trauma Acute Care Surg 2022;93:157–65. <a href="https://doi.org/10.1097/TA.0000000000003554">DOI</a></li>
+<li>Chauny JM et al., Risk of Delayed Intracranial Hemorrhage in Anticoagulated Patients with Mild TBI: meta-analysis. J Emerg Med 2016;51:519–28. <a href="https://doi.org/10.1016/j.jemermed.2016.05.045">DOI</a></li>
+<li>Puzio TJ et al., Delayed Intracranial Hemorrhage after Blunt Head Trauma while on DOAC: meta-analysis. J Am Coll Surg 2021;232:1007–16. <a href="https://doi.org/10.1016/j.jamcollsurg.2021.02.016">DOI</a></li>
+<li>Turcato G et al., Risk of delayed intracranial haemorrhage after an initial negative CT in patients on DOACs with mild TBI. Am J Emerg Med 2022;53:185–9. <a href="https://doi.org/10.1016/j.ajem.2022.01.018">DOI</a></li>
+<li>Oertel M et al., Progressive hemorrhage after head trauma: predictors and consequences of the evolving injury. J Neurosurg 2002;96:109–16. <a href="https://doi.org/10.3171/jns.2002.96.1.0109">DOI</a></li>
+<li>Fletcher-Sandersjöö A et al., Time Course and Clinical Significance of Hematoma Expansion in Moderate-to-Severe TBI. Neurocrit Care 2023;38:60–70. <a href="https://doi.org/10.1007/s12028-022-01609-w">DOI</a></li>
+<li>Taddei G et al., Evidence-based indications for repeat head CT after mild TBI: meta-analysis. Neurosurg Rev 2025;48:397. <a href="https://doi.org/10.1007/s10143-025-03549-3">DOI</a></li>
+<li>Taddei G et al., Timing Is Everything: A Systematic Review of Optimal Repeat CT Protocols in TBI. J Neurotrauma 2026;43:196–208. <a href="https://doi.org/10.1177/08977151251401545">DOI</a></li>
+<li>CRASH-3 trial collaborators, Lancet 2019;394:1713–23.</li>
+<li>Carney N et al., Guidelines for the Management of Severe TBI, Fourth Edition (Brain Trauma Foundation). Neurosurgery 2017;80:6–15.</li>
+</ul>
+</section>
+</div>
+
+<script>
+(function(){
+  var box=document.getElementById('prima-tc');
+  var out=document.getElementById('out-tc');
+  function vals(id){return Array.prototype.slice.call(document.querySelectorAll('#'+id+' input:checked')).map(function(i){return i.value;});}
+  function r(cls,t,s){return '<div class="r '+cls+'"><b>'+t+'</b>'+(s?'<small>'+s+'</small>':'')+'</div>';}
+  function calc(){
+    var a=vals('g1'), b=vals('g2');
+    var pdc=document.getElementById('pdc').checked;
+    var at=document.getElementById('at').checked || (!pdc && document.querySelector('#g2 input[value^="disturbo"]').checked);
+    var tardi=document.getElementById('tardi').checked;
+    var h='';
+    if(a.length){
+      h=r('bad','TC entro 1 ora','Per: '+a.join(', ')+'. Referto scritto provvisorio entro 1 ora dalla TC.');
+    } else if(pdc && b.length){
+      h=tardi?r('bad','TC entro 1 ora','Arriva dopo più di 8 ore dal trauma, con perdita di coscienza o amnesia e: '+b.join(', ')+'.')
+             :r('warn','TC entro 8 ore dal trauma','Perdita di coscienza o amnesia con: '+b.join(', ')+'.');
+    } else if(at){
+      h=r('warn','Considerare la TC','Entro 8 ore dal trauma'+(tardi?', ma arriva più tardi: entro 1 ora':'')+'. Le regole cliniche non escludono la lesione in chi prende antitrombotici. La sola aspirina non è un\'indicazione.');
+    } else if(pdc && b.length===0){
+      h=r('ok','TC non necessaria secondo NICE','Perdita di coscienza o amnesia senza altri fattori di rischio. Controllare comunque che non prenda antitrombotici e osservare.');
+    } else {
+      h=r('ok','Nessun criterio NICE per la TC','Se non c\'è altro, dimissione con istruzioni scritte e un adulto che lo sorvegli.');
+    }
+    if(b.some(function(x){return x.indexOf('disturbo')!==0;}) && !pdc && !a.length){
+      h+=r('info','Nota','Età, dinamica e amnesia retrograda della lista «entro 8 ore» contano solo se c\'è stata perdita di coscienza o amnesia; la terapia antitrombotica conta anche senza.');
+    }
+    out.innerHTML=h;
+  }
+  box.addEventListener('change',calc);
+  document.getElementById('reset-tc').addEventListener('click',function(){
+    Array.prototype.forEach.call(box.querySelectorAll('input'),function(i){i.checked=false;});calc();
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
