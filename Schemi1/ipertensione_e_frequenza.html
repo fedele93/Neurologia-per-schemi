@@ -829,6 +829,81 @@
                 <div class="small-text">Tra parentesi un nome commerciale di riferimento; le dosi iniziali più basse valgono per anziani, IRC o insufficienza epatica.</div>
             </div>
 
+            <!-- COMBINAZIONI FISSE: COSA DARE SE MANCANO -->
+            <div class="section" id="combinazioni-fisse">
+                <div class="section-title blue">🔄 COMBINAZIONE FISSA NON DISPONIBILE: COSA DARE</div>
+                <div class="small-text">Il paziente prende una compressa con due o tre farmaci (es. Tenoretic) e in reparto non c'è né la combinazione né uno dei componenti.</div>
+                <div class="step-list">
+                    <div class="step"><span class="step-n">1</span><div><strong>Leggi i componenti e i mg</strong> sulla confezione o nella tabella qui sotto (i due numeri sono le dosi dei due farmaci).</div></div>
+                    <div class="step"><span class="step-n">2</span><div><strong>Decidi se serve oggi.</strong> Sospendi per qualche giorno <strong>diuretico e ACE-i/sartano</strong> se c'è ipotensione, vomito o diarrea, disidratazione, danno renale acuto, iponatriemia o iperkaliemia. Nell'ictus acuto segui i target della facciata, senza abbassare troppo la pressione.<br><span class="step-note">Il β-bloccante (e la clonidina) non si sospende di colpo: rischio di tachicardia di rimbalzo, angina, aritmie. Se PA o FC sono basse, riduci la dose invece di sospendere.</span></div></div>
+                    <div class="step"><span class="step-n">3</span><div><strong>Se un componente c'è da solo</strong>, dallo alla stessa dose.</div></div>
+                    <div class="step"><span class="step-n">4</span><div><strong>Se manca</strong>, usa un farmaco della <strong>stessa classe</strong> alla dose equivalente (tabelle sotto), arrotondando alla compressa disponibile; nell'anziano arrotonda per difetto. Poi ricontrolla PA, FC, creatinina e potassio.</div></div>
+                    <div class="step step-red"><span class="step-n">5</span><div><strong>Se manca tutta la classe</strong>, aggiungi un farmaco di un'altra classe solo se la PA resta sopra il target (di solito amlodipina 5 mg). Mai ACE-i + sartano. Se il paziente non deglutisce: farmaci EV della facciata; le compresse a rilascio prolungato (RP, Crono, GITS) non si frantumano.</div></div>
+                </div>
+
+                <div class="dosage">
+                    <strong>Esempio: Tenoretic</strong> (atenololo + clortalidone)<br>
+                    • <strong>100 mg + 25 mg</strong> → bisoprololo 10 mg (o metoprololo tartrato 100 mg ×2) + clortalidone 25 mg; se non c'è: indapamide RP 1,5 mg o idroclorotiazide 25 mg<br>
+                    • <strong>50 mg + 12,5 mg</strong> (Tenoretic mite) → bisoprololo 5 mg + clortalidone 12,5 mg; se non c'è: indapamide RP 1,5 mg o idroclorotiazide 25 mg<br>
+                    <span class="small-text">Il β-bloccante va sempre sostituito. Il diuretico si può sospendere per qualche giorno se il paziente è disidratato, ha il sodio basso o è in fase acuta di ictus; se la PA sale, aggiungi amlodipina 5 mg. Il clortalidone è circa 1,5–2 volte più potente dell'idroclorotiazide: 25 mg valgono almeno 50 mg di idroclorotiazide, che però a quella dose dà più iponatriemia e ipokaliemia, quindi meglio partire da 25 mg.</span>
+                </div>
+
+                <div class="small-text"><strong>Combinazioni frequenti in Italia</strong> (i generici hanno il nome dei principi attivi):</div>
+                <input type="search" id="cerca-combo" placeholder="Cerca un nome commerciale o un principio attivo" aria-label="Cerca combinazione" style="width:100%;padding:9px 10px;margin:6px 0;border:1px solid #bdbdbd;border-radius:6px;font-size:14px;">
+                <div class="table-container">
+                    <table class="drug-table" id="tab-combo">
+                        <tr><th>Nome</th><th>Componenti</th><th>Dosaggi (mg)</th></tr>
+                        <tr><td>Tenoretic</td><td>atenololo + clortalidone</td><td>50/12,5 (mite) · 100/25</td></tr>
+                        <tr><td>Lodoz</td><td>bisoprololo + idroclorotiazide</td><td>2,5/6,25 · 5/6,25 · 10/6,25</td></tr>
+                        <tr><td>Triatec HCT</td><td>ramipril + idroclorotiazide</td><td>2,5/12,5 · 5/25</td></tr>
+                        <tr><td>Preterax</td><td>perindopril arginina + indapamide</td><td>2,5/0,625 (verificare il dosaggio sulla confezione)</td></tr>
+                        <tr><td>Coverlam</td><td>perindopril arginina + amlodipina</td><td>5/5 · 5/10 · 10/5 · 10/10</td></tr>
+                        <tr><td>Zanipril</td><td>enalapril + lercanidipina</td><td>10/10 · 20/10 · 20/20</td></tr>
+                        <tr><td>Hizaar</td><td>losartan + idroclorotiazide</td><td>50/12,5 (generici anche 100/25)</td></tr>
+                        <tr><td>Cotareg</td><td>valsartan + idroclorotiazide</td><td>80/12,5 · 160/12,5 · 160/25 · 320/12,5 · 320/25</td></tr>
+                        <tr><td>CoAprovel</td><td>irbesartan + idroclorotiazide</td><td>150/12,5 · 300/12,5 · 300/25</td></tr>
+                        <tr><td>MicardisPlus</td><td>telmisartan + idroclorotiazide</td><td>40/12,5 · 80/12,5</td></tr>
+                        <tr><td>Exforge</td><td>amlodipina + valsartan</td><td>5/80 · 5/160 · 10/160</td></tr>
+                    </table>
+                </div>
+
+                <div class="small-text"><strong>Dosi equivalenti nella stessa classe</strong> (approssimative; ogni colonna è un livello di dose, la dose giornaliera totale va su una riga sola):</div>
+                <div class="table-container">
+                    <table class="drug-table">
+                        <tr class="class-row"><td colspan="4">β-bloccanti</td></tr>
+                        <tr><td>Atenololo</td><td>25</td><td>50</td><td>100</td></tr>
+                        <tr><td>Bisoprololo</td><td>2,5</td><td>5</td><td>10</td></tr>
+                        <tr><td>Metoprololo tartrato</td><td>25 ×2</td><td>50 ×2</td><td>100 ×2</td></tr>
+                        <tr><td>Metoprololo succinato RP</td><td>50</td><td>100</td><td>200</td></tr>
+                        <tr><td>Carvedilolo</td><td>6,25 ×2</td><td>12,5 ×2</td><td>25 ×2</td></tr>
+                        <tr><td>Propranololo</td><td>20 ×2</td><td>40 ×2</td><td>80 ×2</td></tr>
+                        <tr class="class-row"><td colspan="4">ACE-inibitori</td></tr>
+                        <tr><td>Ramipril</td><td>2,5</td><td>5</td><td>10</td></tr>
+                        <tr><td>Enalapril</td><td>5</td><td>10</td><td>20</td></tr>
+                        <tr><td>Lisinopril</td><td>10</td><td>20</td><td>40</td></tr>
+                        <tr><td>Perindopril arginina<br><span class="brand">(tert-butilamina: 4 e 8 mg)</span></td><td>5</td><td>10</td><td>10 (max)</td></tr>
+                        <tr class="class-row"><td colspan="4">Sartani</td></tr>
+                        <tr><td>Losartan</td><td>25</td><td>50</td><td>100</td></tr>
+                        <tr><td>Valsartan</td><td>40</td><td>80</td><td>160</td></tr>
+                        <tr><td>Candesartan</td><td>4</td><td>8</td><td>16</td></tr>
+                        <tr><td>Irbesartan</td><td>75</td><td>150</td><td>300</td></tr>
+                        <tr><td>Olmesartan</td><td>10</td><td>20</td><td>40</td></tr>
+                        <tr><td>Telmisartan</td><td>20</td><td>40</td><td>80</td></tr>
+                        <tr class="class-row"><td colspan="4">Diuretici tiazidici e tiazido-simili</td></tr>
+                        <tr><td>Idroclorotiazide</td><td>12,5</td><td>25</td><td>50</td></tr>
+                        <tr><td>Clortalidone</td><td>6,25</td><td>12,5</td><td>25</td></tr>
+                        <tr><td>Indapamide RP</td><td colspan="3">1,5 mg, dose unica (più potente dell'idroclorotiazide a dosi comparabili)</td></tr>
+                    </table>
+                </div>
+                <div class="small-text">
+                    <strong>Ca-antagonisti diidropiridinici:</strong> non ci sono equivalenze studiate; si passa dalla dose iniziale alla dose iniziale (amlodipina 5 mg ↔ lercanidipina 10 mg) e dalla massima alla massima (10 ↔ 20 mg).<br>
+                    <strong>Nebivololo:</strong> nessuna equivalenza affidabile; dose abituale 5 mg.<br>
+                    <strong>Atenololo</strong> si elimina con il rene: dose ridotta se clearance &lt;35 mL/min; il bisoprololo è un'alternativa più semplice.<br>
+                    <strong>Da ACE-i a sartano</strong> (o viceversa) la sostituzione è possibile, mai insieme; da ACE-i a sartano si può partire il giorno dopo.<br>
+                    Fonti delle equivalenze: UCSF Hospital Handbook (β-bloccanti, ACE-i), tabella di sostituzione Alberta Health Services 2019 (losartan, valsartan, candesartan), MedSask (dosi abituali di irbesartan, olmesartan, telmisartan), AAFP 2013 e Roush 2015 (diuretici), schede tecniche dei prodotti in tabella.
+                </div>
+            </div>
+
             <!-- DIURETICI PER eGFR -->
             <div class="section">
                 <div class="section-title purple">💧 DIURETICI per eGFR</div>
@@ -899,7 +974,7 @@
             <div class="section">
                 <div class="section-title slate">📚 FONTI</div>
                 <div class="small-text">
-                    Brugada et al., ESC Guidelines supraventricular tachycardia, EHJ 2020 (2019) • Van Gelder et al., ESC/EACTS Guidelines atrial fibrillation, EHJ 2024 • Soar et al., ERC Guidelines 2021: Adult advanced life support (bradicardia, anafilassi) e Van de Voorde et al., ERC 2021 Paediatric life support • Appelboam et al., REVERT, Lancet 2015 • McEvoy et al., ESC Guidelines elevated blood pressure and hypertension, EHJ 2024 • van den Born et al., ESC Council on Hypertension position document on hypertensive emergencies, EHJ-CVP 2019 • Greenberg et al., AHA/ASA guideline spontaneous ICH, Stroke 2022 • Powers et al., AHA/ASA acute ischemic stroke, Stroke 2019 • Sandset et al., ESO guideline on blood pressure in acute stroke, Eur Stroke J 2021 • Agarwal et al., CLICK, NEJM 2021 • Williams et al., PATHWAY-2, Lancet 2015 • PROGRESS Collaborative Group, Lancet 2001 • SPS3 Study Group, Lancet 2013 • Bath et al., ENOS, Lancet 2015 • Kleindorfer et al., AHA/ASA secondary stroke prevention, Stroke 2021 • Gibbons et al., consensus on neurogenic orthostatic hypotension and supine hypertension, J Neurol 2017 • EMA/PRAC, idroclorotiazide e carcinoma cutaneo non melanoma, 2018 • Schede tecniche AIFA dei farmaci citati • Revisione editoriale ottobre 2026; terapia orale rivista a dicembre 2026. I volumi di diluizione e le velocità in ml/h sono esempi pratici: verificare sempre la concentrazione del preparato in uso.
+                    Brugada et al., ESC Guidelines supraventricular tachycardia, EHJ 2020 (2019) • Van Gelder et al., ESC/EACTS Guidelines atrial fibrillation, EHJ 2024 • Soar et al., ERC Guidelines 2021: Adult advanced life support (bradicardia, anafilassi) e Van de Voorde et al., ERC 2021 Paediatric life support • Appelboam et al., REVERT, Lancet 2015 • McEvoy et al., ESC Guidelines elevated blood pressure and hypertension, EHJ 2024 • van den Born et al., ESC Council on Hypertension position document on hypertensive emergencies, EHJ-CVP 2019 • Greenberg et al., AHA/ASA guideline spontaneous ICH, Stroke 2022 • Powers et al., AHA/ASA acute ischemic stroke, Stroke 2019 • Sandset et al., ESO guideline on blood pressure in acute stroke, Eur Stroke J 2021 • Agarwal et al., CLICK, NEJM 2021 • Williams et al., PATHWAY-2, Lancet 2015 • PROGRESS Collaborative Group, Lancet 2001 • SPS3 Study Group, Lancet 2013 • Bath et al., ENOS, Lancet 2015 • Kleindorfer et al., AHA/ASA secondary stroke prevention, Stroke 2021 • Gibbons et al., consensus on neurogenic orthostatic hypotension and supine hypertension, J Neurol 2017 • EMA/PRAC, idroclorotiazide e carcinoma cutaneo non melanoma, 2018 • Schede tecniche AIFA dei farmaci citati • UCSF Hospital Handbook, tabelle di equivalenza di β-bloccanti e ACE-inibitori • Alberta Health Services, ACE-I/ARB conversion chart (2019) • MedSask, ARB comparison (2023) • Shaughnessy AF, POEM in Am Fam Physician 2013 (clortalidone vs idroclorotiazide) • Roush GC et al., Hypertension 2015 • Revisione editoriale ottobre 2026; terapia orale rivista a dicembre 2026; combinazioni fisse aggiunte il 26/12/2026. I volumi di diluizione e le velocità in ml/h sono esempi pratici: verificare sempre la concentrazione del preparato in uso.
                 </div>
             </div>
         </div>
@@ -987,6 +1062,17 @@
             });
         });
         
+        // Ricerca nella tabella delle combinazioni fisse
+        (function(){
+            const q=document.getElementById('cerca-combo'), t=document.getElementById('tab-combo');
+            if(!q||!t) return;
+            const n=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+            q.addEventListener('input',()=>{
+                const v=n(q.value.trim());
+                Array.from(t.rows).slice(1).forEach(r=>{r.style.display=!v||n(r.textContent).includes(v)?'':'none';});
+            });
+        })();
+
         // Service Worker per PWA (opzionale)
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
