@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vertigini e capogiro acuto in PS</title>
+<meta name="description" content="Capogiro e vertigine acuta in pronto soccorso secondo la linea guida GRACE-3 (SAEM 2023): sindromi vestibolari, HINTS-plus, andatura, TC e RM, neurite vestibolare, emicrania vestibolare, Ménière, VPPB con Dix-Hallpike ed Epley.">
+<meta name="theme-color" content="#1B365D">
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5f8,#11131a);--card:light-dark(#fff,#1a1d27);--ink:light-dark(#1a1c22,#e8e9ef);
+--mute:light-dark(#5b6070,#a2a7b8);--line:light-dark(#dcdfe8,#2e3242);--acc:light-dark(#1b365d,#9db9e8);
+--accbg:light-dark(#e8eef8,#1f2a40);--warn:light-dark(#9a3412,#fdba74);--warnbg:light-dark(#fff4e8,#33241a);
+--bad:light-dark(#991b1b,#fca5a5);--badbg:light-dark(#fee2e2,#3b1a1a);
+--ok:light-dark(#166534,#86efac);--okbg:light-dark(#dcfce7,#14351f);--head:light-dark(#eef0f5,#222636)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 48px}
+header.top{padding:22px 0 6px}
+.home{font-size:.9rem;color:var(--acc);text-decoration:none}
+h1{font-size:1.7rem;line-height:1.2;margin:6px 0 6px;color:var(--acc);letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 12px;font-size:.95rem}
+.avviso{background:var(--warnbg);color:var(--warn);border-left:4px solid var(--warn);padding:10px 12px;border-radius:6px;font-size:.92rem;margin:0 0 6px}
+nav.indice{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+nav.indice a{font-size:.85rem;text-decoration:none;padding:6px 10px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--acc)}
+section{margin-top:28px;scroll-margin-top:12px}
+h2{font-size:1.25rem;margin:0 0 10px;color:var(--acc);border-bottom:2px solid var(--line);padding-bottom:6px}
+h3{font-size:1.02rem;margin:16px 0 6px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-left:1.25em}
+li{margin:5px 0}
+a{color:var(--acc)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:8px 0}
+.checks{display:grid;grid-template-columns:1fr;gap:4px;margin-top:6px}
+.checks label{display:flex;align-items:flex-start;gap:10px;font-size:.95rem;color:var(--ink);margin:0;min-height:36px;padding:4px 0}
+.checks input{width:20px;height:20px;margin:2px 0 0;flex:0 0 auto}
+.gtitle{font-size:.85rem;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.03em;margin:12px 0 2px}
+.hint{font-size:.82rem;color:var(--mute);margin-top:6px}
+.out{margin-top:12px;display:grid;gap:8px}
+.r{border-radius:9px;padding:10px 12px;border-left:4px solid var(--line);background:var(--head)}
+.r b{font-size:1.05rem}
+.r.ok{background:var(--okbg);border-color:var(--ok)}
+.r.warn{background:var(--warnbg);border-color:var(--warn)}
+.r.bad{background:var(--badbg);border-color:var(--bad)}
+.r.info{background:var(--accbg);border-color:var(--acc)}
+.r small{display:block;color:var(--mute);font-size:.88rem;margin-top:3px}
+.tw{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--head);font-weight:600}
+tr:last-child td{border-bottom:0}
+table.big{font-size:.8rem}table.big th,table.big td{padding:6px 5px}
+.fonti{font-size:.85rem;color:var(--mute)}
+.fonti li{margin:4px 0}
+button{font:inherit;font-size:.9rem;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--acc);min-height:40px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="home" href="../index.html">← Neurologia per schemi</a>
+<h1>Vertigini e capogiro acuto in PS</h1>
+<p class="sub">Come distinguere una causa periferica da un ictus, quando fare la RM e come trattare neurite vestibolare e vertigine parossistica posizionale.</p>
+<p class="avviso">Basata sulla linea guida GRACE-3 della Society for Academic Emergency Medicine (2023), che riguarda adulti con capogiro iniziato da meno di 2 settimane, e sulle linee guida e i criteri diagnostici citati in fondo. HINTS e manovre sono affidabili solo se eseguiti da chi ci si è esercitato.</p>
+<nav class="indice" aria-label="Sezioni">
+<a href="#sindromi">Tre sindromi</a><a href="#avs">Continua (AVS)</a><a href="#hints">HINTS</a><a href="#imaging">TC e RM</a><a href="#neurite">Neurite</a><a href="#episodica">Episodica</a><a href="#bppv">Posizionale</a><a href="#farmaci">Farmaci</a><a href="#dimissione">Dimissione</a><a href="#fonti">Fonti</a>
+</nav>
+</header>
+
+<section id="sindromi">
+<h2>1. Prima domanda: come si presenta nel tempo</h2>
+<p>Conta più il <b>quando e cosa lo scatena</b> che il tipo di sensazione (girare, sbandare, testa leggera): la descrizione del paziente è poco affidabile.</p>
+<div class="tw"><table class="big">
+<tr><th>Sindrome</th><th>Come si presenta</th><th>Cause benigne</th><th>Da non perdere</th></tr>
+<tr><td><b>Vestibolare acuta (AVS)</b></td><td>Capogiro continuo da ore a giorni (oltre 24 h), con nausea, nistagmo, instabilità</td><td>Neurite vestibolare, labirintite</td><td>Ictus del circolo posteriore (cervelletto, tronco)</td></tr>
+<tr><td><b>Episodica spontanea (s-EVS)</b></td><td>Episodi senza un fattore scatenante, da minuti a ore</td><td>Emicrania vestibolare, malattia di Ménière</td><td>TIA vertebro-basilare, aritmie</td></tr>
+<tr><td><b>Episodica scatenata (t-EVS)</b></td><td>Episodi brevi provocati da un movimento della testa o dall'alzarsi</td><td>Vertigine parossistica posizionale (VPPB), ipotensione ortostatica</td><td>Vertigine posizionale centrale (lesione della fossa posteriore)</td></tr>
+</table></div>
+<ul>
+<li>Escludi sempre le cause generali: <b>ECG</b>, glicemia, pressione anche in ortostatismo, emoglobina se sospetti un sanguinamento.</li>
+<li>Una vertigine isolata può essere l'unico sintomo di un ictus: nella GRACE-3 il 9% degli ictus del circolo posteriore era preceduto nelle 48 ore da capogiro isolato, contro meno dell'1% di quelli del circolo anteriore.</li>
+</ul>
+</section>
+
+<section id="avs">
+<h2>2. Capogiro continuo (sindrome vestibolare acuta)</h2>
+<ul>
+<li><b>Con nistagmo spontaneo:</b> esame HINTS, più il <b>finger rub</b> per l'udito (HINTS-plus). Raccomandazione forte, certezza alta.</li>
+<li><b>Senza nistagmo:</b> valuta l'<b>andatura</b> (sotto). Un'instabilità grave con nistagmo assente non è una neurite.</li>
+<li>Il test di impulso cefalico vale solo nel paziente con capogiro in corso e nistagmo spontaneo: in chi non ha vertigini può essere fuorviante.</li>
+</ul>
+<h3>Andatura (senza nistagmo)</h3>
+<div class="tw"><table>
+<tr><th>Grado</th><th>Descrizione</th><th>Ictus nello studio di riferimento</th></tr>
+<tr><td>0</td><td>Normale</td><td>—</td></tr>
+<tr><td>1</td><td>Instabilità lieve o moderata, cammina da solo</td><td>7%</td></tr>
+<tr><td>2</td><td>Instabilità grave in piedi, non cammina senza appoggio</td><td>28%</td></tr>
+<tr><td>3</td><td>Cade da seduto o in piedi, non sta in piedi senza aiuto</td><td>100%</td></tr>
+</table></div>
+<p class="hint">Grado 2 o 3 insieme a un qualsiasi segno centrale dell'HINTS ha avuto sensibilità del 100% per una causa centrale. Grado 2–3 senza nistagmo: tratta come sospetto ictus e fai la RM.</p>
+</section>
+
+<section id="hints">
+<h2>3. HINTS-plus: periferico o centrale?</h2>
+<div class="box">
+<p class="gtitle">Head impulse (impulso cefalico)</p>
+<div class="checks"><label><input type="radio" name="hit" value="p"> <span>Saccade di correzione da un lato (anormale): <b>periferico</b></span></label>
+<label><input type="radio" name="hit" value="c"> <span>Normale da entrambi i lati, nonostante la vertigine: <b>centrale</b></span></label></div>
+<p class="gtitle">Nistagmo</p>
+<div class="checks"><label><input type="radio" name="nys" value="p"> <span>Orizzontale (con componente torsionale), batte sempre nella stessa direzione e aumenta guardando verso la fase rapida</span></label>
+<label><input type="radio" name="nys" value="c"> <span>Cambia direzione con lo sguardo, oppure verticale puro (soprattutto verso il basso) o torsionale puro</span></label></div>
+<p class="gtitle">Test of skew (copri e scopri)</p>
+<div class="checks"><label><input type="radio" name="skew" value="p"> <span>Nessuno spostamento verticale</span></label>
+<label><input type="radio" name="skew" value="c"> <span>Correzione verticale di un occhio (skew deviation)</span></label></div>
+<p class="gtitle">Finger rub (udito)</p>
+<div class="checks"><label><input type="radio" name="ear" value="p"> <span>Udito simmetrico, o asimmetria già nota</span></label>
+<label><input type="radio" name="ear" value="c"> <span>Ipoacusia nuova da un lato (conferma il paziente)</span></label></div>
+<div class="out" id="out-hints" aria-live="polite"></div>
+<button type="button" id="reset-hints">Azzera</button>
+<p class="hint">Finger rub: pulisci prima il condotto dal cerume, strofina le dita vicino a ciascun orecchio. Un'ipoacusia nuova in un paziente con AVS fa pensare a un infarto dell'arteria cerebellare anteroinferiore (AICA), che può dare un head impulse anormale e quindi un falso "periferico". Nelle meta-analisi della GRACE-3 l'HINTS ha sensibilità del 92,9% e specificità dell'83,4%; l'HINTS-plus 99,0% e 84,8%.</p>
+</div>
+</section>
+
+<section id="imaging">
+<h2>4. TC, RM e angiografia</h2>
+<ul>
+<li><b>TC senza contrasto: no</b> per cercare l'ictus nel capogiro (raccomandazione forte). La sensibilità per l'ictus è del 28,5%; per gli infarti della fossa posteriore tra il 10 e il 41%. Serve se sospetti un'emorragia (cefalea improvvisa, anticoagulanti, trauma) o se il paziente è candidato alla trombolisi.</li>
+<li><b>RM con diffusione e angio-RM</b> se l'HINTS è centrale o dubbio, o se l'andatura è di grado 2–3 (raccomandazione forte).</li>
+<li><b>RM non di routine come primo esame</b> se c'è chi sa eseguire l'HINTS e il quadro è chiaramente periferico.</li>
+<li><b>Attenzione:</b> nelle prime 48 ore la diffusione manca il 10–22% degli ictus nella AVS, e circa la metà dei piccoli ictus della fossa posteriore. Una RM negativa precoce non esclude l'ictus se la clinica è centrale.</li>
+<li>Se è un ictus entro la finestra: segui la pagina <a href="ictus_pocket_guide.html">Gestione ictus ischemico</a>. Ricorda l'edema cerebellare nei giorni successivi (neurochirurgo se compressione del IV ventricolo).</li>
+</ul>
+</section>
+
+<section id="neurite">
+<h2>5. Neurite vestibolare</h2>
+<ul>
+<li>Diagnosi solo con HINTS completamente periferico (o con RM negativa e clinica coerente).</li>
+<li><b>Steroide:</b> la GRACE-3 suggerisce di decidere con il paziente se iniziarlo quando arriva <b>entro 3 giorni</b> dall'esordio (raccomandazione condizionale, certezza molto bassa). Migliora il recupero della funzione vestibolare (prove caloriche), non la vertigine nelle prime 24 ore. Attenzione a glicemia e stomaco.</li>
+<li>Schema dello studio di Strupp (NEJM 2004): <b>metilprednisolone 100 mg/die</b> per os, ridotto di 20 mg ogni 3 giorni fino a 10 mg, per un totale di 22 giorni. L'antivirale (valaciclovir) non aggiunge benefici.</li>
+<li>Mobilizzazione precoce e <b>riabilitazione vestibolare</b>; sintomatici solo per pochi giorni (sezione 8).</li>
+</ul>
+</section>
+
+<section id="episodica">
+<h2>6. Episodi spontanei (s-EVS)</h2>
+<ul>
+<li>Cerca sintomi o segni di ischemia: diplopia, disartria, disfagia, ipostenia o parestesie, atassia, cefalea o dolore al collo (dissezione nel giovane), fattori di rischio vascolare nell'anziano.</li>
+<li><b>No TC</b> di routine. <b>Angio-TC o angio-RM di testa e collo</b> se sospetti un TIA (raccomandazione condizionale).</li>
+<li>Il punteggio ABCD2 è poco sensibile per gli eventi del circolo posteriore: non usarlo da solo per decidere.</li>
+<li><b>Emicrania vestibolare</b> (Bárány/IHS): episodi vestibolari di intensità moderata o grave che durano da 5 minuti a 72 ore, in chi ha una storia di emicrania, con una relazione temporale con i sintomi emicranici; è una diagnosi di esclusione.</li>
+<li><b>Malattia di Ménière</b> (Bárány 2015): episodi di vertigine da 20 minuti a 12 ore con ipoacusia neurosensoriale per le frequenze basse e medie e sintomi auricolari fluttuanti (udito, acufene, senso di orecchio pieno) dallo stesso lato.</li>
+</ul>
+</section>
+
+<section id="bppv">
+<h2>7. Episodi scatenati dalla posizione (VPPB)</h2>
+<h3>Dix-Hallpike (canale posteriore, il più frequente)</h3>
+<ul>
+<li>Paziente seduto, testa ruotata di 45° verso un lato, poi portato rapidamente supino con il collo esteso di circa 20° (orecchio da testare in basso). Ripeti dall'altro lato.</li>
+<li><b>Positivo:</b> dopo pochi secondi di latenza compaiono vertigine e nistagmo <b>verso l'alto e torsionale</b>, con la torsione che batte verso l'orecchio in basso (quello malato); aumenta e poi si esaurisce, di solito entro 30 secondi e comunque entro 1 minuto.</li>
+<li>Diagnosi tipica: <b>niente TC né RM</b> (raccomandazione condizionale contro la RM, forte contro la TC).</li>
+</ul>
+<h3>Epley (manovra di riposizionamento)</h3>
+<ul>
+<li>Dalla posizione di Dix-Hallpike positiva (orecchio malato in basso) attendi la fine del nistagmo; ruota la testa di 90° verso il lato sano; poi ruota il corpo sul fianco sano con il naso verso il pavimento; infine fai sedere il paziente. Circa 30 secondi o fino alla fine dei sintomi in ogni posizione.</li>
+<li>Aumenta la guarigione completa a 7 giorni (OR 5,3). Se il Dix-Hallpike resta positivo, ripetila.</li>
+<li>Dopo la manovra <b>nessuna restrizione posturale</b> (linea guida AAO-HNS, raccomandazione forte).</li>
+</ul>
+<h3>Se il Dix-Hallpike dà nistagmo orizzontale o nessun nistagmo</h3>
+<ul>
+<li>Pensa al <b>canale laterale</b>: <b>supine roll test</b> (supino, testa ruotata di 90° da un lato e poi dall'altro). Terapia: manovra di Lempert ("barbecue") o di Gufoni.</li>
+</ul>
+<h3>Quando la vertigine posizionale è centrale (RM)</h3>
+<ul>
+<li>Nistagmo verso il basso persistente, nistagmo orizzontale apogeotropo che non si esaurisce, nistagmo senza vertigine, altri segni neurologici, nessuna risposta a più manovre corrette.</li>
+</ul>
+</section>
+
+<section id="farmaci">
+<h2>8. Farmaci sintomatici</h2>
+<ul>
+<li>Nella VPPB i soppressori vestibolari (antistaminici, benzodiazepine) <b>non vanno usati di routine</b> (AAO-HNS); la terapia è la manovra.</li>
+<li>Nella neurite, se servono, per <b>non più di 3–5 giorni</b> (GRACE-3): ritardano il compenso centrale.</li>
+<li>Per la nausea un antiemetico (dosi nel prontuario); attenzione alla sedazione e alle cadute negli anziani.</li>
+</ul>
+</section>
+
+<section id="dimissione">
+<h2>9. Dimissione e controllo</h2>
+<ul>
+<li>Può tornare a casa chi ha una causa periferica chiara (HINTS periferico o VPPB tipica trattata), cammina in sicurezza e tollera l'alimentazione.</li>
+<li>Rivaluta la VPPB entro 1 mese (AAO-HNS); valuta il rischio di cadute e chi lo assiste a casa.</li>
+<li>Invio a neurologo, otorino o centro vestibolare se i sintomi persistono; riabilitazione vestibolare nella neurite.</li>
+<li>Torna subito se compaiono diplopia, difficoltà a parlare o deglutire, debolezza o formicolii, cefalea forte, impossibilità a camminare.</li>
+</ul>
+</section>
+
+<section id="fonti">
+<h2>Fonti</h2>
+<ul class="fonti">
+<li>Edlow JA et al., Guidelines for reasonable and appropriate care in the emergency department 3 (GRACE-3): Acute dizziness and vertigo in the emergency department. Acad Emerg Med 2023;30:442–86 (Society for Academic Emergency Medicine). <a href="https://doi.org/10.1111/acem.14728">DOI</a></li>
+<li>Bhattacharyya N et al., Clinical Practice Guideline: Benign Paroxysmal Positional Vertigo (Update). Otolaryngol Head Neck Surg 2017;156(3 suppl):S1–S47 (AAO-HNS).</li>
+<li>von Brevern M et al., Benign paroxysmal positional vertigo: diagnostic criteria (Bárány Society). J Vestib Res 2015;25:105–17. <a href="https://doi.org/10.3233/VES-150553">DOI</a></li>
+<li>Lempert T et al., Vestibular migraine: diagnostic criteria (update). J Vestib Res 2022;32:1–6. <a href="https://doi.org/10.3233/VES-201644">DOI</a></li>
+<li>Lopez-Escamez JA et al., Diagnostic criteria for Menière's disease. J Vestib Res 2015;25:1–7. <a href="https://doi.org/10.3233/VES-150549">DOI</a></li>
+<li>Strupp M et al., Methylprednisolone, valacyclovir, or the combination for vestibular neuritis. N Engl J Med 2004;351:354–61. <a href="https://doi.org/10.1056/NEJMoa033280">DOI</a></li>
+<li>Tarnutzer AA, Strupp ML, Lehner L, An update on neuro-otology and neuro-ophthalmology. J Neurol 2026;273. <a href="https://doi.org/10.1007/s00415-026-14153-w">DOI</a></li>
+</ul>
+</section>
+</div>
+
+<script>
+(function(){
+  var out=document.getElementById('out-hints');
+  var names={hit:'head impulse',nys:'nistagmo',skew:'skew',ear:'udito'};
+  function calc(){
+    var v={},c=[],n=0;
+    ['hit','nys','skew','ear'].forEach(function(k){var e=document.querySelector('input[name='+k+']:checked'); if(e){v[k]=e.value;n++; if(e.value==='c') c.push(names[k]);}});
+    if(c.length){
+      out.innerHTML='<div class="r bad"><b>Segno centrale: sospetto ictus</b><small>Centrale per: '+c.join(', ')+'. RM con diffusione e angio-RM; una RM negativa nelle prime 48 h non lo esclude. Valuta la finestra per la trombolisi o la trombectomia.</small></div>';
+    } else if(n===4){
+      out.innerHTML='<div class="r ok"><b>Quadro periferico (neurite vestibolare)</b><small>Tutti e quattro i segni periferici. Valuta comunque l\'andatura: se non sta in piedi, ripensaci. Steroide da discutere se entro 3 giorni.</small></div>';
+    } else if(n>0){
+      out.innerHTML='<div class="r info"><b>Completa tutti e quattro i passaggi</b><small>Il quadro è periferico solo se lo sono tutti.</small></div>';
+    } else out.innerHTML='';
+  }
+  document.getElementById('hints').addEventListener('change',calc);
+  document.getElementById('reset-hints').addEventListener('click',function(){Array.prototype.forEach.call(document.querySelectorAll('#hints input'),function(i){i.checked=false;});calc();});
+})();
+</script>
+</body>
+</html>
