@@ -57,6 +57,7 @@ th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px soli
 th{background:var(--head);font-weight:600}
 tr:last-child td{border-bottom:0}
 table.c{min-width:0}
+td small{color:var(--mute);font-size:.8rem}
 tr.sel td{background:var(--accbg);font-weight:600}
 .brand{color:var(--mute);font-size:.82rem}
 .fonti{font-size:.85rem;color:var(--mute)}
@@ -287,34 +288,78 @@ Il rischio c'è in chi assume steroidi da 3-4 settimane o più a dosi superiori 
 <!-- ===================== LIQUIDI ===================== -->
 <section id="liquidi">
 <h2>6. Liquidi di mantenimento</h2>
-<p>Per il paziente che non può bere né essere alimentato per sonda (per esempio disfagia in attesa di valutazione). Appena possibile si passa alla via orale o enterale.</p>
+<p>Per il ricoverato che non beve e non mangia abbastanza, o che non può farlo (disfagia in attesa di valutazione, sopore, digiuno per procedure). I liquidi EV servono solo finché il fabbisogno non si copre per bocca o per sonda: appena possibile si sospendono.</p>
 <div class="box">
 <div class="grid">
 <div><label for="lq-p">Peso (kg)</label><input id="lq-p" type="number" inputmode="decimal" placeholder="es. 70"></div>
+<div><label for="lq-eta">Età (anni)</label><input id="lq-eta" type="number" inputmode="numeric" placeholder="es. 78"></div>
 <div><label for="lq-h">Altezza (cm, se obeso)</label><input id="lq-h" type="number" inputmode="numeric" placeholder="es. 170"></div>
 <div><label for="lq-s">Sesso</label><select id="lq-s"><option value="m">Uomo</option><option value="f">Donna</option></select></div>
+<div><label for="lq-os">Bere e mangiare</label><select id="lq-os">
+<option value="nulla">Niente per bocca (né sonda)</option>
+<option value="parziale">Beve e mangia poco</option>
+<option value="sonda">Nutrizione per sonda (SNG, PEG)</option>
+<option value="autonomo">Beve e mangia da solo, a sufficienza</option></select></div>
+<div><label for="lq-orale">Liquidi per bocca o sonda (mL/die, stima)</label><input id="lq-orale" type="number" inputmode="numeric" placeholder="es. 500"></div>
+<div><label for="lq-tc">Temperatura massima (°C)</label><input id="lq-tc" type="number" inputmode="decimal" placeholder="es. 38,5"></div>
 </div>
 <div class="checks">
-<label><input type="checkbox" id="lq-ridotto"> Anziano o fragile, insufficienza renale o cardiaca, malnutrito</label>
+<label><input type="checkbox" id="lq-ridotto"> Fragile, insufficienza renale o cardiaca, malnutrito</label>
 <label><input type="checkbox" id="lq-cer"> Lesione cerebrale acuta (ictus, emorragia, trauma, edema)</label>
+<label><input type="checkbox" id="lq-perdite"> Perdite in corso (vomito, diarrea, drenaggi, poliuria)</label>
+</div>
+<p style="margin:14px 0 6px;font-weight:600">Esami d'ingresso (facoltativi)</p>
+<div class="grid">
+<div><label for="lq-na">Sodio (mmol/L)</label><input id="lq-na" type="number" inputmode="decimal" placeholder="es. 139"></div>
+<div><label for="lq-k">Potassio (mmol/L)</label><input id="lq-k" type="number" inputmode="decimal" placeholder="es. 4,1"></div>
+<div><label for="lq-gli">Glicemia (mg/dL)</label><input id="lq-gli" type="number" inputmode="numeric" placeholder="es. 110"></div>
 </div>
 <div class="out" id="o-lq"></div>
 </div>
+<p class="hint">Il calcolo propone un punto di partenza. Il controllo vero è il giorno dopo: sodio e potassio, peso, bilancio, segni di edema o di disidratazione.</p>
+
+<h3>Quanto dare</h3>
 <ul>
-<li><b>Fabbisogno di base:</b> acqua 25-30 mL/kg/die; sodio, potassio e cloro circa 1 mmol/kg/die; glucosio 50-100 g/die per limitare la chetosi da digiuno (non copre il fabbisogno nutrizionale).</li>
-<li><b>Meno liquidi (20-25 mL/kg/die)</b> negli anziani o fragili, nell'insufficienza renale o cardiaca e nei malnutriti a rischio di sindrome da rialimentazione. Nell'obeso si calcola sul peso ideale; raramente servono più di 3 L al giorno, e oltre 2,5 L al giorno di soluzioni ipotoniche aumenta il rischio di iponatriemia.</li>
-<li><b>Lesione cerebrale acuta:</b> solo cristalloidi isotonici (fisiologica o bilanciate); evitare soluzioni ipotoniche, che peggiorano l'edema, e controllare spesso la natriemia.</li>
-<li>Il potassio si aggiunge in base alla kaliemia, con le concentrazioni e le velocità di <a href="gestione_elettroliti.html">Gestione elettroliti</a>.</li>
+<li><b>Prima domanda: può bere e mangiare?</b> I liquidi EV si danno solo a chi non copre il fabbisogno per bocca o per sonda (NICE). Nel conto vanno anche quello che beve, la sonda e i liquidi dei farmaci in infusione: nelle terapie intensive i liquidi dei farmaci e dei diluenti arrivano a circa un terzo del volume del giorno (Van Regenmortel 2018).</li>
+<li><b>Fabbisogno di base (NICE):</b> acqua 25-30 mL/kg/die; sodio, potassio e cloro circa 1 mmol/kg/die; glucosio 50-100 g/die per limitare la chetosi da digiuno (non è nutrizione).</li>
+<li><b>Meno liquidi (20-25 mL/kg/die)</b> negli anziani o fragili, nell'insufficienza renale o cardiaca e nei malnutriti a rischio di sindrome da rialimentazione. NICE non fissa un'età: decide la fragilità. Nell'obeso si calcola sul peso ideale; raramente servono più di 3 L al giorno, e oltre 2,5 L al giorno di soluzioni ipotoniche aumenta il rischio di iponatriemia.</li>
+<li><b>Febbre e perdite:</b> per ogni grado sopra 37 °C servono circa 100-150 mL in più al giorno (UpToDate). Vomito, diarrea, drenaggi e poliuria si reintegrano a parte, oltre al mantenimento, con una soluzione che somigli a ciò che si perde (di solito isotonica).</li>
+<li><b>Quanto sodio: le fonti non concordano.</b> NICE propone 1 mmol/kg/die, cioè soluzioni ipotoniche. UpToDate propone 2 L/die di NaCl 0,45% in glucosio 5% con 20 mEq di KCl (circa 154 mmol di sodio, come una dieta ospedaliera; nel testo i 20 mEq sono al giorno, nel riassunto per litro); in Italia equivale a 1 L di fisiologica più 1 L di glucosata 5%. Un'analisi su volontari e pazienti conclude che lo schema NICE dia poca acqua e poco sodio (Hahn e Van Regenmortel 2024); le soluzioni isotoniche usate come mantenimento invece riducono la diuresi, trattengono liquidi e causano ipercloremia (Van Regenmortel 2017). In pratica si sceglie uno schema e lo si corregge sul sodio del giorno dopo.</li>
+<li><b>Come correggere (UpToDate):</b> se il sodio scende verso il limite basso, soluzione più concentrata (fisiologica); se sale, più diluita (glucosata o NaCl 0,45%). Se il potassio scende, più potassio; se supera la norma, si sospende. Peso ogni giorno e rivalutazione almeno quotidiana (NICE).</li>
+<li><b>Se non mangerà per giorni:</b> i liquidi non sono nutrizione. Valuta per tempo sonda o PEG, con i tempi della sezione <a href="#nutrizione">Nutrizione</a>.</li>
+</ul>
+
+<h3>Casi particolari</h3>
+<ul>
+<li><b>Lesione cerebrale acuta (ESICM 2018):</b> come mantenimento solo cristalloidi isotonici (raccomandazione forte); niente soluzioni ipotoniche, né glucosate o con glucosio ipotoniche, né colloidi o albumina (forte). Obiettivo la normovolemia, senza cercare un bilancio negativo; controllare sodio, cloro e osmolarità.</li>
+<li><b>Iponatriemia:</b> niente soluzioni ipotoniche. Prima capire la volemia: nell'ipovolemia la fisiologica corregge, ma una volta ripristinato il volume il sodio può salire troppo in fretta; nella SIAD la fisiologica può far scendere ancora il sodio. Schemi e limiti di correzione in <a href="gestione_elettroliti.html">Gestione elettroliti</a>.</li>
+<li><b>Ipernatriemia:</b> servono liquidi ipotonici (glucosata o NaCl 0,45%), calcolando il deficit d'acqua; vedi <a href="gestione_elettroliti.html">Gestione elettroliti</a>.</li>
+<li><b>Glucosio:</b> evitarlo nel diabete scompensato e nell'ipokaliemia (l'insulina sposta il potassio nelle cellule); darlo nell'ipoglicemia e nella chetosi da digiuno o alcolica (UpToDate). Sopra 4-5 mg/kg/min di glucosio compare iperglicemia: in un paziente di 70 kg corrisponde a più di circa 340-420 mL/h di glucosata 5%. Schema insulinico in <a href="terapia_antidiabetica.html">Terapia antidiabetica</a>.</li>
+<li><b>Potassio:</b> di norma non più di 10 mEq/h (UpToDate e schede tecniche). Concentrazioni, diluizioni e sacche pronte in <a href="gestione_elettroliti.html">Gestione elettroliti</a>.</li>
+</ul>
+
+<h3 id="soluzioni">Le soluzioni in reparto</h3>
+<p><b>Normosol R e Normosol M</b> (Abbott) non risultano più nella banca dati AIFA, ma il nome resta nell'uso di reparto. Oggi si trovano soluzioni equivalenti con un nome generico, prodotte da più ditte (S.A.L.F., Fresenius Kabi, Galenica Senese, Bioindustria L.I.M., Monico, Baxter):</p>
+<ul>
+<li><b>ex Normosol R</b> → <b>Elettrolitica di reintegrazione con sodio gluconato</b> (anche "pH 7,4"): isotonica e senza glucosio, per reintegrare perdite e volume. Come unico mantenimento dà molto sodio (2 L = 280 mmol).</li>
+<li><b>ex Normosol M</b> → <b>Elettrolitica bilanciata di mantenimento con glucosio</b> (I e II): poco sodio, un po' di potassio e glucosio 5%. Diventa ipotonica quando il glucosio viene metabolizzato: non nella lesione cerebrale né nell'iponatriemia.</li>
 </ul>
 <div class="tw"><table>
-<tr><th>Soluzione</th><th>Na</th><th>K</th><th>Cl</th><th>Altro</th><th>Osmolarità</th></tr>
-<tr><td>NaCl 0,9% (fisiologica)</td><td>154</td><td>–</td><td>154</td><td>–</td><td>308</td></tr>
-<tr><td>Ringer lattato</td><td>130-132</td><td>4-5</td><td>109-112</td><td>Ca, lattato 28-29</td><td>≈275</td></tr>
-<tr><td>Bilanciate tipo Plasma-Lyte (in Italia anche "Elettrolitica reidratante")</td><td>140</td><td>5</td><td>98</td><td>Mg 1,5, acetato 27, gluconato 23</td><td>≈295</td></tr>
-<tr><td>Glucosata 5%</td><td>–</td><td>–</td><td>–</td><td>glucosio 50 g/L</td><td>≈278 (ipotonica una volta metabolizzato il glucosio)</td></tr>
-<tr><td>NaCl 3%</td><td>513</td><td>–</td><td>513</td><td>–</td><td>≈1027</td></tr>
+<tr><th>Soluzione</th><th>Na</th><th>K</th><th>Cl</th><th>Altro</th><th>mOsm/L</th></tr>
+<tr><td>NaCl 0,9% (fisiologica)<br><small>isotonica; molto cloro</small></td><td>154</td><td>–</td><td>154</td><td>–</td><td>308</td></tr>
+<tr><td>Ringer lattato<br><small>bilanciata, con calcio</small></td><td>130-132</td><td>4-5</td><td>109-112</td><td>Ca, lattato 28-29</td><td>≈275</td></tr>
+<tr><td>Ringer acetato<br><small>bilanciata, con calcio</small></td><td>132</td><td>4</td><td>110</td><td>Ca 1,5, acetato 29</td><td>277</td></tr>
+<tr><td>Elettrolitica di reintegrazione con sodio gluconato<br><small>ex Normosol R, tipo Plasma-Lyte; senza calcio né glucosio</small></td><td>140</td><td>5</td><td>98</td><td>Mg 1,5, acetato 27, gluconato 23</td><td>295</td></tr>
+<tr><td>Sterofundin ISO<br><small>bilanciata, con calcio</small></td><td>145</td><td>4</td><td>127</td><td>Ca 2,5, Mg 1, acetato 24, malato 5</td><td>309</td></tr>
+<tr><td>Elettrolitica bilanciata di mantenimento con glucosio I<br><small>ex Normosol M; ipotonica in vivo</small></td><td>40</td><td>10</td><td>40</td><td>Mg 1,5, acetato 13, glucosio 50 g/L</td><td>383</td></tr>
+<tr><td>Elettrolitica bilanciata di mantenimento con glucosio II<br><small>ex Normosol M; ipotonica in vivo</small></td><td>40</td><td>13</td><td>40</td><td>Mg 1,5, acetato 16, glucosio 50 g/L</td><td>389</td></tr>
+<tr><td>Glucosio 5% con NaCl 0,9%<br><small>isotonica in vivo</small></td><td>154</td><td>–</td><td>154</td><td>glucosio 50 g/L</td><td>≈585</td></tr>
+<tr><td>Glucosio 2,5% con NaCl 0,45%<br><small>ipotonica in vivo</small></td><td>77</td><td>–</td><td>77</td><td>glucosio 25 g/L</td><td>≈293</td></tr>
+<tr><td>Glucosio 4,27% con NaCl 0,18%<br><small>molto ipotonica in vivo (lo schema NICE usa 0,18%/4%)</small></td><td>31</td><td>–</td><td>31</td><td>glucosio 42,7 g/L</td><td>≈299</td></tr>
+<tr><td>Glucosata 5%<br><small>acqua libera, una volta metabolizzato il glucosio</small></td><td>–</td><td>–</td><td>–</td><td>glucosio 50 g/L</td><td>≈278</td></tr>
+<tr><td>NaCl 3%<br><small>ipertonica: iponatriemia grave, ipertensione endocranica</small></td><td>513</td><td>–</td><td>513</td><td>–</td><td>≈1027</td></tr>
 </table></div>
-<p class="hint">Valori in mmol/L e mOsm/L. La composizione delle soluzioni bilanciate e del Ringer cambia un poco tra produttori: controlla l'etichetta della sacca.</p>
+<p class="hint">Valori in mmol/L (Mg e Ca in mmol: 1 mmol = 2 mEq) e mOsm/L teorici, dalle schede tecniche AIFA. Il numero romano delle soluzioni glucosio con sodio cloruro cambia tra produttori (per esempio la "I" è 4,27%/0,18% per una ditta), e le soluzioni bilanciate variano un poco: leggi sempre l'etichetta della sacca. "Ipotonica in vivo" vuol dire che, metabolizzato il glucosio, resta acqua con poco sodio. Altre bilanciate in commercio hanno composizioni simili.</p>
 <h3 id="fiale">Fiale e soluzioni concentrate</h3>
 <div class="tw"><table>
 <tr><th>Prodotto</th><th>Concentrazione</th><th>Una fiala o un flacone contiene</th><th>Note</th></tr>
@@ -860,7 +905,7 @@ Il rischio c'è in chi assume steroidi da 3-4 settimane o più a dosi superiori 
 <b>QTc:</b> Rautaharju PM et al., AHA/ACCF/HRS recommendations for the standardization and interpretation of the ECG, part IV, J Am Coll Cardiol 2009 • Drew BJ et al., Prevention of torsade de pointes in hospital settings, AHA/ACCF scientific statement, Circulation 2010 • Zeppenfeld K et al., 2022 ESC Guidelines for ventricular arrhythmias and the prevention of sudden cardiac death • Tisdale JE et al., Drug-induced arrhythmias, AHA scientific statement, Circulation 2020 • CredibleMeds.<br>
 <b>Ossigeno:</b> O'Driscoll BR et al., BTS guideline for oxygen use in adults in healthcare and emergency settings, Thorax 2017 (aggiornamento 2019).<br>
 <b>Emogas:</b> MSD Manual Professional, Acid-base disorders; UCSF Hospitalist Handbook, Algorithm for acid-base disorders.<br>
-<b>Fiale:</b> schede tecniche AIFA dei singoli prodotti (tra cui Glycophos, potassio cloruro 2 mEq/mL, magnesio solfato, calcio gluconato) • <b>Liquidi:</b> NICE CG174, Intravenous fluid therapy in adults in hospital (agg. 2017) • Oddo M et al., Fluid therapy in neurointensive care patients: ESICM consensus, Intensive Care Med 2018.<br>
+<b>Fiale:</b> schede tecniche AIFA dei singoli prodotti (tra cui Glycophos, potassio cloruro 2 mEq/mL, magnesio solfato, calcio gluconato) • <b>Liquidi:</b> NICE CG174, Intravenous fluid therapy in adults in hospital (agg. 2017) • Sterns RH, Maintenance and replacement fluid therapy in adults, UpToDate (agg. 18/07/2025) • Oddo M et al., Fluid therapy in neurointensive care patients: ESICM consensus and clinical practice recommendations, Intensive Care Med 2018;44:449-463 • Van Regenmortel N et al., Effect of isotonic versus hypotonic maintenance fluid therapy on urine output, fluid balance, and electrolyte homeostasis, Br J Anaesth 2017;118:892-900 • Van Regenmortel N et al., Maintenance fluid therapy and fluid creep impose more significant fluid, sodium, and chloride burdens than resuscitation fluids in critically ill patients, Intensive Care Med 2018;44:409-417 • Hahn RG, Van Regenmortel N, Is the NICE Guideline for maintenance fluid therapy in adults in hospital appropriate?, Clin Nutr ESPEN 2024;63:113-120 • Schede tecniche AIFA: Elettrolitica di reintegrazione con sodio gluconato (S.A.L.F.), Elettrolitica bilanciata di mantenimento con glucosio I e II (Galenica Senese, S.A.L.F.), Ringer acetato (Baxter), Sterofundin ISO (B. Braun), Glucosio con sodio cloruro (Bioindustria L.I.M., Monico, Galenica Senese).<br>
 <b>Trasfusioni:</b> Carson JL et al., Red blood cell transfusion: 2023 AABB international guidelines, JAMA 2023 • Taccone FS et al., TRAIN, JAMA 2024 • English SW et al., SAHaRA, N Engl J Med 2025 • Turgeon AF et al., HEMOTION, N Engl J Med 2024.<br>
 <b>Embolia polmonare e TEV:</b> Konstantinides SV et al., 2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism, Eur Heart J 2020 • Creager MA et al., 2026 AHA/ACC/ACCP/ACEP/CHEST/SCAI/SHM/SIR/SVM/SVN Guideline for acute pulmonary embolism, Circulation e J Am Coll Cardiol 2026 • Righini M et al., ADJUST-PE, JAMA 2014 • AHA/ASA, Guideline for the early management of acute ischemic stroke 2026 • Dennis M et al., ESO guidelines for prophylaxis of VTE in immobile patients with acute ischaemic stroke, Eur Stroke J 2016 • Greenberg SM et al., 2022 AHA/ASA Guideline for spontaneous intracerebral hemorrhage, Stroke 2022 • CLOTS 3, Lancet 2013.<br>
 <b>Edema polmonare:</b> McDonagh TA et al., 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure, Eur Heart J 2021 (e focused update 2023).<br>
@@ -1018,24 +1063,92 @@ function emogas(){
 
 /* ---------- Liquidi ---------- */
 function liquidi(){
- const p=num("lq-p"),h=num("lq-h"),s=$("lq-s").value,rid=$("lq-ridotto").checked,cer=$("lq-cer").checked;
+ const p=num("lq-p"),h=num("lq-h"),s=$("lq-s").value,eta=num("lq-eta"),os=$("lq-os").value,orale=num("lq-orale"),tc=num("lq-tc");
+ const rid=$("lq-ridotto").checked,cer=$("lq-cer").checked,perd=$("lq-perdite").checked;
+ const na=num("lq-na"),k=num("lq-k"),gl=num("lq-gli");
  if(!(p&&p>0)){$("o-lq").innerHTML="";return}
+ const r50=x=>f(Math.round(x/50)*50,0);
+ const EL='<a href="gestione_elettroliti.html">Gestione elettroliti</a>';
  let peso=p,nota="";
  if(h&&h>100){
   const bmi=p/Math.pow(h/100,2);
-  if(bmi>=30){const ibw=(s==="m"?50:45.5)+0.91*(h-152.4);peso=Math.max(ibw,30);nota="BMI "+f(bmi,0)+": calcolo sul peso ideale ("+f(peso,0)+" kg)."}
+  if(bmi>=30){const ibw=(s==="m"?50:45.5)+0.91*(h-152.4);peso=Math.max(ibw,30);nota="BMI "+f(bmi,0)+": calcolo sul peso ideale ("+f(peso,0)+" kg). "}
  }
  const lo=rid?20:25,hi=rid?25:30;
  let vlo=peso*lo,vhi=Math.min(peso*hi,3000);
  if(vlo>vhi)vlo=vhi;
+ let fLo=0,fHi=0;
+ if(tc&&tc>37&&tc<43){fLo=(tc-37)*100;fHi=(tc-37)*150}
  const o=[];
- o.push(R("info","Volume",f(vlo,0)+"-"+f(vhi,0)+" mL/die",(nota?nota+" ":"")+"Pari a "+f(vlo/24,0)+"-"+f(vhi/24,0)+" mL/h nelle 24 ore"+(rid?" (fascia ridotta 20-25 mL/kg).":" (25-30 mL/kg).")));
- o.push(R("","Elettroliti e glucosio","Na, K e Cl circa "+f(peso,0)+" mmol/die ciascuno; glucosio 50-100 g/die",cer?"Lesione cerebrale: usa cristalloidi isotonici e aggiungi glucosio solo se serve, tenendo la glicemia nel target.":"Il glucosio corrisponde a 1-2 L di glucosata 5% nella giornata."));
- if(cer)o.push(R("warn","Attenzione","Niente soluzioni ipotoniche","Nella lesione cerebrale acuta peggiorano l'edema: fisiologica o soluzioni bilanciate, natriemia almeno ogni giorno."));
+ o.push(R("info","Fabbisogno totale",r50(vlo+fLo)+"-"+r50(vhi+fHi)+" mL/die",nota+(rid?"Fascia ridotta 20-25 mL/kg.":"25-30 mL/kg.")+(fHi?" Comprende "+r50(fLo)+"-"+r50(fHi)+" mL per la febbre (100-150 mL per grado sopra 37 °C).":"")+" Tutto compreso: bevande, sonda e liquidi dei farmaci."));
+ if(eta&&eta>=75&&!rid)o.push(R("","Età "+f(eta,0)+" anni","Se è fragile, spunta la fascia ridotta","NICE non fissa un'età: la riduzione a 20-25 mL/kg vale per anziani fragili, insufficienza renale o cardiaca, malnutrizione."));
+
+ /* esami d'ingresso */
+ let stop=false,noIpo=cer,noK=false,attGlu=false;
+ if(na!==null){
+  if(na<125){stop=true;o.push(R("bad","Sodio "+f(na,0),"Iponatriemia marcata: prima inquadra e tratta","Non usare uno schema di mantenimento standard. Volemia, osmolarità, sodio urinario e limiti di correzione in "+EL+"."))}
+  else if(na<135){noIpo=true;o.push(R("warn","Sodio "+f(na,0),"Iponatriemia: niente soluzioni ipotoniche","Capisci la volemia: nell'ipovolemia la fisiologica corregge (attento alla correzione troppo rapida quando il volume torna normale); nella SIAD la fisiologica può peggiorare il sodio. Vedi "+EL+"."))}
+  else if(na>145)o.push(R("warn","Sodio "+f(na,0),"Ipernatriemia: serve acqua libera","Calcola il deficit d'acqua in "+EL+"; la sola fisiologica non lo corregge (salvo ipovolemia grave)."));
+  else o.push(R("ok","Sodio "+f(na,0),"Nella norma","Ricontrollalo domani: è la misura migliore del bilancio d'acqua."));
+ }
+ if(k!==null){
+  if(k<3)o.push(R("bad","Potassio "+f(k,1),"Ipokaliemia: va corretta a parte","Dosi, diluizioni e velocità in "+EL+". Evita il glucosio finché il potassio è basso."));
+  else if(k<3.5)o.push(R("warn","Potassio "+f(k,1),"Ai limiti bassi: più potassio","Aggiungi la correzione di "+EL+" al mantenimento; con poco glucosio."));
+  else if(k>5){noK=true;o.push(R("bad","Potassio "+f(k,1),"Iperkaliemia: niente potassio nei liquidi","Né KCl né soluzioni che lo contengono (Ringer, elettrolitiche, Sterofundin): fisiologica, glucosata, glucosio con NaCl. Vedi "+EL+"."))}
+ }
+ if(gl!==null){
+  if(gl<70)o.push(R("bad","Glicemia "+f(gl,0),"Ipoglicemia","Glucosio subito: vedi <a href=\"emergenze_glicemia.html\">Emergenze glicemia</a>."));
+  else if(gl>180){attGlu=true;o.push(R("warn","Glicemia "+f(gl,0),"Glucosio con cautela","Nel diabete scompensato UpToDate sconsiglia le soluzioni con glucosio. Se lo dai, glicemie frequenti e insulina secondo <a href=\"terapia_antidiabetica.html\">Terapia antidiabetica</a>."))}
+ }
+
+ /* via orale */
+ if(os==="autonomo"){
+  o.push(R("ok","Beve e mangia da solo","Liquidi EV di mantenimento non necessari","Si danno solo a chi non copre il fabbisogno per bocca o per sonda (NICE)."+(perd?" Le perdite in corso possono comunque richiedere una reintegrazione EV.":"")));
+  $("o-lq").innerHTML=o.join("");return;
+ }
+ let assunti=orale!==null&&orale>=0?orale:0,notaOs="";
+ if(os==="parziale"&&orale===null){assunti=(vlo+vhi)/4;notaOs="Stimato metà del fabbisogno per bocca: inserisci il valore se lo conosci. "}
+ if(os==="sonda"&&orale===null)notaOs="Inserisci l'acqua data dalla sonda (miscela e lavaggi; vedi <a href=\"#nutrizione\">Nutrizione</a>). ";
+ const eLo=Math.max(0,vlo+fLo-assunti),eHi=Math.max(0,vhi+fHi-assunti);
+ if(stop){$("o-lq").innerHTML=o.join("");return}
+ if(eHi<500){
+  o.push(R("ok","Liquidi EV","Il fabbisogno è quasi coperto",notaOs+"Ne mancano meno di 500 mL: in genere non servono liquidi EV di mantenimento. Ricontrolla quanto beve davvero."));
+  if(perd)o.push(R("warn","Perdite in corso","Reintegra a parte","Volume pari alle perdite misurate, con una soluzione isotonica (fisiologica, Ringer o elettrolitica di reintegrazione, ex Normosol R)."));
+  $("o-lq").innerHTML=o.join("");return;
+ }
+ const V=Math.max(500,Math.round((eLo+eHi)/2/500)*500),sac=V/500;
+ o.push(R("info","Liquidi EV",r50(eLo)+"-"+r50(eHi)+" mL/die, cioè circa "+f(V,0)+" mL ("+(sac===1?"1 sacca":sac+" sacche")+" da 500)",notaOs+"Circa "+f(V/24,0)+" mL/h nelle 24 ore. NICE suggerisce di infonderli di giorno, quando possibile, per favorire il sonno."));
+
+ const Kp=Math.round(peso),regimi=[];
+ const fmt=(na,kk,cl,g)=>"Na "+f(na,0)+" mmol ("+f(na/peso,1)+"/kg), K "+f(kk,0)+" mmol, Cl "+f(cl,0)+" mmol"+(g?", glucosio "+f(g,0)+" g":", senza glucosio");
+ if(!noIpo){
+  /* A: ex Normosol M */
+  if(!noK){
+   const l=V/1000;
+   regimi.push(R("","Schema A · ipotonico premiscelato","Elettrolitica bilanciata di mantenimento con glucosio II (ex Normosol M) "+f(V,0)+" mL",
+    fmt(40*l,13*l,40*l,50*l)+". Vicino allo schema NICE per il sodio; il potassio è sotto 1 mmol/kg ("+Kp+" mmol): il resto per bocca o per sonda, oppure a parte come in "+EL+"."+(V>2500?" Oltre 2,5 L di ipotoniche cresce il rischio di iponatriemia.":"")+(attGlu?" Contiene glucosio 5%.":"")));
+  }
+  /* B: fisiologica + glucosata */
+  if(V>=1000){
+  const ns=V>=2000?1000:500,g5=V-ns,bags=g5/500;
+  let kv=noK?0:Math.min(Math.max(1,Math.round(Kp/20)),sac),ktxt="";
+  if(!noK)ktxt=" Aggiungi KCl 1 fiala da 20 mEq in "+kv+(kv>1?" sacche":" sacca")+" da 500 mL (40 mEq/L, non oltre 10 mEq/h): K "+(kv*20)+" mmol.";
+  regimi.push(R("","Schema B · fisiologica e glucosata","NaCl 0,9% "+f(ns,0)+" mL + glucosata 5% "+f(g5,0)+" mL",
+   fmt(154*ns/1000,noK?0:kv*20,154*ns/1000+(noK?0:kv*20),50*g5/1000)+"."+ktxt+(ns===1000?" Con 2 L è l'equivalente dello schema UpToDate (NaCl 0,45% in glucosio 5%).":"")+(attGlu?" Attento alla glicemia.":"")));
+  }
+ }
+ /* C: isotonico */
+ if(cer||noIpo||perd){
+  const l=V/1000;
+  const sub=noK?"Solo NaCl 0,9% (le bilanciate contengono potassio).":"Fisiologica, oppure una bilanciata: elettrolitica di reintegrazione (ex Normosol R) Na 140, Ringer, Sterofundin. Con la fisiologica sale il cloro.";
+  regimi.push(R(cer?"warn":"","Schema C · isotonico"+(cer?" (lesione cerebrale)":""),"NaCl 0,9% o soluzione bilanciata "+f(V,0)+" mL",
+   "Con la fisiologica: Na "+f(154*l,0)+" mmol ("+f(154*l/peso,1)+"/kg), molto più del mantenimento NICE"+(cer?", ma nella lesione cerebrale ESICM raccomanda comunque cristalloidi isotonici. ":(noIpo?"; nell'iponatriemia solo se ipovolemica, con il sodio controllato spesso. ":"; adatto a reintegrare volume e perdite, non come unico mantenimento a lungo. "))+sub+" Se serve glucosio, glucosio 5% con NaCl 0,9%. Potassio secondo la kaliemia ("+EL+"). Sodio e cloro ogni giorno."));
+ }
+ if(perd)o.push(R("warn","Perdite in corso","Reintegra a parte, oltre al mantenimento","Volume pari alle perdite misurate, con una soluzione simile a ciò che si perde; di solito isotonica (fisiologica, Ringer, elettrolitica di reintegrazione)."));
+ o.push(regimi.join(""));
  $("o-lq").innerHTML=o.join("");
 }
-["lq-p","lq-h","lq-s","lq-ridotto","lq-cer"].forEach(i=>$(i).addEventListener("input",liquidi));
-["lq-ridotto","lq-cer"].forEach(i=>$(i).addEventListener("change",liquidi));
+["lq-p","lq-h","lq-s","lq-eta","lq-os","lq-orale","lq-tc","lq-ridotto","lq-cer","lq-perdite","lq-na","lq-k","lq-gli"].forEach(i=>{$(i).addEventListener("input",liquidi);$(i).addEventListener("change",liquidi)});
 
 /* ---------- Wells / D-dimero ---------- */
 function wells(){
