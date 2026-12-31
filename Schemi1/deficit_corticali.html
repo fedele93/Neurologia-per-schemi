@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Afasia, aprassia e deficit corticali</title>
+<meta name="description" content="Prove al letto per afasie, aprassie, negligenza, sindrome di Gerstmann, Bálint e altri segni corticali: percorso rapido per il pronto soccorso e più completo per il ricovero, con tipo di deficit, sede probabile e testo per la cartella.">
+<meta name="theme-color" content="#1B365D">
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5f8,#11131a);--card:light-dark(#fff,#1a1d27);--ink:light-dark(#1a1c22,#e8e9ef);
+--mute:light-dark(#5b6070,#a2a7b8);--line:light-dark(#dcdfe8,#2e3242);--acc:light-dark(#1b365d,#9db9e8);
+--accbg:light-dark(#e8eef8,#1f2a40);--warn:light-dark(#9a3412,#fdba74);--warnbg:light-dark(#fff4e8,#33241a);
+--bad:light-dark(#991b1b,#fca5a5);--badbg:light-dark(#fee2e2,#3b1a1a);
+--ok:light-dark(#166534,#86efac);--okbg:light-dark(#dcfce7,#14351f);--head:light-dark(#eef0f5,#222636)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 48px}
+header.top{padding:22px 0 6px}
+.home{font-size:.9rem;color:var(--acc);text-decoration:none}
+h1{font-size:1.7rem;line-height:1.2;margin:6px 0 6px;color:var(--acc);letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 12px;font-size:.95rem}
+.avviso{background:var(--warnbg);color:var(--warn);border-left:4px solid var(--warn);padding:10px 12px;border-radius:6px;font-size:.92rem;margin:0 0 6px}
+nav.indice{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+nav.indice a{font-size:.85rem;text-decoration:none;padding:6px 10px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--acc)}
+section{margin-top:28px;scroll-margin-top:12px}
+h2{font-size:1.25rem;margin:0 0 10px;color:var(--acc);border-bottom:2px solid var(--line);padding-bottom:6px}
+h3{font-size:1.02rem;margin:16px 0 6px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-left:1.25em}
+li{margin:5px 0}
+a{color:var(--acc)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:8px 0}
+.checks{display:grid;grid-template-columns:1fr;gap:4px;margin-top:6px}
+.checks label{display:flex;align-items:flex-start;gap:10px;font-size:.95rem;color:var(--ink);margin:0;min-height:36px;padding:4px 0}
+.checks input{width:20px;height:20px;margin:2px 0 0;flex:0 0 auto}
+.gtitle{font-size:.85rem;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.03em;margin:12px 0 2px}
+.hint{font-size:.82rem;color:var(--mute);margin-top:6px}
+.out{margin-top:12px;display:grid;gap:8px}
+.r{border-radius:9px;padding:10px 12px;border-left:4px solid var(--line);background:var(--head)}
+.r b{font-size:1.05rem}
+.r.ok{background:var(--okbg);border-color:var(--ok)}
+.r.warn{background:var(--warnbg);border-color:var(--warn)}
+.r.bad{background:var(--badbg);border-color:var(--bad)}
+.r.info{background:var(--accbg);border-color:var(--acc)}
+.r small{display:block;color:var(--mute);font-size:.88rem;margin-top:3px}
+.tw{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--head);font-weight:600}
+tr:last-child td{border-bottom:0}
+table.big{font-size:.8rem}table.big th,table.big td{padding:6px 5px}
+.fonti{font-size:.85rem;color:var(--mute)}
+.fonti li{margin:4px 0}
+button{font:inherit;font-size:.9rem;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--acc);min-height:40px;cursor:pointer}
+fieldset{min-width:0;margin:12px 0}legend{font-weight:700;color:var(--acc);padding:0 6px;font-size:1.05rem}
+.t{padding:12px 0;border-top:1px solid var(--line)}legend+.t{border-top:0;padding-top:4px}
+.t p{margin:3px 0 0;font-size:.95rem}.t p.g{color:var(--mute);font-size:.86rem}
+select,textarea{width:100%;min-width:0;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;margin-top:8px}
+select.si{border-color:var(--acc);background:var(--accbg)}
+textarea{background:var(--card);line-height:1.5;resize:vertical}.lt{display:block;margin-top:16px;font-weight:600}
+[hidden]{display:none!important}:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg label{position:relative}.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:block;text-align:center;padding:8px;border:1px solid var(--line);border-radius:10px}.seg small{display:block;color:var(--mute);font-weight:400}
+.seg input:checked+span{background:var(--accbg);border-color:var(--acc);color:var(--acc);font-weight:600}.seg input:focus-visible+span{outline:3px solid var(--acc)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}button.prim{background:var(--acc);color:var(--card);border-color:var(--acc);font-weight:600;flex:1}
+td small{color:var(--mute)}.fg{max-width:420px}.fg svg{display:block;width:100%;height:auto}
+@media(min-width:760px){.t{display:grid;grid-template-columns:1fr 280px;gap:0 18px}.t>*{grid-column:1}.t select{grid-column:2;grid-row:1/4;align-self:center;margin:0}}
+@media print{@page{size:A4;margin:0}body{background:#fff}.wrap>*:not(#foglio),#foglio>*:not(#svg){display:none!important}.wrap,#foglio,#svg{margin:0;padding:0;max-width:none;border:0;overflow:visible}#svg svg{width:210mm;height:285mm}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="home" href="../index.html">← Neurologia per schemi</a>
+<h1>Afasia, aprassia e altri deficit corticali</h1>
+<p class="sub">Cosa chiedere al paziente, in pronto soccorso o al ricovero, e come passare dal risultato delle prove al tipo di deficit e alla sede.</p>
+<p class="avviso">Orientamento al letto del malato, non sostituisce la valutazione neuropsicologica. La corrispondenza tra tipo di afasia e sede è imperfetta: nelle casistiche le eccezioni vanno dal 26% (Croquelois 2011) al 63% (Kasselimis 2017), e circa un'afasia su quattro non rientra in nessun tipo classico. Conferma sempre con le immagini. Le regole che combinano le prove sono una sintesi clinica, non un algoritmo validato.</p>
+<nav class="indice" aria-label="Sezioni"><a href="#prove">Prove</a><a href="#esito">Esito</a><a href="#afasie">Afasie</a><a href="#aprassie">Aprassie</a><a href="#mappa">Mappa dei segni</a><a href="#errori">Errori da evitare</a><a href="#foglio">Foglio da stampare</a><a href="#fonti">Fonti</a></nav>
+</header>
+
+<section id="prove">
+<h2>1. Le prove</h2>
+<div class="box">
+<div class="seg" role="radiogroup" aria-label="Contesto"><label><input type="radio" name="m" value="ps" checked><span>Pronto soccorso<small>l'essenziale</small></span></label><label><input type="radio" name="m" value="ric"><span>Ricovero<small>esame più completo</small></span></label></div>
+<p class="hint">Segna solo ciò che hai provato: le voci lasciate su "non provato" non contano. Le risposte restano anche se cambi percorso.</p>
+<div class="btns"><button type="button" id="norm">Segna normale tutto il resto</button><button type="button" id="zero">Azzera</button></div>
+</div>
+<form id="f" autocomplete="off" onsubmit="return false"></form>
+</section>
+
+<section id="esito">
+<h2>2. Esito</h2>
+<div class="out" id="out" aria-live="polite"></div>
+<label for="txt" class="lt">Testo per la cartella</label>
+<textarea id="txt" rows="7"></textarea>
+<div class="btns"><button type="button" class="prim" id="copia">Copia il testo</button></div>
+<p class="hint">Descrive solo le prove segnate. Rileggilo e correggilo prima di usarlo.</p>
+</section>
+
+<section id="afasie">
+<h2>3. Le afasie con tre domande</h2>
+<p><b>Parla fluente? Capisce? Ripete?</b> Le transcorticali sono le uniche, con l'anomica, in cui la ripetizione è conservata.</p>
+<div class="tw"><table class="big"><tr><th>Afasia</th><th>Fluente</th><th>Capisce</th><th>Ripete</th><th>Sede classica (sinistra)</th></tr>
+<tr><td><b>Broca</b><br><small>telegrafica, faticosa, consapevole</small></td><td>no</td><td>sì*</td><td>no</td><td>Frontale inferiore, insula. Spesso con emiparesi destra</td></tr>
+<tr><td><b>Wernicke</b><br><small>parafasie, neologismi, poco consapevole</small></td><td>sì</td><td>no</td><td>no</td><td>Temporale superiore posteriore. Spesso senza paresi</td></tr>
+<tr><td><b>Conduzione</b><br><small>errori di suono, si corregge a tentativi</small></td><td>sì</td><td>sì</td><td>no</td><td>Temporo-parietale, fascicolo arcuato</td></tr>
+<tr><td><b>Globale</b></td><td>no</td><td>no</td><td>no</td><td>Ampia, perisilviana</td></tr>
+<tr><td><b>Transcorticale motoria</b><br><small>come Broca, ma ripete</small></td><td>no</td><td>sì*</td><td><b>sì</b></td><td>Frontale mediale, davanti o sopra Broca; cerebrale anteriore</td></tr>
+<tr><td><b>Transcorticale sensitiva</b><br><small>come Wernicke, ma ripete</small></td><td>sì</td><td>no</td><td><b>sì</b></td><td>Confine tra cerebrale media e posteriore</td></tr>
+<tr><td><b>Transcorticale mista</b><br><small>come la globale, ma ripete</small></td><td>no</td><td>no</td><td><b>sì</b></td><td>Zone di confine attorno all'area del linguaggio</td></tr>
+<tr><td><b>Anomica</b><br><small>non trova le parole</small></td><td>sì</td><td>sì</td><td>sì</td><td>Localizza poco: qualunque punto della rete, anche sottocorticale</td></tr></table></div>
+<p class="hint">* Capisce le frasi semplici, sbaglia quelle complesse o passive ("il leone è stato ucciso dalla tigre: chi è morto?").</p>
+<p><b>Per seguire l'afasia nei giorni:</b> Aphasia Rapid Test (ART), 26 punti, meno di 3 minuti, con versione italiana. Una variazione di almeno 3 punti è significativa. Misura la gravità, non distingue afasia, disartria e aprassia verbale.</p>
+<h3>Afasia, disartria o aprassia verbale?</h3>
+<ul><li><b>Disartria:</b> è alterata l'esecuzione. Voce impastata, errori costanti; parole e grammatica giuste, <b>scrive bene</b>. Non è solo periferica: può venire da tronco, cervelletto, capsula o corteccia motoria.</li>
+<li><b>Aprassia verbale:</b> è alterata la programmazione. Il paziente cerca la posizione della bocca, sbaglia ogni volta in modo diverso. Sede: frontale inferiore e insula anteriore sinistre. Spesso si associa a un'afasia non fluente.</li>
+<li><b>Afasia:</b> è alterato il linguaggio, quindi <b>anche la scrittura</b>. La mano paretica non vale: fai scrivere con l'altra o usa lettere da indicare.</li></ul>
+<p>Le tre cose possono coesistere: nell'acuto non sempre si separano.</p>
+</section>
+
+<section id="aprassie">
+<h2>4. Le aprassie</h2>
+<p>Difficoltà a eseguire gesti appresi, <b>non spiegata</b> da paresi, atassia, deficit sensitivo, bradicinesia o mancata comprensione. Può comparire nella vita quotidiana meno che su comando (dissociazione automatico-volontaria). È più spesso da lesione sinistra, colpisce entrambe le mani e si accompagna spesso ad afasia.</p>
+<div class="tw"><table class="big"><tr><th>Tipo</th><th>Cosa si vede</th><th>Sede</th></tr>
+<tr><td><b>Ideomotoria</b></td><td>Sa cosa deve fare, ma il gesto esce sbagliato per forma, orientamento o tempo; usa la mano come se fosse l'oggetto. <b>Migliora con l'oggetto vero</b></td><td>Parietale inferiore e premotoria sinistre, callo</td></tr>
+<tr><td><b>Ideativa</b></td><td>Ha perso il concetto o la sequenza: usa l'oggetto in modo sbagliato, salta o inverte i passaggi</td><td>Rete sinistra premotoria, prefrontale, temporale media e parietale; frequente nelle demenze</td></tr>
+<tr><td><b>Melocinetica</b></td><td>Dita goffe e imprecise in una sola mano</td><td>Premotoria controlaterale; pensa anche alla sindrome corticobasale</td></tr>
+<tr><td><b>Callosale</b></td><td>Solo la mano sinistra sbaglia i gesti su comando, senza paresi</td><td>Corpo calloso anteriore; cerebrale anteriore</td></tr>
+<tr><td><b>Buccofacciale</b></td><td>Non sa soffiare, tossire o leccarsi le labbra su comando, ma lo fa spontaneamente</td><td>Premotoria ventrale</td></tr>
+<tr><td><b>Costruttiva</b>, dell'<b>abbigliamento</b></td><td>Copia male i disegni; non orienta la giacca. Sono disturbi visuospaziali, non vere aprassie</td><td>Più spesso parietale destra</td></tr></table></div>
+<p class="hint">Se al primo tentativo usa il dito come spazzolino, correggilo ("faccia finta di tenerlo in mano"): conta come errore solo se persiste. La corrispondenza tra sottotipo e sede parietale è poco affidabile. Per un punteggio: AST, 12 gesti, anormale sotto 9.</p>
+</section>
+
+<section id="mappa">
+<h2>5. Mappa dei segni corticali</h2>
+<div class="tw"><table class="big"><tr><th>Segno o sindrome</th><th>Sede</th></tr>
+<tr><td><b>Gerstmann:</b> agnosia delle dita, confusione destra-sinistra, agrafia, acalculia</td><td>Parietale inferiore sinistra (giro angolare e sostanza bianca sottostante)</td></tr>
+<tr><td><b>Negligenza</b>, anosognosia, somatoparafrenia</td><td>Emisfero destro: rete parietale, temporale e frontale; di solito cerebrale media</td></tr>
+<tr><td><b>Astereognosia, agrafestesia</b> con sensibilità elementare conservata</td><td>Parietale controlaterale</td></tr>
+<tr><td><b>Alessia senza agrafia:</b> scrive ma non rilegge</td><td>Occipitale sinistra più splenio; cerebrale posteriore, con emianopsia destra</td></tr>
+<tr><td><b>Alessia con agrafia</b></td><td>Parietale inferiore sinistra</td></tr>
+<tr><td><b>Bálint:</b> simultanagnosia, atassia ottica, aprassia oculare</td><td>Parieto-occipitale bilaterale. Atrofia corticale posteriore, infarti di confine</td></tr>
+<tr><td><b>Agnosia visiva:</b> riconosce al tatto, non alla vista</td><td>Occipito-temporale ventrale, spesso bilaterale</td></tr>
+<tr><td><b>Prosopoagnosia</b></td><td>Fusiforme, occipito-temporale destra o bilaterale</td></tr>
+<tr><td><b>Acromatopsia</b></td><td>Occipito-temporale ventrale</td></tr>
+<tr><td><b>Abulia</b>, mutismo, prensione forzata, perseverazioni</td><td>Frontale mediale o prefrontale; cerebrale anteriore</td></tr></table></div>
+<h3>Perché scrive ma non rilegge</h3>
+<p>Con l'occipitale sinistra lesa il paziente vede solo con l'emisfero destro (emianopsia destra). Per essere lette, le parole devono passare alle aree del linguaggio di sinistra attraverso lo splenio: se è leso anche quello, non arrivano. Le aree del linguaggio sono intatte, quindi scrive. È una disconnessione, non una cecità corticale, che richiede un danno occipitale bilaterale.</p>
+<h3>I tre segni di Bálint</h3>
+<ul><li><b>Simultanagnosia:</b> vede un oggetto alla volta, non la scena.</li>
+<li><b>Atassia ottica:</b> riguarda la <b>mano</b>. Vede la penna, ha forza e coordinazione, ma la manca.</li>
+<li><b>Aprassia oculare:</b> riguarda gli <b>occhi</b>. Non riesce a portarli sul bersaglio quando glielo chiedi, mentre i movimenti riflessi ci sono.</li></ul>
+</section>
+
+<section id="errori">
+<h2>6. Errori da evitare</h2>
+<ul><li><b>Wernicke scambiata per confusione.</b> Parla tanto, senza senso, non esegue, non ha paresi. Con esordio improvviso va trattata come sospetto ictus. In una casistica danese gli ictus sfuggiti nella fase preospedaliera avevano più spesso afasia e deficit di campo e meno spesso segni motori; tra gli ischemici la riperfusione è stata fatta nel 10% contro il 36%.</li>
+<li><b>Non tutta l'afasia acuta è ictus.</b> Su 175 afasie acute isolate la causa era vascolare nel 52%, epilettica nel 15%, altra nel 33%. Glicemia subito; se le immagini non spiegano il quadro, EEG.</li>
+<li><b>Delirium.</b> L'attenzione è il primo problema: fluttua, perde il filo, ma le parole sono in genere giuste. Se non è attento, le altre prove valgono poco.</li>
+<li><b>Suggerire con i gesti.</b> Dai gli ordini a voce, con le mani ferme: altrimenti misuri l'imitazione.</li>
+<li><b>Ordini che non può eseguire.</b> Con paresi o aprassia un ordine fallito non prova un deficit di comprensione. Usa anche domande sì/no: "Lei si chiama…?", "Siamo in inverno?".</li>
+<li><b>Negligenza scambiata per emianopsia.</b> L'emianopsia rispetta la linea mediana e il paziente spesso compensa girando la testa; la negligenza no.</li>
+<li><b>Mancini e poliglotti.</b> Chiedi mano dominante e lingua materna. Il linguaggio può stare a destra (afasia crociata).</li></ul>
+</section>
+
+<section id="foglio">
+<h2>7. Foglio per il paziente</h2>
+<p>Una pagina da stampare per lettura, scrittura, copia, bisezione e cancellazione. Va posta al centro, davanti al paziente, senza spostarla.</p>
+<div class="btns"><button type="button" id="stampa">Stampa il foglio</button></div>
+<div class="tw fg" id="svg"></div>
+<p class="hint">Bisezione: "segni la metà della riga". Cancellazione: "barri tutte le lineette"; guarda da dove comincia, perché partire da destra è il segno più sensibile di negligenza sinistra. Foglio di orientamento, senza valori normativi.</p>
+</section>
+
+<section id="fonti"><h2>Fonti</h2><ul class="fonti">
+<li>Sheppard SM, Sebastian R. Diagnosing and managing post-stroke aphasia. Expert Rev Neurother 2021;21:221-234. <a href="https://doi.org/10.1080/14737175.2020.1855976">doi</a></li>
+<li>Croquelois A, Bogousslavsky J. Stroke aphasia: 1,500 consecutive cases. Cerebrovasc Dis 2011;31:392-399. <a href="https://doi.org/10.1159/000323217">doi</a></li>
+<li>Kasselimis DS et al. The unbridged gap between clinical diagnosis and contemporary research on aphasia. Brain Lang 2017;164:63-67. <a href="https://doi.org/10.1016/j.bandl.2016.10.005">doi</a></li>
+<li>Fridriksson J et al. Anatomy of aphasia revisited. Brain 2018;141:848-862. <a href="https://doi.org/10.1093/brain/awx363">doi</a></li>
+<li>Azuar C et al. The Aphasia Rapid Test: an NIHSS-like aphasia test. J Neurol 2013;260:2110-2117. <a href="https://doi.org/10.1007/s00415-013-6943-x">doi</a>. Versione italiana: Panebianco M et al. Neurol Sci 2019;40:2171-2174. <a href="https://doi.org/10.1007/s10072-019-03931-2">doi</a></li>
+<li>Flamand-Roze C et al. Validation of a new language screening tool for patients with acute stroke: the Language Screening Test (LAST). Stroke 2011;42:1224-1229. <a href="https://doi.org/10.1161/STROKEAHA.110.609503">doi</a></li>
+<li>Basilakos A. Contemporary approaches to the management of post-stroke apraxia of speech. Semin Speech Lang 2018;39:25-36. <a href="https://doi.org/10.1055/s-0037-1608853">doi</a></li>
+<li>Bargay Pizarro E et al. Computed tomography perfusion imaging: a key initial test for isolated acute aphasia in the emergency department. Rev Neurol 2025;80:37922. <a href="https://doi.org/10.31083/RN37922">doi</a></li>
+<li>Gude MF et al. Factors associated with missed stroke diagnosis in prehospital triage. BMC Neurol 2026;26. <a href="https://doi.org/10.1186/s12883-026-04688-w">doi</a></li>
+<li>Teleb MS et al. Stroke vision, aphasia, neglect (VAN) assessment. J Neurointerv Surg 2017;9:122-126. <a href="https://doi.org/10.1136/neurintsurg-2015-012131">doi</a></li>
+<li>Cassidy A. The clinical assessment of apraxia. Pract Neurol 2016;16:317-322. <a href="https://doi.org/10.1136/practneurol-2015-001354">doi</a></li>
+<li>Park JE. Apraxia: review and update. J Clin Neurol 2017;13:317-324. <a href="https://doi.org/10.3988/jcn.2017.13.4.317">doi</a></li>
+<li>Goldenberg G. Apraxia. Wiley Interdiscip Rev Cogn Sci 2013;4:453-462. <a href="https://doi.org/10.1002/wcs.1241">doi</a></li>
+<li>Vanbellingen T et al. A new bedside test of gestures in stroke: the apraxia screen of TULIA (AST). J Neurol Neurosurg Psychiatry 2011;82:389-392. <a href="https://doi.org/10.1136/jnnp.2010.213371">doi</a></li>
+<li>Li K, Malhotra PA. Spatial neglect. Pract Neurol 2015;15:333-339. <a href="https://doi.org/10.1136/practneurol-2015-001115">doi</a></li>
+<li>Azouvi P et al. Sensitivity of clinical and behavioural tests of spatial neglect after right hemisphere stroke. J Neurol Neurosurg Psychiatry 2002;73:160-166. <a href="https://doi.org/10.1136/jnnp.73.2.160">doi</a></li>
+<li>Rusconi E et al. The enigma of Gerstmann's syndrome revisited. Brain 2010;133:320-332. <a href="https://doi.org/10.1093/brain/awp281">doi</a></li>
+<li>Rizzo M, Vecera SP. Psychoanatomical substrates of Bálint's syndrome. J Neurol Neurosurg Psychiatry 2002;72:162-178. <a href="https://doi.org/10.1136/jnnp.72.2.162">doi</a></li>
+<li>Barton JJ. Higher cortical visual deficits. Continuum 2014;20:922-941. <a href="https://doi.org/10.1212/01.CON.0000453311.29519.67">doi</a></li>
+<li>Kumral E et al. Spectrum of anterior cerebral artery territory infarction. Eur J Neurol 2002;9:615-624. <a href="https://doi.org/10.1046/j.1468-1331.2002.00452.x">doi</a></li>
+<li>Dubois B et al. The FAB: a Frontal Assessment Battery at bedside. Neurology 2000;55:1621-1626. <a href="https://doi.org/10.1212/wnl.55.11.1621">doi</a></li>
+</ul></section>
+</div>
+
+<script>
+(function(){
+"use strict";
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const NA=["","Non provato"],SN=[NA,["ok","Normale"],["alt","Alterato"]];
+/* id, solo ricovero, titolo, cosa dire, cosa guardare, opzioni */
+const G=[
+["Prima di tutto",[
+ ["esordio",0,"Esordio","A che ora stava bene l'ultima volta? Chiedilo a chi lo accompagna.","",[["","Scegli…"],["acuto","Improvviso, o al risveglio"],["lento","Graduale, giorni o mesi"],["fluttua","Va e viene"]]],
+ ["att",0,"Attenzione","«Mi dica i giorni della settimana al contrario» oppure «Stringa la mano ogni volta che sente la A».","Resta agganciato alla prova? Nell'afasia può fallire per il linguaggio: guarda se ti segue con lo sguardo.",[NA,["ok","Vigile e attento"],["alt","Distratto, sonnolento o fluttuante"]]],
+ ["mano",0,"Mano dominante","","",[["","Non nota"],["dx","Destra"],["sx","Sinistra o ambidestro"]]],
+ ["par",0,"Paresi","Mingazzini, braccia tese, sorriso.","",[NA,["no","Assente"],["dx","A destra"],["sx","A sinistra"]]],
+ ["campo",0,"Campo visivo","Confronto: conta le dita in ogni quadrante, un occhio alla volta.","",[NA,["no","Normale"],["dx","Deficit a destra"],["sx","Deficit a sinistra"]]]]],
+["Linguaggio",[
+ ["flu",0,"Eloquio spontaneo","«Mi racconti cosa le è successo.»","Lunghezza delle frasi, sforzo, ritmo. Non la correttezza: anche il gergo può essere fluente.",[NA,["f","Fluente"],["n","Non fluente: poche parole, con sforzo"],["m","Muto o quasi"]]],
+ ["art",0,"Articolazione","Ascolta mentre parla.","",[NA,["ok","Chiara"],["dis","Impastata, errori sempre uguali"],["apr","A tentativi, errori ogni volta diversi"]]],
+ ["comp",0,"Comprensione","Senza gesti: «Chiuda gli occhi.» Poi: «Metta la mano sinistra sull'orecchio destro.»","Se è paretico usa domande sì/no: «Siamo in inverno?»",[NA,["ok","Esegue entrambi gli ordini"],["c","Solo l'ordine semplice"],["no","Nemmeno l'ordine semplice"]]],
+ ["rip",0,"Ripetizione","«Ripeta: il bambino canta nel bosco.»","",[NA,["ok","Normale"],["alt","Alterata"]]],
+ ["den",0,"Denominazione","Mostra orologio e penna, poi cinturino e cappuccio.","Le parti sono più difficili degli oggetti interi.",[NA,["ok","Normale"],["alt","Alterata"]]],
+ ["pf",1,"Tipo di errori","Riascolta le parole sbagliate.","",[NA,["no","Nessun errore"],["fon","Sbaglia i suoni («pelta» per penna)"],["sem","Sbaglia parola («forchetta» per penna)"],["neo","Parole inventate, gergo"]]],
+ ["scr",1,"Scrittura","«Scriva una frase, quella che vuole.» Non solo la firma.","Con la mano sana.",SN],
+ ["let",1,"Lettura","Fai leggere ed eseguire: «ALZI LA MANO». Poi fagli rileggere ciò che ha scritto.","",SN]]],
+["Gesti",[
+ ["gc",0,"Gesti su comando","«Faccia il saluto militare.» «Finga di pettinarsi, come se avesse il pettine in mano.» Una mano alla volta.","Mano usata come oggetto, gesto storto o informe. Se sbaglia, correggilo una volta.",[NA,["ok","Normali"],["bi","Sbagliati con entrambe le mani"],["sx","Sbagliati solo con la sinistra"],["dx","Sbagliati solo con la destra"]]],
+ ["gi",1,"Imitazione","«Faccia come me»: ripeti gli stessi gesti, poi posizioni senza significato.","",SN],
+ ["go",1,"Oggetto vero","Dagli una penna o un pettine: «Mi faccia vedere come si usa.»","",[NA,["ok","Lo usa bene"],["alt","Lo usa male"]]],
+ ["gs",1,"Sequenza","Foglio e busta: «Prepari la lettera da spedire.»","Passaggi saltati o invertiti.",SN],
+ ["dita",1,"Destrezza delle dita","Tocca il pollice con ogni dito, in ordine. Ruota una moneta.","",[NA,["ok","Normale"],["sx","Goffa a sinistra"],["dx","Goffa a destra"]]],
+ ["bf",1,"Bocca e viso","«Soffi su un fiammifero.» «Si lecchi le labbra.» «Tossisca.»","",SN]]],
+["Spazio e consapevolezza",[
+ ["sg",0,"Sguardo e testa","Osserva mentre gli parli dai due lati.","",[NA,["ok","Liberi"],["dx","Girati a destra"],["sx","Girati a sinistra"]]],
+ ["est",0,"Stimolo doppio","Tocca le due mani, prima una alla volta e poi insieme. Ripeti muovendo le dita nei due emicampi.","Estinzione: da solo lo sente, insieme no.",[NA,["ok","Percepisce entrambi"],["sx","Perde la sinistra"],["dx","Perde la destra"]]],
+ ["conta",0,"Persone nella stanza","«Quante persone ci sono qui? Me le indichi.»","",[NA,["ok","Tutte"],["sx","Ignora la sinistra"],["dx","Ignora la destra"]]],
+ ["ano",0,"Consapevolezza","«Che problema ha oggi?» «Muove bene le due braccia?»","",[NA,["ok","Riconosce il deficit"],["alt","Lo nega o lo ignora"]]],
+ ["canc",1,"Cancellazione e bisezione","Con il foglio della sezione 7.","Da dove comincia, cosa salta, dove segna la metà.",[NA,["ok","Normali"],["sx","Trascura la sinistra"],["dx","Trascura la destra"]]],
+ ["cop",1,"Copia e orologio","«Copi il disegno.» «Disegni un orologio che segni le 11 e 10.»","",[NA,["ok","Normali"],["dis","Disegno disorganizzato"],["meta","Manca metà del disegno"]]],
+ ["abb",1,"Abbigliamento","Giacca o camice con una manica rovesciata: «Lo indossi.»","",SN]]],
+["Parietale e visivo",[
+ ["fa",1,"Riconoscere le dita","A occhi chiusi, toccane uno: «Quale dito è?» Se è afasico, fallo indicare sull'altra mano.","",SN],
+ ["ds",1,"Destra e sinistra","«Mi tocchi la spalla destra con la sua mano sinistra.»","",SN],
+ ["cal",1,"Calcolo","«100 meno 7?» «Quanto fa 12 più 9?»","",SN],
+ ["ster",1,"Oggetto in mano, a occhi chiusi","Moneta, chiave; poi un numero scritto sul palmo.","Vale solo se tatto e dolore sono conservati.",[NA,["ok","Riconosce"],["sx","Non riconosce a sinistra"],["dx","Non riconosce a destra"]]],
+ ["sim",1,"Scena complessa","Mostra una foto affollata: «Cosa succede?»","Vede un dettaglio alla volta e non l'insieme.",SN],
+ ["rea",1,"La mano verso l'oggetto","«Guardi la penna e la prenda.» Prova con entrambe le mani e nei due lati.","Atassia ottica: vede la penna ma la mano sbaglia mira. Se tocca bene il proprio naso, non è atassia cerebellare.",SN],
+ ["ocu",1,"Gli occhi verso l'oggetto","«Senza muovere la testa, guardi la penna. Ora guardi il mio dito.»","Aprassia oculare: non porta lo sguardo sul bersaglio su richiesta, ma gli occhi si muovono se gira la testa o se qualcosa lo attira.",SN],
+ ["agn",1,"Riconoscere gli oggetti","Mostra un oggetto; se non lo nomina, fallo toccare.","",[NA,["ok","Riconosce"],["vis","Riconosce al tatto, non alla vista"]]],
+ ["vol",1,"Riconoscere i volti","Un familiare in silenzio, o la foto di una persona nota.","",SN]]],
+["Frontale",[
+ ["abu",1,"Iniziativa","Quanto parla e si muove da solo?","",[NA,["ok","Normale"],["alt","Molto ridotta"]]],
+ ["lur",1,"Sequenza di Luria","Pugno, taglio, palmo: tre volte insieme, poi da solo.","Perseverazioni, sequenza persa.",SN],
+ ["pre",1,"Prensione","Sfiora il palmo: «Non mi stringa la mano.»","",[NA,["ok","Assente"],["alt","Presente"]]]]]
+];
+const T={};
+$("f").innerHTML=G.map((g,gi)=>'<fieldset class="box" data-g="'+gi+'"><legend>'+g[0]+'</legend>'+g[1].map(t=>{T[t[0]]=t;return '<div class="t" data-r="'+t[1]+'"><label for="t-'+t[0]+'"><b>'+t[2]+'</b></label>'+(t[3]?'<p>'+t[3]+'</p>':"")+(t[4]?'<p class="g">'+t[4]+'</p>':"")+'<select id="t-'+t[0]+'">'+t[5].map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join("")+'</select></div>'}).join("")+'</fieldset>').join("");
+const el=k=>$("t-"+k);
+let ric=false;
+const v=k=>(!ric&&T[k][1])?"":el(k).value;
+const LATO={dx:"destra",sx:"sinistra"},ALTRO={dx:"sx",sx:"dx"},EMI={sx:"sinistro",dx:"destro"};
+
+function agg(){
+ ric=document.querySelector("input[name=m]:checked").value==="ric";
+ document.querySelectorAll(".t").forEach(e=>e.hidden=!ric&&e.dataset.r==="1");
+ document.querySelectorAll("fieldset").forEach(f=>f.hidden=![...f.querySelectorAll(".t")].some(e=>!e.hidden));
+ document.querySelectorAll(".t select").forEach(s=>{s.classList.toggle("si",!!s.value);});
+ const O=[],R=(c,t,b,s)=>O.push([c,t,b,s||""]),H={sx:0,dx:0},nomi=[],segno=(n,h)=>{nomi.push(n);if(h)H[h]++};
+ const flu=v("flu"),comp=v("comp"),rip=v("rip"),den=v("den"),art=v("art"),scr=v("scr"),let_=v("let"),par=v("par"),campo=v("campo"),att=v("att");
+ const capisce=comp==="ok"||comp==="c",nf=flu==="n"||flu==="m";
+
+ /* ---- linguaggio ---- */
+ let af="",dove="";
+ const emi=v("mano")==="sx"?" Nel mancino il linguaggio è spesso a sinistra ma può essere a destra o bilaterale.":"";
+ const A=(n,sede,nota)=>{af=n;dove=sede;R("info",n,sede,(nota||"")+emi)};
+ const almeno=comp==="no"||comp==="c"||rip==="alt"||den==="alt"||flu==="n"||["fon","sem","neo"].includes(v("pf"));
+ if(flu&&comp&&rip){
+  if(flu==="m"&&rip==="alt"&&capisce)R("info","Mutismo o quasi, con comprensione conservata","Non basta per dare un nome all'afasia","Può essere una Broca grave, un'aprassia verbale, un'anartria o un'abulia. "+(scr==="ok"?"Scrive bene: il linguaggio è conservato, quindi pensa ad anartria o aprassia verbale.":"Fallo scrivere: se scrive bene, il linguaggio è conservato.")),scr==="ok"||segno("mutismo con comprensione conservata","sx");
+  else if(nf&&comp==="no"&&rip==="alt")A("Afasia globale","Lesione ampia perisilviana sinistra; di solito tronco o rami principali della cerebrale media","È il quadro più grave. Se mancano paresi e deficit di campo, pensa a lesioni multiple, emboliche.");
+  else if(nf&&comp==="no"&&rip==="ok")A("Afasia transcorticale mista","Zone di confine attorno all'area del linguaggio di sinistra","Può ripetere a eco. Cerca ipoperfusione: pressione, carotide sinistra.");
+  else if(nf&&capisce&&rip==="alt"){
+   if(scr==="ok"&&comp==="ok"&&art!=="ok"&&art)R("info",art==="apr"?"Aprassia verbale probabile":"Disartria grave probabile",art==="apr"?"Frontale inferiore e insula anteriore sinistre":"Vie motorie della parola: capsula, tronco, corteccia motoria, cervelletto","Scrive e capisce bene, quindi il linguaggio sembra conservato."),segno(art==="apr"?"aprassia verbale":"disartria",art==="apr"?"sx":"");
+   else A("Afasia di Broca","Frontale inferiore e insula di sinistra; ramo superiore della cerebrale media",comp==="c"?"Sbaglia gli ordini complessi: è tipico anche della Broca.":"Prova una frase passiva: spesso lì la comprensione cede.")}
+  else if(nf&&capisce&&rip==="ok")A("Afasia transcorticale motoria","Frontale mediale sinistra, davanti o sopra l'area di Broca; pensa alla cerebrale anteriore","Parla poco ma ripete bene. Se è soprattutto privo di iniziativa, considera l'abulia. Guarda se la paresi prevale alla gamba destra.");
+  else if(flu==="f"&&comp==="no"&&rip==="alt")A("Afasia di Wernicke","Temporale superiore posteriore sinistra; ramo inferiore della cerebrale media",par==="no"?"Senza paresi è facile scambiarla per confusione o disturbo psichiatrico.":"");
+  else if(flu==="f"&&comp==="no"&&rip==="ok")A("Afasia transcorticale sensitiva","Confine tra cerebrale media e posteriore di sinistra, temporo-parieto-occipitale","Come la Wernicke, ma ripete. Si vede anche nelle demenze.");
+  else if(flu==="f"&&capisce&&rip==="alt")A("Afasia di conduzione","Temporo-parietale sinistra (giro sopramarginale, fascicolo arcuato)",v("pf")==="fon"?"Gli errori di suono sono tipici.":"Cerca errori di suono con tentativi di correggersi.");
+  else if(flu==="f"&&comp==="c"&&rip==="ok")A("Afasia fluente lieve","Sede non definibile con queste prove","Tra anomica e transcorticale sensitiva lieve. Conta anche l'attenzione: gli ordini complessi la richiedono.");
+  else if(flu==="f"&&comp==="ok"&&rip==="ok"&&(den==="alt"||v("pf")==="sem"))A("Afasia anomica","Localizza poco: rete del linguaggio di sinistra, anche sottocorticale",v("pf")==="sem"?"Le parole sbagliate ma vicine per significato sono coerenti.":"Può essere anche l'esito di un'altra afasia in recupero.");
+  else if(almeno)R("info","Alterazioni del linguaggio senza un tipo preciso","Emisfero sinistro, sede da definire","Il quadro non rientra nei tipi classici: succede in circa un caso su quattro."),af="Alterazione del linguaggio non classificabile";
+  else if(!den)R("info","Le tre prove principali sono normali","Prova anche la denominazione","L'afasia anomica si vede solo lì.");
+  else R("ok","Nessuna afasia evidente con queste prove","",ric?"":"Un'afasia lieve può sfuggire: al ricovero aggiungi scrittura e lettura.");
+  if(af)segno(af,"sx");
+ }else if(almeno){
+  const m=[!flu&&"eloquio",!comp&&"comprensione",!rip&&"ripetizione"].filter(Boolean);
+  R("info","Possibile afasia","Per il tipo manca: "+m.join(", "),"Bastano tre prove: parla fluente, capisce, ripete.");segno("possibile afasia","sx");af="Possibile afasia";
+ }
+ if(art==="dis"&&!O.some(o=>/Disartria/.test(o[1]))){const pura=!af&&flu&&comp==="ok"&&rip&&den==="ok";R("",af?"C'è anche disartria":"Disartria",pura&&scr==="ok"?"Il linguaggio è conservato: scrive e nomina bene":"Fai scrivere una frase",scr==="alt"?"Scrive male: se non è colpa della mano, c'è anche un'afasia.":scr==="ok"?"Non è un segno corticale: cerca segni di tronco, cervelletto e capsula.":"Se scrive bene è solo disartria, se sbaglia anche lì è afasia.");nomi.push("disartria")}
+ if(art==="apr"&&!O.some(o=>/Aprassia verbale/.test(o[1]))){R("","Possibile aprassia verbale","Frontale inferiore e insula anteriore sinistre","Difficile da separare dagli errori di suono dell'afasia: spesso coesistono.");segno("possibile aprassia verbale","sx")}
+
+ /* ---- lettura e scrittura ---- */
+ const ling=!!af&&!/anomica/.test(af);
+ if(let_==="alt"&&scr==="ok"&&!ling){R("info","Alessia senza agrafia","Occipitale sinistra e splenio del corpo calloso; cerebrale posteriore",campo==="dx"?"L'emianopsia destra è coerente.":"Controlla il campo visivo destro.");segno("alessia senza agrafia","sx")}
+ else if(let_==="alt"&&scr==="alt"&&!ling){R("info","Alessia con agrafia","Parietale inferiore sinistra","Esclusi scolarità, vista e mano paretica.");segno("alessia con agrafia","sx")}
+
+ /* ---- Gerstmann ---- */
+ const ge=[["fa","agnosia delle dita"],["ds","confusione destra-sinistra"],["cal","acalculia"],["scr","agrafia"]].filter(x=>v(x[0])==="alt").map(x=>x[1]);
+ if(ge.length===4)R("info","Sindrome di Gerstmann completa","Parietale inferiore sinistra, giro angolare e sostanza bianca sottostante",af?"Con un'afasia ogni segno può dipendere dal linguaggio: valore localizzatorio ridotto.":""),segno("sindrome di Gerstmann","sx");
+ else if(ge.length>=2)R("","Gerstmann incompleta ("+ge.length+" su 4)",ge.join(", "),"Orienta alla regione parietale sinistra, ma da sola localizza meno."+(af?" L'afasia può spiegare questi errori.":"")),segno("segni di Gerstmann: "+ge.join(", "),"sx");
+ else if(ge.length&&!(ge[0]==="agrafia"&&(af||let_==="alt")))R("",ge[0].charAt(0).toUpperCase()+ge[0].slice(1)+" isolata","Poco localizzante da sola","Completa gli altri segni di Gerstmann."),nomi.push(ge[0]);
+
+ /* ---- gesti ---- */
+ const gc=v("gc"),gi=v("gi"),go=v("go"),gs=v("gs");
+ if(gc&&gc!=="ok"){
+  const dub=comp==="no"?"Non capisce gli ordini: il gesto su comando non è valutabile. Prova l'imitazione e l'oggetto vero.":"";
+  if(comp==="no"&&gi!=="alt"&&go!=="alt")R("","Gesti su comando non valutabili","La comprensione è compromessa",dub);
+  else if(gc==="bi"){
+   if(go==="alt"||gs==="alt")R("info","Aprassia con componente ideativa","Rete sinistra: premotoria, prefrontale, temporale media, parietale","Sbaglia anche con l'oggetto vero o nella sequenza. "+(v("esordio")==="lento"?"Con esordio graduale pensa a una demenza.":"")),segno("aprassia con componente ideativa","sx");
+   else R("info","Aprassia ideomotoria"+(go==="ok"?"":" probabile"),"Parietale inferiore o premotoria di sinistra",go==="ok"?"Con l'oggetto vero migliora: è tipico.":"Dagli l'oggetto vero: nell'ideomotoria migliora, nell'ideativa no."),segno("aprassia ideomotoria"+(go==="ok"?"":" probabile"),"sx")}
+  else if(par===gc)R("","Gesti sbagliati solo a "+LATO[gc],"Lì c'è una paresi: non puoi chiamarla aprassia","Conta la mano sana: se sbaglia anche quella, è aprassia.");
+  else if(gc==="sx"&&v("dita")!=="sx")R("info","Possibile aprassia callosale","Corpo calloso anteriore; cerebrale anteriore","Vale se la mano sinistra non ha paresi, atassia o deficit sensitivo. Con l'imitazione e l'oggetto di solito va meglio. Se è trascurata per negligenza, non conta."),segno("possibile aprassia callosale della mano sinistra","");
+  else if(v("dita")!==gc)R("","Gesti sbagliati solo a "+LATO[gc],"Prima escludi paresi lieve, deficit sensitivo, atassia","Se la mano è solo goffa, prova la destrezza delle dita.");
+ }else if(gs==="alt"||go==="alt"){R("info","Uso degli oggetti o sequenza alterati",go==="alt"?"Possibile aprassia ideativa":"Aprassia ideativa o deficit frontale","Una sequenza sbagliata si vede anche con disattenzione, delirium e demenza.");segno("uso degli oggetti o sequenza alterati","")}
+ else if(gi==="alt"){R("","Imitazione alterata","Poco localizzante da sola","L'imitazione delle posizioni può fallire anche con lesioni destre, per il deficit spaziale.");nomi.push("imitazione di gesti alterata")}
+ const di=v("dita");if(di==="sx"||di==="dx"){if(par===di)R("","Dita goffe a "+LATO[di],"C'è una paresi dallo stesso lato","Non attribuibile ad aprassia.");else R("info","Possibile aprassia melocinetica a "+LATO[di],"Premotoria "+LATO[ALTRO[di]],"Esclusi paresi, bradicinesia e deficit sensitivo."+(v("esordio")==="lento"?" Con esordio lento e asimmetrico pensa alla sindrome corticobasale.":"")),segno("possibile aprassia melocinetica a "+LATO[di],ALTRO[di])}
+ if(v("bf")==="alt"){R("info","Aprassia buccofacciale","Premotoria ventrale, più spesso sinistra",comp==="no"?"La comprensione è compromessa: verifica con l'imitazione.":"Spesso si associa a un'afasia non fluente.");segno("aprassia buccofacciale","sx")}
+
+ /* ---- spazio ---- */
+ const NE={sx:[],dx:[]};
+ [["conta","non conta le persone"],["canc","trascura il lato nella cancellazione o nella bisezione"]].forEach(x=>{if(NE[v(x[0])])NE[v(x[0])].push(x[1])});
+ const sg=v("sg"),est=v("est");
+ if(sg==="dx"||sg==="sx")NE[ALTRO[sg]].push("sguardo e testa girati a "+LATO[sg]);
+ ["sx","dx"].forEach(l=>{const c=[...NE[l]];if(est===l)c.push("estinzione");
+  const vere=NE[l].filter(x=>!/sguardo/.test(x)).length;
+  if(vere||(NE[l].length&&est===l)){R("info","Negligenza spaziale "+LATO[l],"Emisfero "+EMI[ALTRO[l]]+"; di solito cerebrale media"+(l==="sx"?" (parietale, temporale o frontale)":""),"Segni: "+c.join(", ")+"."+(campo===l?" C'è anche un deficit di campo: controlla che non spieghi tutto.":"")+(l==="dx"?" La negligenza destra è meno frequente e più breve.":""));segno("negligenza spaziale "+LATO[l],ALTRO[l])}
+  else if(est===l){R("info","Estinzione a "+LATO[l],"Emisfero "+EMI[ALTRO[l]],"Può esserci senza negligenza. Vale se lo stimolo singolo è percepito.");segno("estinzione a "+LATO[l],ALTRO[l])}
+  else if(NE[l].length){R("","Sguardo deviato a "+LATO[ALTRO[l]],par===ALTRO[l]?"Verso il lato paretico: crisi o lesione del ponte":par===l?"Con la paresi dal lato opposto: lesione frontale dell'emisfero "+EMI[ALTRO[l]]:"Lesione dell'emisfero "+EMI[ALTRO[l]]+", oppure crisi dell'emisfero opposto",par===ALTRO[l]?"In una lesione emisferica lo sguardo va invece dal lato opposto alla paresi: pensa a EEG e fossa posteriore.":"Lo sguardo va verso la lesione emisferica, si allontana dal focolaio di una crisi.");if(par!==ALTRO[l])nomi.push("sguardo deviato a "+LATO[ALTRO[l]]);else nomi.push("sguardo deviato verso il lato paretico")}
+ });
+ const lnt=v("cop");
+ if(lnt==="meta")R("","Manca metà del disegno","Segno di negligenza, se il lato è sempre lo stesso","Se manca la sinistra, l'emisfero è il destro."),nomi.push("omissione di metà del disegno");
+ if(lnt==="dis")R("info","Aprassia costruttiva","Parietale, più spesso destra","Con lesione destra il disegno è disorganizzato, con lesione sinistra semplificato. Frequente anche nelle demenze."),segno("aprassia costruttiva","");
+ if(v("abb")==="alt")R("info","Aprassia dell'abbigliamento","Parietale destra","È un disturbo visuospaziale: spesso c'è anche negligenza."),segno("aprassia dell'abbigliamento","dx");
+ if(v("ano")==="alt")R("",af&&/Wernicke|sensitiva|globale/i.test(af)?"Non riconosce il deficit":"Anosognosia",af&&/Wernicke|sensitiva|globale/i.test(af)?"Frequente nelle afasie con cattiva comprensione":"Più spesso emisfero destro","Attenzione: riferirà sintomi minori di quelli reali."),nomi.push("scarsa consapevolezza del deficit");
+
+ /* ---- parietale e visivo ---- */
+ const ss=v("ster");if(ss==="sx"||ss==="dx"){R("info","Astereognosia o agrafestesia a "+LATO[ss],"Parietale "+LATO[ALTRO[ss]],"Solo se la sensibilità elementare è conservata.");segno("astereognosia o agrafestesia a "+LATO[ss],ALTRO[ss])}
+ const ba=[["sim","simultanagnosia"],["rea","atassia ottica"],["ocu","aprassia oculare"]].filter(x=>v(x[0])==="alt").map(x=>x[1]);
+ if(ba.length>1)R("info",ba.length===3?"Sindrome di Bálint completa":"Sindrome di Bálint parziale: "+ba.join(" e "),"Parieto-occipitale bilaterale",(v("esordio")==="lento"?"Con esordio graduale pensa all'atrofia corticale posteriore.":"Nell'acuto pensa a infarti di confine e PRES.")+" Escludi un grave deficit visivo."),nomi.push("elementi di sindrome di Bálint");
+ else if(ba.length)R("",ba[0].charAt(0).toUpperCase()+ba[0].slice(1),"Parieto-occipitale","Cerca gli altri elementi della sindrome di Bálint."),nomi.push(ba[0]);
+ if(v("agn")==="vis")R("info","Agnosia visiva per gli oggetti","Occipito-temporale ventrale, spesso bilaterale","Vale se l'acuità visiva è sufficiente."),nomi.push("agnosia visiva");
+ if(v("vol")==="alt")R("info","Prosopoagnosia","Fusiforme, occipito-temporale destra o bilaterale","Dalla voce dovrebbe riconoscerli."),segno("prosopoagnosia","dx");
+
+ /* ---- frontale ---- */
+ const fr=[["abu","iniziativa ridotta"],["lur","sequenza di Luria alterata"],["pre","prensione forzata"]].filter(x=>v(x[0])==="alt").map(x=>x[1]);
+ if(fr.length)R(fr.length>1?"info":"","Segni frontali",fr.join(", "),"Frontale mediale o prefrontale; pensa alla cerebrale anteriore. Per approfondire: FAB, circa 10 minuti."+(gc==="bi"&&v("lur")==="alt"?" La Luria può fallire anche per l'aprassia.":"")),nomi.push(...fr);
+
+ /* ---- avvisi in testa ---- */
+ const W=[],w=(c,t,b,s)=>W.push([c,t,b,s||""]);
+ const corticale=nomi.some(n=>n!=="disartria"),es=v("esordio"),disabile=corticale||par==="dx"||par==="sx"||campo==="dx"||campo==="sx"||nomi.length;
+ if((es==="acuto"||es==="fluttua")&&disabile)w("bad","Esordio "+(es==="acuto"?"improvviso":"fluttuante")+": percorso ictus subito","Ora dell'ultima volta in cui stava bene, glicemia, TC e angio-TC",es==="fluttua"?"Può essere anche una crisi o uno stato non convulsivo.":(af?"Un'afasia è invalidante anche con NIHSS basso. ":"")+"Se le immagini non spiegano il quadro, EEG: può essere una crisi.");
+ if(!es&&disabile)w("warn","Manca l'esordio","Se è improvviso, è un sospetto ictus fino a prova contraria","");
+ const van=(par==="dx"||par==="sx")&&(!!af||campo==="dx"||campo==="sx"||nomi.some(n=>/negligenza|estinzione|sguardo deviato a/.test(n)));
+ if(van&&es!=="lento")w("bad","Paresi più segno corticale o visivo","Possibile occlusione di un grande vaso: angio-TC senza ritardo","Se la paresi è del braccio corrisponde al VAN positivo; nello studio pilota su 62 pazienti sensibilità 100%, specificità 90%.");
+ if(att==="alt")w("warn","Non è attento","Le altre prove valgono poco",af&&flu==="f"?"Può essere delirium, ma un eloquio fluente senza senso e a esordio improvviso può essere una Wernicke.":"Pensa a delirium, sedazione o crisi. Ripeti quando è più vigile.");
+ if(es==="lento"&&corticale)w("info","Esordio graduale","Pensa a tumore, demenza, sindrome corticobasale o afasia progressiva","Vedi <a href=\"criteri_demenze.html\">Criteri diagnostici</a>.");
+ if(par==="sx"&&af)w("warn","Afasia con paresi sinistra","Non torna con una sola lesione sinistra","Pensa a dominanza destra (afasia crociata), lesioni bilaterali o un errore di lato.");
+ if(H.sx&&H.dx)w("warn","Segni di entrambi gli emisferi","Lesioni multiple, zone di confine o causa diffusa","Emboli, ipoperfusione, demenza, encefalopatia; oppure una delle prove è falsata dal linguaggio o dall'attenzione.");
+ else if(H.sx>1||H.dx>1)w("info","I segni convergono sull'emisfero "+(H.sx?"sinistro":"destro"),(H.sx||H.dx)+" segni concordanti","");
+ const provate=Object.keys(T).filter(k=>v(k)).length;
+ if(!provate)w("info","Comincia dalle prove qui sopra","L'esito compare man mano che segni i risultati","");
+ else if(!O.length&&!W.length){const cog=["flu","comp","rip","den","gc","est","conta"].filter(k=>v(k)).length;w(cog===7?"ok":"info",cog===7?"Nessun deficit corticale evidente":"Nessun deficit con le prove segnate",cog===7?"":"Prove essenziali fatte: "+cog+" su 7",cog===7?"":"")}
+ $("out").innerHTML=[...W,...O].map(o=>'<div class="r '+o[0]+'"><b>'+o[1]+'</b>'+(o[2]?'<div>'+o[2]+'</div>':"")+(o[3].trim()?'<small>'+o[3]+'</small>':"")+'</div>').join("");
+
+ /* ---- testo ---- */
+ const L=[];
+ const f1=[];if(att)f1.push(att==="ok"?"Vigile e attento":"Attenzione ridotta");if(v("mano"))f1.push(v("mano")==="dx"?"destrimane":"mancino o ambidestro");if(f1.length)L.push(f1.join(", ")+".");
+ const l=[];if(flu)l.push("eloquio "+({f:"fluente",n:"non fluente",m:"pressoché assente"})[flu]);if(art)l.push("articolazione "+({ok:"nella norma",dis:"disartrica",apr:"incostante, con tentativi"})[art]);if(comp)l.push("comprensione "+({ok:"nella norma",c:"alterata per ordini complessi",no:"alterata anche per ordini semplici"})[comp]);
+ if(rip)l.push("ripetizione "+(rip==="ok"?"nella norma":"alterata"));if(den)l.push("denominazione "+(den==="ok"?"nella norma":"alterata"));if(v("pf")&&v("pf")!=="no")l.push(({fon:"parafasie fonemiche",sem:"parafasie semantiche",neo:"neologismi"})[v("pf")]);if(scr)l.push("scrittura "+(scr==="ok"?"nella norma":"alterata"));if(let_)l.push("lettura "+(let_==="ok"?"nella norma":"alterata"));
+ if(l.length)L.push("Linguaggio: "+l.join("; ")+".");
+ const g=[];if(gc)g.push("gesti su comando "+({ok:"nella norma",bi:"alterati bilateralmente",sx:"alterati con la mano sinistra",dx:"alterati con la mano destra"})[gc]);if(gi)g.push("imitazione "+(gi==="ok"?"nella norma":"alterata"));if(go)g.push("uso dell'oggetto reale "+(go==="ok"?"corretto":"alterato"));if(gs)g.push("sequenza di azioni "+(gs==="ok"?"corretta":"alterata"));if(di)g.push("destrezza delle dita "+(di==="ok"?"nella norma":"ridotta a "+LATO[di]));if(v("bf"))g.push("prassie buccofacciali "+(v("bf")==="ok"?"nella norma":"alterate"));
+ if(g.length)L.push("Prassie: "+g.join("; ")+".");
+ const s=[];if(campo)s.push("campo visivo "+(campo==="no"?"nella norma al confronto":"ridotto a "+LATO[campo]));if(sg)s.push(sg==="ok"?"sguardo libero":"sguardo e capo deviati a "+LATO[sg]);if(est)s.push(est==="ok"?"non estinzione":"estinzione a "+LATO[est]);if(v("conta"))s.push(v("conta")==="ok"?"esplora tutta la stanza":"non esplora lo spazio a "+LATO[v("conta")]);if(v("canc"))s.push("cancellazione e bisezione "+(v("canc")==="ok"?"nella norma":"con omissioni a "+LATO[v("canc")]));if(lnt)s.push("copia e orologio "+({ok:"nella norma",dis:"disorganizzati",meta:"con omissione di una metà"})[lnt]);if(v("abb"))s.push("abbigliamento "+(v("abb")==="ok"?"corretto":"alterato"));if(v("ano"))s.push(v("ano")==="ok"?"consapevole del deficit":"scarsa consapevolezza del deficit");
+ if(s.length)L.push("Spazio e consapevolezza: "+s.join("; ")+".");
+ const p=[],q=(k,n,ok,ko)=>{if(v(k))p.push(n+" "+(v(k)==="ok"?ok:ko))};
+ q("fa","riconoscimento delle dita","nella norma","alterato");q("ds","orientamento destra-sinistra","nella norma","alterato");q("cal","calcolo","nella norma","alterato");if(ss)p.push(ss==="ok"?"stereognosia nella norma":"astereognosia o agrafestesia a "+LATO[ss]);q("sim","visione d'insieme","nella norma","alterata");q("rea","raggiungimento sotto guida visiva","nella norma","alterato");q("ocu","spostamento volontario dello sguardo sul bersaglio","nella norma","alterato");q("agn","riconoscimento visivo degli oggetti","nella norma","alterato, conservato al tatto");q("vol","riconoscimento dei volti","nella norma","alterato");q("abu","iniziativa","nella norma","ridotta");q("lur","sequenza di Luria","nella norma","alterata");q("pre","riflesso di prensione","assente","presente");
+ if(p.length)L.push("Altre funzioni corticali: "+p.join("; ")+".");
+ if(par)L.push(par==="no"?"Non paresi.":"Paresi a "+LATO[par]+".");
+ if(nomi.length)L.push("Quadro compatibile con: "+[...new Set(nomi)].map(x=>x.charAt(0).toLowerCase()+x.slice(1)).join("; ")+".");
+ $("txt").value=L.join("\n");
+}
+$("f").addEventListener("change",agg);document.querySelectorAll("input[name=m]").forEach(e=>e.addEventListener("change",agg));
+const NORM={esordio:"",mano:"",par:"no",campo:"no",flu:"f",pf:"no"};
+$("norm").onclick=()=>{Object.keys(T).forEach(k=>{if((ric||!T[k][1])&&!el(k).value)el(k).value=k in NORM?NORM[k]:"ok"});agg()};
+$("zero").onclick=()=>{$("f").reset();agg()};
+$("copia").onclick=async()=>{const t=$("txt"),b=$("copia");let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.select();try{ok=document.execCommand("copy")}catch(x){}}b.textContent=ok?"Copiato":"Seleziona il testo e copialo";setTimeout(()=>b.textContent="Copia il testo",2500)};
+
+/* ---------- foglio ---------- */
+let S='<svg viewBox="0 0 210 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Foglio con una frase da leggere, una da scrivere, un disegno da copiare, una riga da dividere e lineette da barrare"><rect width="210" height="285" fill="#fff"/><g fill="none" stroke="#111" stroke-width=".7" stroke-linecap="round">';
+S+='<path d="M15 44H195M15 56H195"/>';
+S+='<path d="M22 82h26v26h-26zM34 72h26v26h-26zM22 82l12-10M48 82l12-10M48 108l12-10M22 108l12-10"/><rect x="112" y="68" width="78" height="46" stroke-dasharray="1.5 2" stroke-width=".3"/>';
+S+='<path d="M25 134H185" stroke-width="1"/>';
+const ang=[20,75,130,45,160,100,5,60,145,85];
+for(let r=0;r<6;r++)for(let c=0;c<7;c++){const x=25+c*26.6+((r*7+c*5)%5-2)*1.8,y=164+r*20+((r*3+c*4)%5-2)*1.7,a=ang[(r*7+c*3)%10]*Math.PI/180,d=5;S+='<path stroke-width=".9" d="M'+(x-d*Math.cos(a)).toFixed(1)+' '+(y-d*Math.sin(a)).toFixed(1)+'L'+(x+d*Math.cos(a)).toFixed(1)+' '+(y+d*Math.sin(a)).toFixed(1)+'"/>'}
+S+='</g><g font-family="Arial,sans-serif" fill="#111"><text x="105" y="22" font-size="13" font-weight="700" text-anchor="middle">ALZI LA MANO</text><g font-size="3.4" fill="#555"><text x="15" y="33">Scriva una frase</text><text x="15" y="66">Copi il disegno</text><text x="15" y="126">Segni la metà della riga</text><text x="15" y="150">Barri tutte le lineette</text></g></g></svg>';
+$("svg").innerHTML=S;
+$("stampa").onclick=()=>window.print();
+agg();
+})();
+</script>
+</body>
+</html>
