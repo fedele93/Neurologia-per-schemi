@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Referto EEG guidato</title>
+<meta name="description" content="Strumento per scrivere il referto EEG dell'adulto: attività di fondo, sonno, anomalie lente ed epilettiformi con criteri IFCN, pattern periodici e ritmici ACNS 2021, prove di attivazione, conclusioni e controlli di coerenza.">
+<meta name="theme-color" content="#1B365D">
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5f8,#11131a);--card:light-dark(#fff,#1a1d27);--ink:light-dark(#1a1c22,#e8e9ef);
+--mute:light-dark(#5b6070,#a2a7b8);--line:light-dark(#dcdfe8,#2e3242);--acc:light-dark(#1b365d,#9db9e8);
+--accbg:light-dark(#e8eef8,#1f2a40);--warn:light-dark(#9a3412,#fdba74);--warnbg:light-dark(#fff4e8,#33241a);
+--bad:light-dark(#991b1b,#fca5a5);--badbg:light-dark(#fee2e2,#3b1a1a);
+--ok:light-dark(#166534,#86efac);--okbg:light-dark(#dcfce7,#14351f);--head:light-dark(#eef0f5,#222636)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 48px}
+header.top{padding:22px 0 6px}
+.home{font-size:.9rem;color:var(--acc);text-decoration:none}
+h1{font-size:1.7rem;line-height:1.2;margin:6px 0 6px;color:var(--acc);letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 12px;font-size:.95rem}
+.avviso{background:var(--warnbg);color:var(--warn);border-left:4px solid var(--warn);padding:10px 12px;border-radius:6px;font-size:.92rem;margin:0 0 6px}
+nav.indice{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+nav.indice a{font-size:.85rem;text-decoration:none;padding:6px 10px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--acc)}
+section{margin-top:28px;scroll-margin-top:12px}
+h2{font-size:1.25rem;margin:0 0 10px;color:var(--acc);border-bottom:2px solid var(--line);padding-bottom:6px}
+h3{font-size:1.02rem;margin:16px 0 6px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-left:1.25em}
+li{margin:5px 0}
+a{color:var(--acc)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:8px 0}
+.checks{display:grid;grid-template-columns:1fr;gap:4px;margin-top:6px}
+.checks label{display:flex;align-items:flex-start;gap:10px;font-size:.95rem;color:var(--ink);margin:0;min-height:36px;padding:4px 0}
+.checks input{width:20px;height:20px;margin:2px 0 0;flex:0 0 auto}
+.gtitle{font-size:.85rem;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.03em;margin:12px 0 2px}
+.hint{font-size:.82rem;color:var(--mute);margin-top:6px}
+.out{margin-top:12px;display:grid;gap:8px}
+.r{border-radius:9px;padding:10px 12px;border-left:4px solid var(--line);background:var(--head)}
+.r b{font-size:1.05rem}
+.r.ok{background:var(--okbg);border-color:var(--ok)}
+.r.warn{background:var(--warnbg);border-color:var(--warn)}
+.r.bad{background:var(--badbg);border-color:var(--bad)}
+.r.info{background:var(--accbg);border-color:var(--acc)}
+.r small{display:block;color:var(--mute);font-size:.88rem;margin-top:3px}
+.tw{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--head);font-weight:600}
+tr:last-child td{border-bottom:0}
+table.big{font-size:.8rem}table.big th,table.big td{padding:6px 5px}
+.fonti{font-size:.85rem;color:var(--mute)}
+.fonti li{margin:4px 0}
+button{font:inherit;font-size:.9rem;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--acc);min-height:40px;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(3,1fr)}}
+.grid>div{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+label{display:block;font-size:.88rem;color:var(--mute);margin:10px 0 4px}
+input[type=text],input[type=number],select,textarea{width:100%;min-width:0;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px}
+textarea{line-height:1.5;resize:vertical}
+#testo{background:var(--card);font-size:.95rem;margin-top:10px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+[hidden]{display:none!important}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{margin:0;position:relative}.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;height:100%;padding:8px;border:1px solid var(--line);border-radius:10px;color:var(--ink)}
+.seg input:checked+span{background:var(--accbg);border-color:var(--acc);color:var(--acc);font-weight:600}
+.seg input:focus-visible+span{outline:3px solid var(--acc)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+button.prim{background:var(--acc);color:var(--card);border-color:var(--acc);font-weight:600;flex:1}
+.rep{border-left:4px solid var(--acc);scroll-margin-top:12px}.rh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+@media(max-width:719px){.grid>div:has(#q,#cont,#simm,#cls,#hv,#sli,#reatc,#cambi,#hvn,[data-k=dist],[data-k=prev],[data-k=plus],[data-k=quanto],[data-k=farm]){grid-column:1/-1}}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 14px;margin:8px 0}
+summary{cursor:pointer;padding:12px 0;font-weight:600;color:var(--acc)}details[open]{padding-bottom:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="home" href="../index.html">← Neurologia per schemi</a>
+<h1>Referto EEG guidato</h1>
+<p class="sub">Scegli i reperti che hai visto: la pagina compone il referto in italiano, applica i criteri numerici e segnala ciò che manca o non torna.</p>
+<p class="avviso">Per l'adulto. Non legge il tracciato: mette in ordine ciò che hai osservato tu, e il referto va riletto e firmato dal medico. <b>Non inserire dati identificativi del paziente.</b> Nulla viene salvato o inviato: chiudendo la pagina il testo si perde.</p>
+<nav class="indice" aria-label="Sezioni">
+<a href="#esame">Esame</a><a href="#fondo">Fondo</a><a href="#sonno">Sonno</a><a href="#reperti">Reperti</a><a href="#prove">Attivazioni</a><a href="#varianti">Varianti</a><a href="#conclusioni">Conclusioni</a><a href="#referto">Referto</a><a href="#guida">Guida</a><a href="#fonti">Fonti</a>
+</nav>
+</header>
+
+<form id="f" autocomplete="off" onsubmit="return false">
+<section id="esame">
+<h2>1. Esame e quesito</h2>
+<div class="box">
+<div class="seg" role="radiogroup" aria-label="Contesto">
+<label><input type="radio" name="ctx" value="std" checked><span>EEG standard o in sonno</span></label>
+<label><input type="radio" name="ctx" value="crit"><span>Paziente critico o in coma</span></label>
+</div>
+<div class="btns"><button type="button" id="p-veglia">Parti da: normale in veglia</button><button type="button" id="p-sonno">Parti da: normale in veglia e sonno</button><button type="button" id="azzera">Azzera</button></div>
+<p class="hint">I modelli "normale" compilano solo le voci descrittive. Frequenza, ampiezza e durata restano da inserire, e ogni voce va confermata sul tracciato.</p>
+<div class="grid">
+<div><label for="eta">Età (anni)</label><input id="eta" type="number" inputmode="numeric" min="0" max="110"></div>
+<div><label for="durata">Durata (minuti)</label><input id="durata" type="number" inputmode="numeric" min="0"></div>
+<div><label for="tipo">Tipo di esame</label><select id="tipo"><option value="EEG standard">EEG standard</option><option value="EEG dopo privazione di sonno">Dopo privazione di sonno</option><option value="EEG in sonno">In sonno</option><option value="Video-EEG">Video-EEG</option><option value="EEG dinamico">EEG dinamico (ambulatoriale)</option><option value="EEG prolungato">Prolungato o continuo</option></select></div>
+<div><label for="elettrodi">Elettrodi</label><select id="elettrodi"><option value="sistema internazionale 10-20">10-20</option><option value="montaggio IFCN a 25 elettrodi">IFCN a 25 elettrodi</option><option value="montaggio ridotto">Montaggio ridotto</option></select></div>
+<div><label for="q">Quesito</label><select id="q"><option value="">Scegli…</option><option value="epi">Sospetta epilessia o prima crisi</option><option value="nota">Epilessia nota, controllo</option><option value="ncse">Sospetto stato non convulsivo</option><option value="encef">Confusione o encefalopatia</option><option value="arresto">Dopo arresto cardiaco</option><option value="altro">Altro</option></select></div>
+<div><label for="stato">Stato all'inizio</label><select id="stato"><option value="">Scegli…</option><option>vigile e collaborante</option><option>vigile, poco collaborante</option><option>sonnolento</option><option>confuso</option><option>in sonno</option><option>soporoso</option><option>in coma</option></select></div>
+</div>
+<label for="qt">Notizie cliniche e quesito, in breve</label><input id="qt" type="text" placeholder="es. due episodi di perdita di contatto; RM encefalo negativa">
+<label for="farmaci">Farmaci attivi sul SNC</label><input id="farmaci" type="text" placeholder="es. levetiracetam 500 mg x2; nessuno">
+<div class="grid crit">
+<div><label for="sed">Sedazione</label><select id="sed"><option value="">Scegli…</option><option value="no">Assente o sospesa da tempo</option><option value="si">In corso o recente</option></select></div>
+<div><label for="sedt">Farmaco e dose</label><input id="sedt" type="text" placeholder="es. propofol 2 mg/kg/h"></div>
+<div id="box-ore"><label for="ore">Ore dal ripristino del circolo</label><input id="ore" type="number" inputmode="numeric" min="0"></div>
+</div>
+<div class="checks">
+<label><input type="checkbox" id="ecg" checked><span>Canale ECG registrato</span></label>
+<label><input type="checkbox" id="breccia"><span>Craniotomia o difetto osseo noto</span></label>
+</div>
+<label for="prec">EEG precedente (confronto)</label><input id="prec" type="text" placeholder="es. del 3/2026: invariato; non disponibile">
+</div>
+</section>
+
+<section id="fondo">
+<h2>2. Attività di fondo</h2>
+<div class="box std">
+<div class="grid">
+<div><label for="rdp">Ritmo dominante posteriore</label><select id="rdp"><option value="">Scegli…</option><option value="si">Presente</option><option value="no">Assente</option><option value="nv">Non valutabile</option></select></div>
+<div><label for="hz">Frequenza (Hz)</label><input id="hz" type="text" inputmode="decimal" placeholder="es. 9 oppure 9-10"></div>
+<div><label for="uv">Ampiezza (µV)</label><input id="uv" type="text" inputmode="numeric" placeholder="es. 30-40"></div>
+<div><label for="reat">Apertura degli occhi</label><select id="reat"><option value="">Scegli…</option><option value="reagente all'apertura degli occhi">Reagente</option><option value="scarsamente reagente all'apertura degli occhi">Scarsamente reagente</option><option value="non reagente all'apertura degli occhi">Non reagente</option><option value="nt">Non provata</option></select></div>
+<div><label for="org">Organizzazione</label><select id="org"><option value="">Scegli…</option><option value="ben organizzata">Ben organizzata</option><option value="discretamente organizzata">Discretamente organizzata</option><option value="scarsamente organizzata">Scarsamente organizzata</option></select></div>
+<div><label for="beta">Attività rapida (beta)</label><select id="beta"><option value="">Scegli…</option><option value="n">Fronto-centrale, nei limiti</option><option value="aum">Aumentata, diffusa</option><option value="asim">Asimmetrica</option><option value="ass">Non evidente</option></select></div>
+</div>
+</div>
+<div class="box crit">
+<div class="grid">
+<div><label for="cont">Continuità</label><select id="cont"><option value="">Scegli…</option><option value="continuo">Continuo</option><option value="quasi">Quasi continuo (attenuazione 1-9%)</option><option value="disc">Discontinuo (10-49%)</option><option value="ba">Burst-attenuation (50-99%, 10-20 µV)</option><option value="bs">Burst-suppression (50-99%, sotto 10 µV)</option><option value="att">Attenuato (oltre 99%, sotto 20 µV)</option><option value="sop">Soppresso (oltre 99%, sotto 10 µV)</option></select></div>
+<div><label for="freq">Frequenza prevalente</label><select id="freq"><option value="">Scegli…</option><option value="alfa">Alfa o più rapida</option><option value="theta">Theta</option><option value="theta-delta">Theta-delta</option><option value="delta">Delta</option></select></div>
+<div><label for="volt">Voltaggio</label><select id="volt"><option value="">Scegli…</option><option value="normale">Normale (20 µV o più)</option><option value="basso">Basso (10-20 µV)</option></select></div>
+<div><label for="reatc">Reattività agli stimoli</label><select id="reatc"><option value="">Scegli…</option><option value="si">Reagente</option><option value="no">Non reagente</option><option value="sirpids">Solo scariche indotte dallo stimolo (SIRPIDs)</option><option value="dubbia">Dubbia</option><option value="nt">Non provata</option></select></div>
+<div><label for="stim">Stimoli usati</label><input id="stim" type="text" placeholder="es. acustico e doloroso"></div>
+<div><label for="cambi">Cambi di stato</label><select id="cambi"><option value="">Scegli…</option><option value="n2">Presenti, con fusi e complessi K</option><option value="senza">Presenti, senza elementi del sonno</option><option value="no">Assenti</option></select></div>
+</div>
+<div id="box-burst" class="checks"><label><input type="checkbox" id="bid"><span>Burst identici (in oltre il 90% dei burst)</span></label><label><input type="checkbox" id="bep"><span>Burst altamente epilettiformi</span></label></div>
+</div>
+<div class="box">
+<div class="grid">
+<div><label for="simm">Simmetria</label><select id="simm"><option value="">Scegli…</option><option value="si">Simmetrica</option><option value="lieve">Asimmetria lieve (voltaggio &lt; 50% o 0,5-1 Hz)</option><option value="marcata">Asimmetria marcata (voltaggio ≥ 50% o &gt; 1 Hz)</option></select></div>
+<div id="box-lato"><label for="lato">Lato più basso o più lento</label><select id="lato"><option value="">Scegli…</option><option value="sinistro">Sinistro</option><option value="destro">Destro</option></select></div>
+</div>
+</div>
+</section>
+
+<section id="sonno">
+<h2>3. Sonno</h2>
+<div class="box">
+<div class="grid">
+<div><label for="son">Stadio più profondo raggiunto</label><select id="son"><option value="">Scegli…</option><option value="no">Sonno non registrato</option><option value="sonnolenza">Solo sonnolenza</option><option value="N1">N1</option><option value="N2">N2</option><option value="N3">N3</option></select></div>
+<div><label for="graf">Elementi fisiologici</label><select id="graf"><option value="">Scegli…</option><option value="ok">Normali e simmetrici</option><option value="asim">Asimmetrici</option><option value="poco">Poco rappresentati o mal formati</option></select></div>
+</div>
+<div class="checks"><label><input type="checkbox" id="rem"><span>Raggiunto anche il sonno REM</span></label></div>
+</div>
+</section>
+
+<section id="reperti">
+<h2>4. Reperti anormali</h2>
+<p>Aggiungi una scheda per ogni reperto. Se non ce ne sono, spunta la casella.</p>
+<div class="checks"><label><input type="checkbox" id="nessuno"><span>Nessuna anomalia lenta, epilettiforme o critica</span></label></div>
+<div id="lista"></div>
+<div class="btns"><button type="button" data-add="lenta">+ Attività lenta</button><button type="button" data-add="epi">+ Elemento epilettiforme</button><button type="button" data-add="rpp">+ Pattern periodico o ritmico</button><button type="button" data-add="crisi">+ Crisi o episodio</button></div>
+</section>
+
+<section id="prove">
+<h2>5. Prove di attivazione</h2>
+<div class="box">
+<div class="grid">
+<div><label for="hv">Iperpnea</label><select id="hv"><option value="">Scegli…</option><option value="nm">Eseguita, nessuna modifica</option><option value="fis">Eseguita, rallentamento fisiologico</option><option value="acc">Eseguita, accentua le anomalie descritte</option><option value="crisi">Eseguita, provoca una crisi</option><option value="no">Non eseguita</option></select></div>
+<div id="box-hvm"><label for="hvm">Durata (minuti)</label><input id="hvm" type="number" inputmode="decimal" min="0"></div>
+<div id="box-hvc"><label for="hvc">Collaborazione</label><select id="hvc"><option value="">Scegli…</option><option value="adeguata">Adeguata</option><option value="scarsa">Scarsa</option></select></div>
+<div id="box-hvn"><label for="hvn">Motivo</label><select id="hvn"><option value="">Scegli…</option><option>paziente non collaborante</option><option>evento cerebrovascolare negli ultimi 3 mesi</option><option>malformazione vascolare o aneurisma</option><option>ipertensione endocranica</option><option>cardiopatia</option><option>pneumopatia grave</option><option>gravidanza</option><option>malattia di Moyamoya</option><option>anemia falciforme</option><option>non indicata</option></select></div>
+<div><label for="sli">Stimolazione luminosa (SLI)</label><select id="sli"><option value="">Scegli…</option><option value="nm">Eseguita, nessuna modifica</option><option value="drive">Eseguita, trascinamento fisiologico</option><option value="mio">Eseguita, risposta fotomiogenica</option><option value="ppr12">Risposta fotoparossistica tipo 1-2</option><option value="ppr34">Risposta fotoparossistica tipo 3-4</option><option value="no">Non eseguita</option></select></div>
+<div id="box-slih"><label for="slih">Frequenze di risposta (Hz)</label><input id="slih" type="text" placeholder="es. 15-20"></div>
+<div id="box-slin"><label for="slin">Motivo</label><select id="slin"><option value="">Scegli…</option><option>paziente non collaborante</option><option>gravidanza</option><option>non indicata</option><option>non disponibile</option></select></div>
+</div>
+</div>
+</section>
+
+<section id="varianti">
+<h2>6. Varianti, artefatti, ECG</h2>
+<div class="box">
+<p class="gtitle">Varianti normali o di significato incerto</p>
+<div class="checks" id="var"></div>
+<div class="grid">
+<div><label for="art">Artefatti</label><select id="art"><option value="">Scegli…</option><option value="no">Non rilevanti</option><option value="lieve">Presenti, tracciato interpretabile</option><option value="molto">Limitano l'interpretazione</option></select></div>
+<div><label for="artt">Tipo di artefatto</label><input id="artt" type="text" placeholder="es. muscolari temporali, da movimento"></div>
+</div>
+<label for="ecgt">ECG</label><input id="ecgt" type="text" placeholder="es. ritmo regolare, 70/min">
+</div>
+</section>
+
+<section id="conclusioni">
+<h2>7. Conclusioni</h2>
+<div class="box">
+<div class="grid">
+<div><label for="cls">Classificazione</label><select id="cls"><option value="auto">Automatica, dai reperti</option><option value="n">EEG nei limiti della norma</option><option value="i">Nessuna anomalia certa</option><option value="a">EEG anormale</option></select></div>
+</div>
+<p class="gtitle">Suggerimenti da aggiungere</p>
+<div class="checks" id="sug"></div>
+<label for="comm">Commento clinico libero</label><textarea id="comm" rows="2" placeholder="risposta al quesito, correlazione con la clinica o con la RM"></textarea>
+</div>
+</section>
+</form>
+
+<section id="referto">
+<h2>8. Controlli e referto</h2>
+<div class="out" id="controlli" aria-live="polite"></div>
+<p class="hint" id="manuale" hidden>Hai modificato il testo a mano: non si aggiorna più con le scelte sopra. <button type="button" id="rigenera">Rigenera dal modulo</button></p>
+<textarea id="testo" rows="22" aria-label="Testo del referto" spellcheck="true"></textarea>
+<div class="btns"><button type="button" id="copia" class="prim">Copia il referto</button></div>
+<p class="hint">Le parti tra parentesi quadre sono da completare o cancellare prima di firmare.</p>
+</section>
+
+<section id="guida">
+<h2>Guida rapida</h2>
+<details><summary>Quando un elemento è epilettiforme: i 6 criteri IFCN</summary>
+<p>Ne servono <b>almeno 4 su 6</b>. Con 5 criteri la specificità supera il 95% (Kural 2020), a prezzo di una sensibilità dell'81%.</p>
+<ol><li>onda di- o trifasica con picco appuntito;</li><li>durata diversa dall'attività di fondo, più breve o più lunga;</li><li>forma asimmetrica: salita rapida e discesa più lenta, o viceversa;</li><li>seguita da un'onda lenta;</li><li>interrompe l'attività di fondo circostante;</li><li>la distribuzione dei potenziali negativi e positivi sullo scalpo indica una sorgente cerebrale (mappa di voltaggio, riferimento medio).</li></ol>
+<p><b>Punta:</b> da 20 a meno di 70 ms. <b>Onda aguzza:</b> 70-200 ms. La distinzione è in gran parte arbitraria. In caso di dubbio è meglio non chiamarlo epilettiforme: la lettura eccessiva dell'EEG è una causa frequente di diagnosi errata di epilessia.</p></details>
+<details><summary>Varianti che si scambiano per anomalie</summary>
+<div class="tw"><table class="big"><tr><th>Variante</th><th>Come si riconosce</th></tr>
+<tr><td>Wicket</td><td>Onde ad arco, monofasiche, temporali, in sonnolenza; soprattutto in età avanzata</td></tr>
+<tr><td>Small sharp spikes</td><td>Sotto 50 ms e sotto 50 µV, temporali, in sonnolenza e sonno leggero</td></tr>
+<tr><td>Theta temporale ritmico della sonnolenza</td><td>4-7 Hz, spesso dentellato, temporale, bilaterale o indipendente</td></tr>
+<tr><td>Punte positive a 14 e 6 Hz</td><td>Temporali posteriori, sonnolenza, tipiche dell'adolescenza</td></tr>
+<tr><td>Punta-onda a 6 Hz</td><td>Brevi scariche bilaterali; benigna se di basso voltaggio, posteriore e in sonnolenza</td></tr>
+<tr><td>Ritmo mu</td><td>7-11 Hz, centrale, ad arco; si blocca muovendo la mano opposta, non aprendo gli occhi</td></tr>
+<tr><td>Ritmo di breccia</td><td>Più ampio e appuntito sopra un difetto osseo, di solito meno di 3 volte il lato opposto</td></tr>
+<tr><td>SREDA</td><td>Theta ritmico per 40-80 s, di solito sopra i 50 anni, senza sintomi; significato incerto, somiglia a una crisi</td></tr>
+<tr><td>Lento temporale dell'anziano</td><td>Brevi sequenze theta-delta, più spesso a sinistra, sopra i 50 anni; di solito non è considerato anormale</td></tr>
+</table></div></details>
+<details><summary>Quanto spesso, per quanto tempo: le parole ACNS 2021</summary>
+<div class="tw"><table class="big"><tr><th>Termine</th><th>Elementi sporadici</th><th>Pattern (parte del tracciato)</th></tr>
+<tr><td>Continuo</td><td>–</td><td>≥ 90%</td></tr>
+<tr><td>Abbondante</td><td>≥ 1 ogni 10 s</td><td>50-89%</td></tr>
+<tr><td>Frequente</td><td>≥ 1 al minuto</td><td>10-49%</td></tr>
+<tr><td>Occasionale</td><td>≥ 1 all'ora</td><td>1-9%</td></tr>
+<tr><td>Raro</td><td>&lt; 1 all'ora</td><td>&lt; 1%</td></tr></table></div>
+<p><b>Durata del pattern:</b> molto breve sotto 10 s, breve 10-59 s, molto lunga da 1 ora in su.</p></details>
+<details><summary>Crisi, stato e continuum ictale-interictale</summary>
+<ul><li><b>Crisi elettrografica:</b> scariche oltre 2,5 Hz per almeno 10 s, oppure qualsiasi pattern con evoluzione per almeno 10 s.</li>
+<li><b>Stato epilettico elettrografico:</b> crisi per almeno 10 minuti continui o almeno il 20% di un'ora.</li>
+<li><b>Continuum ictale-interictale:</b> scariche periodiche o punta-onda oltre 1 e fino a 2,5 Hz; oppure 0,5-1 Hz con "plus" o fluttuazione; oppure delta ritmico lateralizzato oltre 1 Hz per almeno 10 s con "plus" o fluttuazione. Non è una diagnosi: va letto con la clinica.</li></ul>
+<p>Criteri di Salisburgo e trattamento: <a href="stato_epilettico.html#salisburgo">Stato epilettico</a>.</p></details>
+<details><summary>Scrivere un referto utile</summary>
+<ul><li>Le conclusioni si leggono da sole: prima normale o anormale, poi al massimo 3-4 reperti, dal più importante, in parole comprensibili a chi non legge gli EEG.</li>
+<li>La descrizione contiene i fatti, la correlazione clinica il significato. Non mescolarle.</li>
+<li>Se iperpnea o SLI non sono state fatte, scrivi perché.</li>
+<li>Un solo EEG di routine mostra anomalie epilettiformi solo nel 29-55% delle persone con epilessia: "EEG normale" non vuol dire "non è epilessia".</li>
+<li>Evita indicazioni di terapia ("si consiglia antiepilettico") e formule vuote come "utile correlazione clinica".</li>
+<li><b>Durata minima (IFCN-ILAE 2023):</b> 20 minuti per l'EEG standard, 30 per quello in sonno. Iperpnea per almeno 3 minuti, a distanza di almeno 3 minuti dalla SLI.</li></ul></details>
+</section>
+
+<section id="fonti">
+<h2>Fonti</h2>
+<ul class="fonti">
+<li>Kane N et al. A revised glossary of terms most commonly used by clinical electroencephalographers and updated proposal for the report format of the EEG findings. Revision 2017. Clin Neurophysiol Pract 2017;2:170-185 (correzione 2019;4:133). <a href="https://doi.org/10.1016/j.cnp.2017.07.002">doi</a></li>
+<li>Tatum WO et al. American Clinical Neurophysiology Society Guideline 7: Guidelines for EEG Reporting. J Clin Neurophysiol 2016;33:328-332. <a href="https://doi.org/10.1097/WNP.0000000000000319">doi</a></li>
+<li>Beniczky S et al. Standardized computer-based organized reporting of EEG: SCORE – Second version. Clin Neurophysiol 2017;128:2334-2346. <a href="https://doi.org/10.1016/j.clinph.2017.07.418">doi</a></li>
+<li>Hirsch LJ et al. American Clinical Neurophysiology Society's Standardized Critical Care EEG Terminology: 2021 Version. J Clin Neurophysiol 2021;38:1-29. <a href="https://doi.org/10.1097/WNP.0000000000000806">doi</a></li>
+<li>Peltola ME et al. Routine and sleep EEG: Minimum recording standards of the IFCN and the ILAE. Clin Neurophysiol 2023;147:108-120. <a href="https://doi.org/10.1016/j.clinph.2023.01.002">doi</a></li>
+<li>Kural MA et al. Criteria for defining interictal epileptiform discharges in EEG: A clinical validation study. Neurology 2020;94:e2139-e2147. <a href="https://doi.org/10.1212/WNL.0000000000009439">doi</a></li>
+<li>Amin U et al. Normal variants and artifacts: Importance in EEG interpretation. Epileptic Disord 2023;25:591-648. <a href="https://doi.org/10.1002/epd2.20040">doi</a></li>
+<li>Benbadis SR. Errors in EEGs and the misdiagnosis of epilepsy: importance, causes, consequences, and proposed remedies. Epilepsy Behav 2007;11:257-262. <a href="https://doi.org/10.1016/j.yebeh.2007.05.013">doi</a></li>
+<li>Burkholder DB et al. Routine vs extended outpatient EEG for the detection of interictal epileptiform discharges. Neurology 2016;86:1524-1530. <a href="https://doi.org/10.1212/WNL.0000000000002592">doi</a></li>
+<li>Leitinger M et al. Diagnostic accuracy of the Salzburg EEG criteria for non-convulsive status epilepticus: a retrospective study. Lancet Neurol 2016;15:1054-1062. <a href="https://doi.org/10.1016/S1474-4422(16)30137-5">doi</a></li>
+<li>Nolan JP et al. European Resuscitation Council and European Society of Intensive Care Medicine guidelines 2025: post-resuscitation care. Intensive Care Med 2025;51:2213-2288. <a href="https://doi.org/10.1007/s00134-025-08117-3">doi</a></li>
+<li>Turella S et al. The predictive value of highly malignant EEG patterns after cardiac arrest: evaluation of the ERC-ESICM recommendations. Intensive Care Med 2024;50:90-102. <a href="https://doi.org/10.1007/s00134-023-07280-9">doi</a></li>
+</ul>
+</section>
+</div>
+
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id), v=id=>$(id).value.trim(), on=id=>$(id).checked;
+const nz=s=>{const x=parseFloat(String(s).replace(",","."));return isFinite(x)?x:null};
+const range=s=>{const m=String(s).replace(/,/g,".").match(/\d+(\.\d+)?/g);return m?m.map(Number):[]};
+const it=x=>String(x).replace(".",",");
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+const punto=s=>/[.!?\]]$/.test(s)?s:s+".";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const buco=s=>"["+s+": da completare]";
+
+const VAR=[["mu","ritmo mu"],["lambda","onde lambda"],["posts","POSTS (onde aguzze occipitali positive del sonno)"],["wicket","wicket temporali"],["sss","small sharp spikes"],["rttd","theta temporale ritmico della sonnolenza"],["p146","punte positive a 14 e 6 Hz"],["po6","punta-onda a 6 Hz"],["alfalento","variante lenta dell'alfa"],["basso","tracciato di basso voltaggio (non oltre 20 µV)"],["giovane","onde lente posteriori del giovane"],["anziano","attività lenta temporale dell'anziano"],["breccia","ritmo di breccia"],["sreda","SREDA"]];
+const SUG=[["EEG dopo privazione di sonno","EEG dopo privazione di sonno o in sonno"],["video-EEG prolungato","Video-EEG prolungato"],["EEG di controllo","EEG di controllo"],["monitoraggio EEG continuo o ripetizione a breve","EEG continuo o ripetuto a breve"],["confronto con le neuroimmagini","Confronto con le neuroimmagini"],["valutazione cardiologica per il reperto ECG","Valutazione cardiologica (reperto ECG)"]];
+$("var").innerHTML=VAR.map(a=>'<label><input type="checkbox" data-var="'+a[0]+'"><span>'+esc(cap(a[1]))+'</span></label>').join("");
+$("sug").innerHTML=SUG.map((a,i)=>'<label><input type="checkbox" data-sug="'+i+'"><span>'+a[1]+'</span></label>').join("");
+
+/* ---------- schede dei reperti ---------- */
+const REG=["frontale","fronto-temporale","temporale","temporale anteriore","temporale posteriore","fronto-centrale","centrale","centro-temporale","parietale","parieto-occipitale","occipitale","emisferica"];
+const opt=(a,ph)=>(ph?'<option value="">'+ph+'</option>':"")+a.map(x=>Array.isArray(x)?'<option value="'+x[0]+'">'+x[1]+'</option>':'<option>'+x+'</option>').join("");
+let n=0;
+const sel=(k,l,o,ph)=>'<div data-w="'+k+'"><label for="r'+n+k+'">'+l+'</label><select id="r'+n+k+'" data-k="'+k+'">'+opt(o,ph)+'</select></div>';
+const inp=(k,l,ph,t)=>'<div data-w="'+k+'"><label for="r'+n+k+'">'+l+'</label><input id="r'+n+k+'" data-k="'+k+'" type="'+(t||"text")+'"'+(t==="number"?' inputmode="decimal" min="0" step="any"':"")+' placeholder="'+(ph||"")+'"></div>';
+const chk=(k,l)=>'<label data-w="'+k+'"><input type="checkbox" data-k="'+k+'"><span>'+l+'</span></label>';
+const SEDE=()=>sel("lato","Lato",[["sin","Sinistro"],["des","Destro"],["bi","Bilaterale indipendente"],["bs","Bilaterale sincrono"],["mid","Linea mediana"],["gen","Generalizzato"]],"Scegli…")+sel("reg","Regione",REG,"Scegli…")+inp("el","Elettrodi di massimo","es. F7-T3");
+const STATI=[["in veglia","Veglia"],["in sonnolenza","Sonnolenza"],["in sonno","Sonno"],["in veglia e in sonno","Veglia e sonno"]];
+const CRIT=["Picco appuntito, di- o trifasico","Durata diversa dal fondo","Forma asimmetrica","Onda lenta successiva","Interrompe il fondo","Mappa di voltaggio da sorgente cerebrale"];
+const TITOLI={lenta:"Attività lenta",epi:"Elemento epilettiforme",rpp:"Pattern periodico o ritmico",crisi:"Crisi o episodio"};
+function scheda(t){
+ n++;let h="";
+ if(t==="lenta")h='<div class="grid">'+sel("tipo","Tipo",[["foc","Focale o regionale"],["dif","Diffusa"],["tirda","TIRDA (delta ritmico temporale)"],["firda","FIRDA (delta ritmico frontale)"],["oirda","OIRDA (delta ritmico occipitale)"]])+sel("banda","Banda",[["theta","Theta"],["delta","Delta"],["theta-delta","Theta-delta"]])+SEDE()+sel("grado","Grado",[["lieve","Lieve"],["moderato","Moderato"],["grave","Grave"]],"Scegli…")+sel("quanto","Andamento",[["continua","Continua"],["subcontinua","Subcontinua"],["intermittente","Intermittente"],["occasionale","Occasionale"]],"Scegli…")+sel("st","Quando",STATI,"Scegli…")+'</div>';
+ if(t==="epi")h='<div class="grid">'+sel("tipo","Morfologia",[["punte","Punte"],["onde aguzze","Onde aguzze"],["punte e onde aguzze","Punte e onde aguzze"],["complessi punta-onda lenta","Punta-onda lenta"],["complessi polipunta-onda lenta","Polipunta-onda lenta"]])+SEDE()+sel("quanto","Quantità",[["rare","Rare (< 1/ora)"],["occasionali","Occasionali (≥ 1/ora)"],["frequenti","Frequenti (≥ 1/minuto)"],["abbondanti","Abbondanti (≥ 1 ogni 10 s)"]],"Scegli…")+sel("modo","Comparsa",[["isol","Isolate"],["seq","In sequenze"],["ent","Isolate e in sequenze"]],"Scegli…")+inp("hz","Frequenza in sequenza (Hz)","es. 3","number")+inp("dur","Durata massima della sequenza (s)","es. 4","number")+sel("st","Quando",STATI,"Scegli…")+'</div><p class="gtitle">Criteri IFCN presenti (almeno 4)</p><div class="checks">'+CRIT.map((c,i)=>chk("c"+i,c)).join("")+'</div>';
+ if(t==="rpp")h='<div class="grid">'+sel("tipo","Tipo",[["PD","Scariche periodiche (PD)"],["RDA","Attività delta ritmica (RDA)"],["SW","Punta-onda ritmica (SW)"]])+sel("dist","Distribuzione",[["G","Generalizzata (G)"],["L","Lateralizzata (L)"],["BI","Bilaterale indipendente (BI)"],["UI","Unilaterale indipendente (UI)"],["Mf","Multifocale (Mf)"]],"Scegli…")+sel("lat2","Lato",[["a sinistra","Sinistro"],["a destra","Destro"]],"Scegli…")+inp("el","Elettrodi o regione di massimo","es. temporale, T3-T5")+inp("hz","Frequenza tipica (Hz)","es. 1","number")+sel("prev","Quanto tracciato occupa",[["continue","Continue (≥ 90%)"],["abbondanti","Abbondanti (50-89%)"],["frequenti","Frequenti (10-49%)"],["occasionali","Occasionali (1-9%)"],["rare","Rare (< 1%)"]],"Scegli…")+sel("dur","Durata tipica",[["mb","Sotto 10 s"],["b","10-59 s"],["i","1-9 minuti"],["l","10-59 minuti"],["ml","1 ora o più"]],"Scegli…")+sel("evo","Andamento",[["stat","Statico"],["flu","Fluttuante"],["evo","In evoluzione"]],"Scegli…")+sel("plus","Modificatore plus",[["","Nessuno"],["+F","+F (attività rapida)"],["+R","+R (delta ritmico, solo PD)"],["+S","+S (elementi aguzzi, solo RDA)"],["+FR","+FR (solo PD)"],["+FS","+FS (solo RDA)"]])+'</div><div class="checks">'+chk("tri","Morfologia trifasica")+chk("si","Indotto dallo stimolo (SI)")+chk("ora","Occupa almeno il 20% di un'ora")+chk("clin","Correlato clinico sincrono al pattern")+'</div><div class="grid">'+sel("farm","Prova con antiepilettico EV",[["","Non eseguita"],["ec","Migliorano EEG e clinica"],["e","Migliora solo l'EEG"],["no","Nessuna modifica"]])+'</div>';
+ if(t==="crisi")h='<div class="grid">'+sel("tipo","Tipo",[["eg","Crisi elettrografica (solo EEG)"],["ec","Crisi elettroclinica"],["npe","Episodio senza correlato EEG"]])+inp("num","Numero","es. 1","number")+SEDE()+inp("dur","Durata (secondi)","es. 60","number")+'</div><div class="checks">'+chk("ora","Almeno 10 minuti continui o il 20% di un'ora")+'</div><label for="r'+n+'sem">Descrizione clinica</label><input id="r'+n+'sem" data-k="sem" type="text" placeholder="es. arresto motorio, automatismi orali, non risponde"><label for="r'+n+'ict">Pattern EEG ed evoluzione</label><input id="r'+n+'ict" data-k="ict" type="text" placeholder="es. theta ritmico a 6 Hz che rallenta e si diffonde">';
+ const d=document.createElement("div");d.className="box rep";d.dataset.t=t;
+ d.innerHTML='<div class="rh"><b>'+TITOLI[t]+'</b><button type="button" class="via" aria-label="Rimuovi questo reperto">Rimuovi</button></div>'+h;
+ $("lista").appendChild(d);d.querySelector(".via").onclick=()=>{d.remove();agg()};return d;
+}
+function leggi(){return [...document.querySelectorAll(".rep")].map(d=>{const o={t:d.dataset.t,d};d.querySelectorAll("[data-k]").forEach(e=>o[e.dataset.k]=e.type==="checkbox"?e.checked:e.value.trim());return o})}
+const mostra=(e,b)=>{if(e)e.hidden=!b};
+
+/* ---------- testo dei reperti ---------- */
+const FISSA={tirda:1,firda:1,oirda:1,dif:1};
+function sede(r){
+ const e=r.el?" (massimo su "+r.el+")":"";
+ if(!r.lato)return buco("sede")+e;
+ if(r.lato==="gen")return "a distribuzione generalizzata"+(r.reg?", con massimo in sede "+r.reg:"")+e;
+ const g=r.reg||buco("regione");
+ return ({sin:"in sede "+g+" sinistra",des:"in sede "+g+" destra",bi:"in sede "+g+" bilaterale, in modo indipendente",bs:"in sede "+g+" bilaterale, in modo sincrono",mid:"sulla linea mediana, in sede "+g})[r.lato]+e;
+}
+const dacrit=r=>[0,1,2,3,4,5].filter(i=>r["c"+i]).length;
+const DUR={mb:"molto breve (sotto 10 secondi)",b:"breve (10-59 secondi)",i:"di 1-9 minuti",l:"di 10-59 minuti",ml:"di almeno un'ora"};
+function classeRpp(r){
+ const hz=nz(r.hz),dieci=r.dur&&r.dur!=="mb",lungo=r.dur==="l"||r.dur==="ml"||r.ora;
+ const sw=r.tipo!=="RDA";
+ const esz=dieci&&((sw&&hz!==null&&hz>2.5)||r.evo==="evo");
+ const plus=!!r.plus||r.evo==="flu";
+ const iic=!esz&&dieci&&hz!==null&&((sw&&hz>1&&hz<=2.5)||(sw&&hz>=0.5&&hz<=1&&plus)||(r.tipo==="RDA"&&r.dist&&r.dist!=="G"&&hz>1&&plus));
+ const ecs=r.clin||r.farm==="ec";
+ let c="";
+ if(ecs)c=lungo?"ECSE":"ECSz";
+ else if(esz)c=lungo?"ESE":"ESz";
+ else if(iic)c=(lungo&&r.farm==="e")?"PECSE":"IIC";
+ return {c,lungo};
+}
+const NOMI={PD:"scariche periodiche",RDA:"attività delta ritmica",SW:"complessi punta-onda ritmici"};
+const DIST={G:"generalizzat",L:"lateralizzat",BI:"bilaterali indipendenti",UI:"unilaterali indipendenti",Mf:"multifocali"};
+const FEM={PD:"e",SW:"i",RDA:"a"};
+function nomeRpp(r){
+ let d=r.dist?DIST[r.dist]:buco("distribuzione");
+ if(r.dist==="G"||r.dist==="L")d+=FEM[r.tipo];
+ else if(r.tipo==="RDA")d=({BI:"bilaterale indipendente",UI:"unilaterale indipendente",Mf:"multifocale"})[r.dist]||d;
+ return NOMI[r.tipo]+" "+d;
+}
+const sigla=r=>r.dist?(r.si?"SI-":"")+r.dist+r.tipo+(r.tipo==="PD"?"s":"")+(r.tipo==="SW"?"":r.plus||""):"";
+function frase(r){
+ if(r.t==="lenta"){
+  const ch=[r.quanto,r.st].filter(Boolean),coda=ch.length?", "+ch.join(", "):"";
+  if(r.tipo==="tirda")return "Attività delta ritmica intermittente temporale (TIRDA) "+(({sin:"a sinistra",des:"a destra",bi:"bilaterale, in modo indipendente",bs:"bilaterale"})[r.lato]||buco("lato"))+(r.st?", "+r.st:"")+".";
+  if(r.tipo==="firda")return "Attività delta ritmica intermittente a prevalenza frontale (FIRDA)"+(({sin:", a sinistra",des:", a destra"})[r.lato]||", bilaterale e sincrona")+(r.st?", "+r.st:"")+".";
+  if(r.tipo==="oirda")return "Attività delta ritmica intermittente a prevalenza occipitale (OIRDA)"+(({sin:", a sinistra",des:", a destra"})[r.lato]||", bilaterale")+(r.st?", "+r.st:"")+".";
+  if(r.tipo==="dif")return "Rallentamento diffuso in banda "+r.banda+", di grado "+(r.grado||buco("grado"))+coda+".";
+  return "Attività lenta "+r.banda+" "+sede(r)+(r.grado?", di grado "+r.grado:"")+coda+".";
+ }
+ if(r.t==="epi"){
+  const c=dacrit(r),certo=c>=4,m=/^compl/.test(r.tipo),q=r.quanto?(m?r.quanto.replace(/are$/,"ari").replace("abbondanti","abbondanti"):r.quanto):buco("quantità");
+  let s=certo?cap(q)+" "+r.tipo+" "+sede(r):cap(q.replace(/are$/,"ari"))+" elementi aguzzi "+sede(r)+", senza caratteri sufficienti per definirli epilettiformi";
+  if(r.modo){const w=certo&&!m?"isolate":"isolati";s+=", "+({isol:w,seq:"in sequenze",ent:w+" e in sequenze"})[r.modo]}
+  if(r.modo==="seq"||r.modo==="ent"){if(nz(r.hz)!==null)s+=" a circa "+it(nz(r.hz))+" Hz";if(nz(r.dur)!==null)s+=" della durata massima di "+it(nz(r.dur))+" secondi"}
+  return s+(r.st?", "+r.st:"")+".";
+ }
+ if(r.t==="rpp"){
+  const s=sigla(r);let x=cap(nomeRpp(r))+(s?" ("+s+")":"");
+  if(r.dist==="L"||r.dist==="UI")x+=" "+(r.lat2||buco("lato"));
+  if(r.el)x+=", con massimo "+r.el;
+  x+=", a "+(nz(r.hz)!==null?it(nz(r.hz))+" Hz":buco("frequenza"));
+  if(r.prev)x+=", "+({continue:"presenti per almeno il 90% del tracciato",abbondanti:"presenti per il 50-89% del tracciato",frequenti:"presenti per il 10-49% del tracciato",occasionali:"presenti per l'1-9% del tracciato",rare:"presenti per meno dell'1% del tracciato"})[r.prev].replace("presenti",r.tipo==="RDA"?"presente":"presenti");
+  if(r.dur)x+=", con durata tipica "+DUR[r.dur];
+  if(r.evo)x+=", con andamento "+({stat:"statico",flu:"fluttuante",evo:"in evoluzione"})[r.evo];
+  if(r.tri)x+=", di morfologia trifasica";
+  if(r.si)x+=", evocat"+FEM[r.tipo]+" o accentuat"+FEM[r.tipo]+" dagli stimoli";
+  x+=".";
+  if(r.clin)x+=" Il pattern si accompagna a manifestazioni cliniche sincrone.";
+  if(r.farm)x+=" "+({ec:"Dopo antiepilettico EV migliorano sia l'EEG sia la clinica.",e:"Dopo antiepilettico EV migliora l'EEG ma non la clinica.",no:"Dopo antiepilettico EV nessuna modifica."})[r.farm];
+  return x;
+ }
+ const num=nz(r.num)||1,p=num>1;
+ if(r.tipo==="npe")return (p?"Registrati "+num+" episodi":"Registrato un episodio")+(r.sem?" ("+r.sem+")":" "+buco("descrizione clinica"))+", senza modifiche EEG di tipo critico"+(r.ict?": "+r.ict:"")+".";
+ const agg=r.tipo==="eg"?"elettrografic":"elettroclinic";
+ return (p?"Registrate "+num+" crisi "+agg+"he":"Registrata una crisi "+agg+"a")+", con esordio "+sede(r)+(nz(r.dur)!==null?", della durata di circa "+it(nz(r.dur))+" secondi":"")+". Pattern EEG: "+punto(r.ict||buco("pattern ed evoluzione"))+(r.tipo==="ec"?" Clinica: "+punto(r.sem||buco("semiologia")):" Nessun correlato clinico evidente.");
+}
+
+/* ---------- referto ---------- */
+let manuale=false;
+function agg(){
+ const crit=document.querySelector('input[name=ctx]:checked').value==="crit";
+ document.querySelectorAll(".crit").forEach(e=>e.hidden=!crit);document.querySelectorAll(".std").forEach(e=>e.hidden=crit);
+ mostra($("box-ore"),v("q")==="arresto");mostra($("box-burst"),v("cont")==="bs"||v("cont")==="ba");
+ mostra($("box-lato"),v("simm")==="lieve"||v("simm")==="marcata");
+ const hvF=["nm","fis","acc","crisi"].includes(v("hv"));mostra($("box-hvm"),hvF);mostra($("box-hvc"),hvF);mostra($("box-hvn"),v("hv")==="no");
+ mostra($("box-slih"),/^ppr/.test(v("sli")));mostra($("box-slin"),v("sli")==="no");
+ const R=leggi();
+ R.forEach(r=>{const w=k=>r.d.querySelector('[data-w="'+k+'"]');
+  if(r.t==="lenta"){const x=FISSA[r.tipo];mostra(w("reg"),!x);mostra(w("el"),!x);mostra(w("lato"),r.tipo!=="dif");mostra(w("banda"),!x||r.tipo==="dif");mostra(w("grado"),!x||r.tipo==="dif");mostra(w("quanto"),!x||r.tipo==="dif")}
+  if(r.t==="epi"){const s=r.modo==="seq"||r.modo==="ent";mostra(w("hz"),s);mostra(w("dur"),s)}
+  if(r.t==="rpp"){mostra(w("lat2"),r.dist==="L"||r.dist==="UI");mostra(w("plus"),r.tipo!=="SW");
+   const bad=(r.tipo==="RDA"&&/R/.test(r.plus))||(r.tipo==="PD"&&/S/.test(r.plus))||r.tipo==="SW";if(bad&&r.plus){w("plus").firstElementChild.nextElementSibling.value="";r.plus=""}}
+  if(r.t==="crisi"){const e=r.tipo==="npe";["lato","reg","el","ora"].forEach(k=>mostra(w(k),!e))}
+ });
+ const C=[],add=(t,a,b)=>C.push([t,a,b||""]),man=[];
+ const eta=nz(v("eta")),dur=nz(v("durata")),q=v("q"),sed=crit&&v("sed")==="si",ore=nz(v("ore"));
+ const vars=[...document.querySelectorAll("[data-var]:checked")].map(e=>e.dataset.var);
+ const T=[],S=[],K=[];/* T testo, S sintesi [peso,frase], K correlazione */
+ let anorm=false,incerto=false;const A=(w,s)=>{anorm=true;S.push([w,s])},I=(w,s)=>{incerto=true;S.push([w,s])};
+
+ /* intestazione */
+ T.push("ELETTROENCEFALOGRAMMA","");
+ T.push("Quesito e notizie cliniche: "+(v("qt")?punto(v("qt")):buco("quesito"))+(eta!==null?" Età "+eta+" anni.":""));
+ if(!v("qt"))man.push("quesito clinico");
+ T.push("Farmaci attivi sul SNC: "+(v("farmaci")?punto(v("farmaci")):buco("farmaci"))+(crit&&v("sed")?(sed?" Sedazione in corso o recente"+(v("sedt")?": "+v("sedt"):" "+buco("farmaco e dose"))+".":" Nessuna sedazione in corso."):""));
+ if(!v("farmaci"))man.push("farmaci");if(crit&&!v("sed"))man.push("sedazione");
+ T.push("Condizioni di registrazione: "+v("tipo")+(dur?" della durata di "+it(dur)+" minuti":", durata "+buco("minuti"))+", "+v("elettrodi")+(on("ecg")?", con canale ECG":", senza canale ECG")+". Paziente "+(v("stato")||buco("stato"))+"."+(on("breccia")?" Difetto osseo cranico noto.":"")+(crit&&q==="arresto"?" Registrazione a "+(ore!==null?it(ore):buco("ore"))+" ore dal ripristino del circolo.":""));
+ if(!dur)man.push("durata");if(!v("stato"))man.push("stato del paziente");
+ if(v("prec"))T.push("EEG precedente: "+punto(v("prec")));
+ T.push("","DESCRIZIONE");
+
+ /* fondo */
+ let fondoOk=false,F="Attività di fondo: ";
+ const sm=v("simm"),lat=v("lato")||buco("lato");
+ const simT=sm==="si"?"simmetrica":sm?"con asimmetria "+sm+", "+(sm==="marcata"?"di voltaggio (≥ 50%) o di frequenza (> 1 Hz)":"di voltaggio (< 50%) o di frequenza (0,5-1 Hz)")+", a sfavore del lato "+lat:"";
+ if(!crit){
+  const hz=range(v("hz")),r=v("rdp");
+  F+=(v("org")||buco("organizzazione"))+(simT?", "+simT:", "+buco("simmetria"))+". ";
+  if(r==="si"){fondoOk=hz.length>0;F+="In veglia, a occhi chiusi, ritmo dominante posteriore a "+(v("hz")?it(v("hz"))+" Hz":buco("frequenza"))+(v("uv")?", di "+v("uv")+" µV":"")+(v("reat")==="nt"?"; reattività all'apertura degli occhi non provata":v("reat")?", "+v("reat"):", "+buco("reattività"))+". "}
+  else if(r==="no"){fondoOk=true;F+="Ritmo dominante posteriore non riconoscibile. "}
+  else if(r==="nv"){F+="Ritmo dominante posteriore non valutabile. ";fondoOk=true}
+  else{F+=buco("ritmo dominante posteriore")+" ";man.push("ritmo dominante posteriore")}
+  if(r==="si"&&!hz.length)man.push("frequenza del ritmo posteriore");
+  if(v("beta"))F+=({n:"Attività beta fronto-centrale nei limiti. ",aum:"Attività beta aumentata e diffusa. ",asim:"Attività beta asimmetrica. ",ass:"Attività beta non evidente. "})[v("beta")];
+  if(r==="si"&&hz.length&&(eta===null||eta>=18)){
+   const mx=Math.max(...hz),mn=Math.min(...hz);
+   if(mx<8)A(40,"rallentamento del ritmo dominante posteriore ("+it(v("hz"))+" Hz)");
+   else if(mn<8)add("warn","Ritmo posteriore al limite","L'intervallo scende sotto 8 Hz. Misura la frequenza a paziente ben sveglio e non nel primo secondo dopo la chiusura degli occhi.");
+   if(mx>13)add("warn","Ritmo posteriore oltre 13 Hz","È fuori dalla banda alfa (8-13 Hz): controlla il valore.");
+  }
+  if(r==="no"&&!vars.includes("basso"))add("warn","Ritmo posteriore assente","Può essere una variante di basso voltaggio, ansia o sonnolenza. Se il fondo è anche lento, aggiungi il rallentamento diffuso tra i reperti.");
+  if(v("reat")==="non reagente all'apertura degli occhi"&&r==="si")I(30,"ritmo posteriore non reagente all'apertura degli occhi");
+  if(v("beta")==="aum")add("info","Beta aumentato","Frequente con benzodiazepine e barbiturici: verifica che i farmaci siano nel referto.");
+  if(v("beta")==="asim")I(25,"asimmetria dell'attività rapida");
+  if(on("nessuno")&&v("org")==="scarsamente organizzata")I(20,"attività di fondo scarsamente organizzata");
+ }else{
+  const c=v("cont");fondoOk=!!c;
+  const CT={continuo:"continua",quasi:"quasi continua (attenuazione o soppressione per l'1-9% del tracciato)",disc:"discontinua (attenuazione o soppressione per il 10-49% del tracciato)",ba:"di tipo burst-attenuation (attenuazione per il 50-99% del tracciato)",bs:"di tipo burst-suppression (soppressione sotto 10 µV per il 50-99% del tracciato)",att:"attenuata per l'intero tracciato (sotto 20 µV)",sop:"soppressa per l'intero tracciato (sotto 10 µV)"};
+  F+=(c?CT[c]:buco("continuità"));if(!c)man.push("continuità del fondo");
+  if(c!=="sop"&&c!=="att"){F+=", a frequenza prevalente "+(v("freq")||buco("frequenza"));if(v("volt"))F+=", di voltaggio "+v("volt")}
+  F+=(simT?", "+simT:c==="sop"?"":", "+buco("simmetria"))+". ";
+  if(c==="bs"||c==="ba"){if(on("bid"))F+="I burst sono identici tra loro. ";if(on("bep"))F+="I burst sono altamente epilettiformi. "}
+  const rc=v("reatc"),st=" (stimolo "+(v("stim")||buco("tipo"))+")";
+  F+=rc==="si"?"Fondo reagente agli stimoli"+st+". ":rc==="no"?"Fondo non reagente agli stimoli"+st+". ":rc==="sirpids"?"Agli stimoli"+st+" compaiono solo scariche ritmiche o periodiche (SIRPIDs), senza altra reattività. ":rc==="dubbia"?"Reattività agli stimoli dubbia. ":rc==="nt"?"Reattività agli stimoli non provata. ":buco("reattività agli stimoli")+" ";
+  if(!rc)man.push("reattività");
+  if(v("cambi"))F+=({n2:"Cambi di stato presenti, con fusi e complessi K. ",senza:"Cambi di stato presenti, senza elementi fisiologici del sonno. ",no:"Cambi di stato assenti. "})[v("cambi")];
+  if(c==="quasi")I(45,"attività di fondo quasi continua");
+  if(c==="disc")A(70,"attività di fondo discontinua");
+  if(c==="ba")A(78,"pattern burst-attenuation");
+  if(c==="bs")A(80,"pattern burst-suppression"+(on("bid")?" con burst identici":""));
+  if(c==="att")A(78,"attività di fondo attenuata");
+  if(c==="sop")A(82,"attività di fondo soppressa");
+  if(["theta","theta-delta","delta"].includes(v("freq"))&&!["sop","att","bs","ba"].includes(c)&&!R.some(r=>r.t==="lenta"&&r.tipo==="dif")){A(50,"rallentamento diffuso del fondo in banda "+v("freq"));if(v("cambi")==="n2")add("info","Fondo lento con fusi e complessi K","Verifica che il rallentamento sia presente anche nella fase di massima veglia: nel sonno theta e delta sono fisiologici.")}
+  if(rc==="no"||rc==="sirpids")A(60,"fondo non reagente agli stimoli"+(rc==="sirpids"?", salvo scariche indotte (SIRPIDs)":""));
+  if(rc==="no")add(sed?"warn":"info","Fondo non reagente","ACNS suggerisce di confermarlo con una seconda serie di stimoli dolorosi standardizzati."+(sed?" Con la sedazione in corso il referto lo segnala come limite.":""));
+  if(sed&&(rc==="no"||["disc","ba","bs","att","sop"].includes(c)))K.push("La sedazione in corso può contribuire al quadro e ne limita il valore prognostico.");
+  if(["bs","sop"].includes(c)&&q==="arresto"){
+   if(ore===null)add("warn","Ore dall'arresto mancanti","Il significato prognostico del pattern dipende dal tempo dal ripristino del circolo.");
+   else if(ore>24){K.push("Il pattern rientra tra quelli \"altamente maligni\" (ERC-ESICM 2025). Da solo non basta per la prognosi, che richiede una valutazione multimodale ad almeno 72 ore, esclusi sedazione e altri fattori confondenti.");
+    add("warn","Pattern altamente maligno oltre 24 ore","ERC-ESICM 2025: prognosi sfavorevole probabile solo con almeno 2 predittori concordanti, nel paziente incosciente a 72 ore o più, senza fattori confondenti.")}
+   else{K.push("Registrazione entro 24 ore dal ripristino del circolo: il pattern non va usato per la prognosi e l'EEG va ripetuto.");add("warn","Entro 24 ore dall'arresto","ERC-ESICM 2025 usa questi pattern per la prognosi solo dopo 24 ore.")}
+  }
+  if(c==="sop")add("bad","Tracciato soppresso","Questo modulo non serve per l'accertamento di morte: lì valgono la procedura e i requisiti tecnici di legge.");
+ }
+ if(sm==="marcata")A(55,"asimmetria marcata dell'attività di fondo, a sfavore del lato "+lat);
+ if(sm==="lieve")add("info","Asimmetria lieve","Non basta da sola a definire anormale l'EEG: una lieve asimmetria dell'alfa può essere fisiologica. Controllala in montaggio referenziale.");
+ if(!sm&&v("cont")!=="sop")man.push("simmetria");
+ T.push(F.trim());
+
+ /* sonno */
+ const so=v("son");
+ if(so==="no")T.push("Sonno: non registrato.");
+ else if(so==="sonnolenza")T.push("Sonno: raggiunta solo la sonnolenza.");
+ else if(so){T.push("Sonno: raggiunto lo stadio "+so+(on("rem")?" e il sonno REM":"")+", con elementi fisiologici "+(({ok:"normali e simmetrici",asim:"asimmetrici",poco:"poco rappresentati o mal formati"})[v("graf")]||buco("elementi del sonno"))+".");
+  if(v("graf")==="asim")A(38,"asimmetria degli elementi fisiologici del sonno");if(v("graf")==="poco")I(18,"elementi fisiologici del sonno poco rappresentati")}
+ else if(!crit){T.push("Sonno: "+buco("sonno"));man.push("sonno")}
+
+ /* reperti */
+ if(R.length){
+  T.push("Reperti:");R.forEach(r=>T.push("- "+frase(r)));
+  if(on("nessuno"))add("bad","Contraddizione","Hai spuntato \"nessuna anomalia\" ma ci sono reperti inseriti.");
+ }else if(on("nessuno"))T.push("Non si registrano anomalie lente focali, elementi epilettiformi o crisi.");
+ else{T.push("Reperti: "+buco("anomalie presenti o assenti"));man.push("presenza o assenza di anomalie")}
+ let epF=false,epG=false,lenF=false,dif=false,stato=false;const kk=new Set();
+ R.forEach(r=>{
+  if(r.t==="lenta"){
+   if(r.tipo==="dif"){dif=true;A(50,"rallentamento diffuso"+(r.grado?" di grado "+r.grado:""))}
+   else if(r.tipo==="tirda"){A(88,"attività delta ritmica temporale intermittente (TIRDA)"+(({sin:" sinistra",des:" destra",bi:" bilaterale indipendente",bs:" bilaterale"})[r.lato]||""));kk.add("La TIRDA si associa all'epilessia del lobo temporale.")}
+   else if(r.tipo==="firda"){A(45,"attività delta ritmica intermittente frontale (FIRDA)");kk.add("La FIRDA è un reperto aspecifico, più spesso associato a un'encefalopatia lieve o moderata.")}
+   else if(r.tipo==="oirda"){A(60,"attività delta ritmica intermittente occipitale (OIRDA)");kk.add("L'OIRDA è più frequente nel bambino e spesso, ma non sempre, si associa a un'epilessia generalizzata genetica.")}
+   else{lenF=true;A(65,"attività lenta "+sede(r).replace(/ \(massimo.*\)$/,""))}
+   if(vars.includes("anziano")&&/temporale/.test(r.reg||""))add("warn","Lento temporale: anomalia o variante?","Hai indicato sia un'attività lenta temporale sia la variante dell'anziano: tieni una sola delle due.");
+  }
+  if(r.t==="epi"){
+   const c=dacrit(r),luogo=sede(r).replace(/ \(massimo.*\)$/,"");
+   if(c>=4){const g=r.lato==="gen"||r.lato==="bs";if(g)epG=true;else epF=true;A(90,"anomalie epilettiformi intercritiche "+luogo);if(c===4)add("info","4 criteri IFCN su 6","Raggiunge la soglia. Con 5 criteri la specificità supera il 95%.")}
+   else{I(35,"elementi aguzzi "+luogo+", di significato incerto");add("warn","Elemento epilettiforme: "+c+" criteri su 6","Ne servono almeno 4. Finché mancano, il referto li descrive come elementi aguzzi di significato incerto.")}
+   if((r.modo==="seq"||r.modo==="ent")&&nz(r.hz)>2.5&&nz(r.dur)>=10)add("bad","Sequenza oltre 2,5 Hz per almeno 10 secondi","Soddisfa la definizione ACNS di crisi elettrografica: aggiungi una scheda \"Crisi\".");
+   if(on("breccia")&&c>=4)add("info","Difetto osseo noto","Il ritmo di breccia rende appuntita l'attività normale: verifica che l'elemento si distingua davvero dal fondo.");
+   const w=vars.filter(x=>["wicket","sss","rttd","p146","po6"].includes(x));if(w.length&&c>=4)add("warn","Elemento epilettiforme e variante benigna insieme","Verifica che non sia lo stesso grafoelemento: "+w.map(x=>VAR.find(a=>a[0]===x)[1]).join(", ")+".");
+  }
+  if(r.t==="rpp"){
+   const {c}=classeRpp(r),s=sigla(r),nm=nomeRpp(r).replace(/\[.*?\]/,"").trim()+(s?" ("+s+")":"")+(r.dist==="L"||r.dist==="UI"?" "+(r.lat2||""):"");
+   const L={ECSE:["stato epilettico elettroclinico",100],ESE:["stato epilettico elettrografico",99],ECSz:["crisi elettroclinica",97],ESz:["crisi elettrografica",96],PECSE:["possibile stato epilettico elettroclinico",95],IIC:["pattern del continuum ictale-interictale",92]};
+   if(c){if(/ECSE|ESE/.test(c)&&c!=="PECSE")stato=true;A(L[c][1],L[c][0]+": "+nm.trim());
+    add(c==="IIC"||c==="PECSE"?"warn":"bad",cap(L[c][0])+(s?" ("+s+")":""),{ECSE:"Correlato clinico o risposta clinica al farmaco, per almeno 10 minuti o il 20% di un'ora. Avvisa subito il curante.",ESE:"Criteri ACNS di crisi elettrografica per almeno 10 minuti o il 20% di un'ora. Avvisa subito il curante.",ECSz:"Correlato clinico sincrono, o miglioramento di EEG e clinica dopo il farmaco EV.",ESz:"Oltre 2,5 Hz o in evoluzione, per almeno 10 secondi.",PECSE:"Migliora l'EEG ma non la clinica dopo il farmaco EV.",IIC:"Non è una diagnosi. Cerca segni clinici subdoli e valuta la prova con antiepilettico EV secondo i criteri di Salisburgo."}[c]);
+    if(c==="IIC"||c==="PECSE")kk.add("Il pattern ha caratteri potenzialmente ictali ma non soddisfa i criteri di crisi: il significato va definito nel contesto clinico.")}
+   else{A(r.dist==="G"?68:86,nm.trim());
+    if(nz(r.hz)===null||!r.dur)add("warn","Pattern "+(s||r.tipo)+": dati incompleti","Senza frequenza e durata tipica non si può dire se è una crisi o rientra nel continuum ictale-interictale.")}
+   if(r.dist==="L"&&!/E?C?S[ZzE]/.test(c))kk.add("I pattern periodici o ritmici lateralizzati si associano a un rischio elevato di crisi, anche subcliniche.");
+   if(r.tri)add("info","Morfologia trifasica","Si vede spesso nell'encefalopatia metabolica ma non è specifica: gli studi in cieco mettono in dubbio questo legame e non esclude un'attività critica.");
+   if(r.dist==="G"&&r.tipo==="PD"&&!c)kk.add("Le scariche periodiche generalizzate sono aspecifiche: si osservano nelle encefalopatie tossico-metaboliche, anossiche e dopo uno stato epilettico.");
+   if(nz(r.hz)>4)add("bad","Frequenza oltre 4 Hz","Nessun pattern periodico o ritmico ACNS supera 4 Hz: se dura almeno 10 s è una crisi, se dura meno è un BIRD.");
+  }
+  if(r.t==="crisi"){
+   if(r.tipo==="npe"){S.push([75,"registrato un episodio clinico senza correlato EEG critico"]);kk.add("L'assenza di un correlato EEG rende meno probabile l'origine epilettica dell'episodio registrato, ma una crisi focale piccola o profonda può non essere visibile dallo scalpo.")}
+   else{const d=nz(r.dur),lun=r.ora||d>=600;if(lun)stato=true;A(lun?100:98,(lun?"stato epilettico ":"crisi ")+(r.tipo==="eg"?"elettrografic"+(lun?"o":"a"):"elettroclinic"+(lun?"o":"a"))+", con esordio "+sede(r).replace(/ \(massimo.*\)$/,""));
+    if(r.tipo==="eg"&&d!==null&&d<10)add("warn","Crisi elettrografica sotto 10 secondi","La definizione ACNS richiede almeno 10 secondi, salvo un chiaro correlato clinico.");
+    add("bad",lun?"Stato epilettico registrato":"Crisi registrata",lun?"Avvisa subito il curante.":"Comunicala al curante, non solo nel referto.")}
+  }
+ });
+
+ /* attivazioni */
+ const hv=v("hv"),sl=v("sli");let P=[];
+ if(hv==="no"){P.push("Iperpnea non eseguita ("+(v("hvn")||buco("motivo"))+").");if(!v("hvn"))man.push("motivo dell'iperpnea non eseguita")}
+ else if(hv){const m=nz(v("hvm"));P.push("Iperpnea"+(m!==null?" di "+it(m)+" minuti":"")+(v("hvc")?", con collaborazione "+v("hvc"):"")+": "+({nm:"nessuna modifica significativa",fis:"rallentamento diffuso fisiologico",acc:"accentuazione delle anomalie descritte",crisi:"provoca la crisi descritta"})[hv]+".");
+  if(m!==null&&m<3)add("warn","Iperpnea sotto 3 minuti","IFCN-ILAE 2023 indica almeno 3 minuti.");
+  if((hv==="acc"||hv==="crisi")&&!R.length)add("bad","Iperpnea senza reperto","L'iperpnea accentua anomalie o provoca una crisi, ma non hai aggiunto il reperto nella sezione 4.");}
+ if(sl==="no"){P.push("Stimolazione luminosa intermittente non eseguita ("+(v("slin")||buco("motivo"))+").");if(!v("slin"))man.push("motivo della SLI non eseguita")}
+ else if(sl){const h=v("slih")?" a "+it(v("slih"))+" Hz":" "+buco("frequenze");P.push("Stimolazione luminosa intermittente: "+({nm:"nessuna modifica significativa",drive:"trascinamento fotico fisiologico",mio:"risposta fotomiogenica, non cerebrale",ppr12:"risposta fotoparossistica di tipo 1-2"+h,ppr34:"risposta fotoparossistica di tipo 3-4"+h})[sl]+".");
+  if(sl==="ppr34"){A(89,"risposta fotoparossistica generalizzata");kk.add("La risposta fotoparossistica di tipo 3-4 si associa fortemente all'epilessia.")}
+  if(sl==="ppr12"){A(58,"risposta fotoparossistica di tipo 1-2");kk.add("La risposta fotoparossistica di tipo 1-2 ha un'associazione debole con l'epilessia.")}}
+ if(P.length)T.push("Prove di attivazione: "+P.join(" "));
+ if(!crit){if(!hv)man.push("iperpnea");if(!sl)man.push("stimolazione luminosa");if(!P.length)T.push("Prove di attivazione: "+buco("iperpnea e SLI"))}
+
+ /* varianti, artefatti, ECG */
+ if(vars.length){T.push("Varianti: "+vars.map(x=>VAR.find(a=>a[0]===x)[1]).join("; ")+(vars.length===1&&vars[0]==="sreda"?" (significato incerto).":", senza significato patologico"+(vars.includes("sreda")?" (SREDA di significato incerto)":"")+"."));
+  if(vars.includes("breccia")&&!on("breccia"))add("warn","Ritmo di breccia","Non hai indicato un difetto osseo noto nella sezione 1.");
+  if(eta!==null&&vars.includes("anziano")&&eta<=50)add("warn","Età e variante","L'attività lenta temporale dell'anziano è descritta sopra i 50 anni.");
+  if(eta!==null&&vars.includes("giovane")&&eta>25)add("warn","Età e variante","Le onde lente posteriori del giovane sono tipiche tra 4 e 25 anni.");
+  if(eta!==null&&vars.includes("sreda")&&eta<50)add("info","SREDA sotto i 50 anni","È insolita: riconsidera una crisi elettrografica.")}
+ const ar=v("art");if(ar)T.push("Artefatti: "+(ar==="no"?"non rilevanti.":ar==="lieve"?(v("artt")||"presenti")+"; il tracciato resta interpretabile.":(v("artt")||buco("tipo"))+"; limitano l'interpretazione."));
+ if(ar==="molto")K.push("L'interpretazione è limitata dagli artefatti.");
+ if(on("ecg")){T.push("ECG: "+(v("ecgt")?punto(v("ecgt")):buco("ritmo e frequenza")));if(!v("ecgt"))man.push("ECG")}
+
+ /* controlli tecnici */
+ if(eta!==null&&eta<18)add("bad","Paziente sotto i 18 anni","Il modulo è costruito per l'adulto: frequenze normali e varianti cambiano con l'età.");
+ if(dur!==null){const sn=v("tipo")==="EEG in sonno"||v("tipo")==="EEG dopo privazione di sonno";if(dur<(sn?30:20))add("warn","Durata sotto lo standard","IFCN-ILAE 2023: almeno "+(sn?"30 minuti per l'EEG in sonno.":"20 minuti per l'EEG standard."))}
+ if(!on("ecg"))add("warn","Manca il canale ECG","È raccomandato in ogni EEG: serve a riconoscere artefatti e aritmie.");
+ if(["soporoso","in coma"].includes(v("stato"))&&!crit)add("info","Paziente soporoso o in coma","Passa a \"Paziente critico\": il fondo si descrive con continuità e reattività agli stimoli.");
+ if(q==="ncse"&&fondoOk&&on("nessuno")&&!R.length&&ar!=="molto"&&!["bs","ba","sop"].includes(crit?v("cont"):""))K.push("Nella registrazione non sono presenti i criteri EEG di stato epilettico.");
+
+ /* conclusioni */
+ let cl=v("cls");const auto=anorm?"a":incerto?"i":"n",completo=fondoOk&&(R.length||on("nessuno"));
+ if(cl==="auto")cl=completo||anorm?auto:"";
+ else if(cl==="n"&&anorm)add("bad","Conclusione e reperti non concordano","Hai scelto \"nei limiti della norma\" ma la descrizione contiene anomalie.");
+ else if(cl==="i"&&anorm)add("bad","Conclusione e reperti non concordano","Hai scelto \"nessuna anomalia certa\" ma la descrizione contiene anomalie.");
+ else if(cl==="n"&&incerto)add("warn","Reperti incerti","Con reperti incerti la voce più adatta è \"nessuna anomalia certa\".");
+ else if(cl==="a"&&!anorm)add("warn","EEG anormale senza anomalie","Nessun reperto inserito giustifica la conclusione.");
+ S.sort((a,b)=>b[0]-a[0]);const vis=new Set(),SS=S.map(x=>x[1]).filter(x=>!vis.has(x)&&vis.add(x));
+ T.push("","CONCLUSIONI");
+ const elenco=()=>SS.slice(0,4).forEach((x,i)=>T.push((i+1)+". "+cap(x)+"."));
+ if(!cl)T.push(buco("normale o anormale"));
+ else if(anorm&&cl!=="a"){T.push("[conclusione da rivedere: la classificazione scelta non concorda con questi reperti]");elenco()}
+ else if(cl==="n"){T.push("EEG "+(crit?"":so&&!["no","sonnolenza"].includes(so)?"in veglia e in sonno ":"in veglia ").replace(/^in veglia /,v("tipo")==="EEG in sonno"&&!v("rdp")?"in sonno ":"in veglia ")+"nei limiti della norma"+(eta!==null?" per l'età":"")+"."+(on("nessuno")?" Non si registrano anomalie epilettiformi.":""));if(SS.length)elenco()}
+ else if(cl==="i"){T.push("EEG senza anomalie certe. Si segnala:");SS.length?elenco():T.push(buco("reperto incerto"))}
+ else{T.push("EEG anormale per:");SS.length?elenco():T.push(buco("motivo"))}
+ if(SS.length>4)add("info","Più di 4 reperti in conclusione","ACNS consiglia di limitarsi a 3-4: ho tenuto i più importanti, gli altri restano nella descrizione.");
+
+ /* correlazione */
+ if(epF)kk.add("Le anomalie epilettiformi focali indicano un aumentato rischio di crisi a esordio focale; la diagnosi di epilessia resta clinica.");
+ if(epG)kk.add("Le anomalie epilettiformi generalizzate orientano verso un meccanismo generalizzato; la diagnosi di epilessia resta clinica.");
+ if(lenF)kk.add("L'attività lenta focale indica una disfunzione cerebrale regionale e suggerisce di cercare una lesione strutturale sottostante.");
+ if(dif||S.some(x=>/^rallentamento diffuso del/.test(x[1])))kk.add("Il rallentamento diffuso indica una disfunzione cerebrale diffusa, aspecifica per causa (tossico-metabolica, farmacologica, infettiva, degenerativa).");
+ if(!dif&&S.some(x=>/^rallentamento del ritmo/.test(x[1])))kk.add("Il rallentamento del ritmo posteriore è un segno aspecifico, compatibile con una lieve disfunzione cerebrale diffusa, con l'effetto di farmaci o con la sonnolenza.");
+ if((q==="epi"||q==="nota")&&!anorm&&(cl==="n"||cl==="i")&&!epF&&!epG)kk.add("Un EEG intercritico normale o senza anomalie certe non esclude né conferma la diagnosi di epilessia.");
+ const KK=[...kk,...K];if(v("comm"))KK.push(punto(v("comm")));
+ const sg=[...document.querySelectorAll("[data-sug]:checked")].map(e=>SUG[+e.dataset.sug][0]);
+ if(sg.length)KK.push("Da considerare: "+sg.join("; ")+".");
+ T.push("","CORRELAZIONE CLINICA",KK.length?KK.join(" "):buco("risposta al quesito"));
+
+ /* esito */
+ if(man.length)C.unshift(["info","Ancora da completare",cap([...new Set(man)].join(", "))+"."]);
+ const ord={bad:0,warn:1,info:2,ok:3};
+ if(!C.length)C.push(["ok","Nessuna incongruenza","I campi principali sono compilati. Rileggi il testo prima di firmare."]);
+ $("controlli").innerHTML=C.map((x,i)=>[x,i]).sort((a,b)=>ord[a[0][0]]-ord[b[0][0]]||a[1]-b[1]).map(([x])=>'<div class="r '+x[0]+'"><b>'+esc(x[1])+'</b>'+(x[2]?'<small>'+esc(x[2])+'</small>':"")+'</div>').join("");
+ if(!manuale)$("testo").value=T.join("\n");
+ const tx=$("testo");tx.style.height="auto";tx.style.height=(tx.scrollHeight+4)+"px";
+}
+
+/* ---------- eventi ---------- */
+$("f").addEventListener("input",agg);$("f").addEventListener("change",agg);
+document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{$("nessuno").checked=false;const d=scheda(b.dataset.add);agg();d.scrollIntoView({behavior:"smooth",block:"start"})});
+const set=o=>Object.entries(o).forEach(([k,x])=>{if(typeof x==="boolean")$(k).checked=x;else $(k).value=x});
+const libero=()=>{manuale=false;$("manuale").hidden=true};
+function pulisci(){$("f").reset();$("lista").innerHTML="";libero()}
+const pieno=()=>document.querySelector(".rep")||manuale||["rdp","cont","son","qt"].some(k=>v(k));
+const chiedi=()=>!pieno()||confirm("Cancellare i dati già inseriti?");
+function modello(sonno){if(!chiedi())return;const tieni={};["eta","durata","tipo","elettrodi","q","qt","farmaci","prec"].forEach(k=>tieni[k]=$(k).value);pulisci();set(tieni);
+ set({stato:"vigile e collaborante",rdp:"si",reat:"reagente all'apertura degli occhi",org:"ben organizzata",beta:"n",simm:"si",son:sonno?"N2":"no",graf:sonno?"ok":"",nessuno:true,hv:"nm",hvc:"adeguata",sli:"nm",art:"no"});agg()}
+$("p-veglia").onclick=()=>modello(false);$("p-sonno").onclick=()=>modello(true);
+$("azzera").onclick=()=>{if(chiedi()){pulisci();agg()}};
+$("testo").addEventListener("input",()=>{manuale=true;$("manuale").hidden=false});
+$("rigenera").onclick=()=>{libero();agg()};
+$("copia").onclick=async()=>{const t=$("testo"),b=$("copia");let ok=false;
+ try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.select();try{ok=document.execCommand("copy")}catch(e2){}}
+ b.textContent=ok?(/\[.*?\]/.test(t.value)?"Copiato: ci sono parti da completare":"Copiato"):"Seleziona il testo e copialo";setTimeout(()=>b.textContent="Copia il referto",3000)};
+agg();
+})();
+</script>
+</body>
+</html>
