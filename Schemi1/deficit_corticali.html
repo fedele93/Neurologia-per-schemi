@@ -142,11 +142,17 @@ td small{color:var(--mute)}.fg{max-width:420px}.fg svg{display:block;width:100%;
 <tr><td><b>Astereognosia, agrafestesia</b> con sensibilità elementare conservata</td><td>Parietale controlaterale</td></tr>
 <tr><td><b>Alessia senza agrafia:</b> scrive ma non rilegge</td><td>Occipitale sinistra più splenio; cerebrale posteriore, con emianopsia destra</td></tr>
 <tr><td><b>Alessia con agrafia</b></td><td>Parietale inferiore sinistra</td></tr>
-<tr><td><b>Bálint:</b> simultanagnosia, atassia ottica, aprassia oculare</td><td>Parieto-occipitale bilaterale</td></tr>
+<tr><td><b>Bálint:</b> simultanagnosia, atassia ottica, aprassia oculare</td><td>Parieto-occipitale bilaterale. Atrofia corticale posteriore, infarti di confine</td></tr>
 <tr><td><b>Agnosia visiva:</b> riconosce al tatto, non alla vista</td><td>Occipito-temporale ventrale, spesso bilaterale</td></tr>
 <tr><td><b>Prosopoagnosia</b></td><td>Fusiforme, occipito-temporale destra o bilaterale</td></tr>
 <tr><td><b>Acromatopsia</b></td><td>Occipito-temporale ventrale</td></tr>
 <tr><td><b>Abulia</b>, mutismo, prensione forzata, perseverazioni</td><td>Frontale mediale o prefrontale; cerebrale anteriore</td></tr></table></div>
+<h3>Perché scrive ma non rilegge</h3>
+<p>Con l'occipitale sinistra lesa il paziente vede solo con l'emisfero destro (emianopsia destra). Per essere lette, le parole devono passare alle aree del linguaggio di sinistra attraverso lo splenio: se è leso anche quello, non arrivano. Le aree del linguaggio sono intatte, quindi scrive. È una disconnessione, non una cecità corticale, che richiede un danno occipitale bilaterale.</p>
+<h3>I tre segni di Bálint</h3>
+<ul><li><b>Simultanagnosia:</b> vede un oggetto alla volta, non la scena.</li>
+<li><b>Atassia ottica:</b> riguarda la <b>mano</b>. Vede la penna, ha forza e coordinazione, ma la manca.</li>
+<li><b>Aprassia oculare:</b> riguarda gli <b>occhi</b>. Non riesce a portarli sul bersaglio quando glielo chiedi, mentre i movimenti riflessi ci sono.</li></ul>
 </section>
 
 <section id="errori">
@@ -236,7 +242,8 @@ const G=[
  ["cal",1,"Calcolo","«100 meno 7?» «Quanto fa 12 più 9?»","",SN],
  ["ster",1,"Oggetto in mano, a occhi chiusi","Moneta, chiave; poi un numero scritto sul palmo.","Vale solo se tatto e dolore sono conservati.",[NA,["ok","Riconosce"],["sx","Non riconosce a sinistra"],["dx","Non riconosce a destra"]]],
  ["sim",1,"Scena complessa","Mostra una foto affollata: «Cosa succede?»","Vede un dettaglio alla volta e non l'insieme.",SN],
- ["rea",1,"Afferrare guardando","«Prenda la penna» mentre fissa l'oggetto; poi «guardi la mia mano».","Manca il bersaglio, o non riesce a spostare lo sguardo.",SN],
+ ["rea",1,"La mano verso l'oggetto","«Guardi la penna e la prenda.» Prova con entrambe le mani e nei due lati.","Atassia ottica: vede la penna ma la mano sbaglia mira. Se tocca bene il proprio naso, non è atassia cerebellare.",SN],
+ ["ocu",1,"Gli occhi verso l'oggetto","«Senza muovere la testa, guardi la penna. Ora guardi il mio dito.»","Aprassia oculare: non porta lo sguardo sul bersaglio su richiesta, ma gli occhi si muovono se gira la testa o se qualcosa lo attira.",SN],
  ["agn",1,"Riconoscere gli oggetti","Mostra un oggetto; se non lo nomina, fallo toccare.","",[NA,["ok","Riconosce"],["vis","Riconosce al tatto, non alla vista"]]],
  ["vol",1,"Riconoscere i volti","Un familiare in silenzio, o la foto di una persona nota.","",SN]]],
 ["Frontale",[
@@ -335,8 +342,8 @@ function agg(){
 
  /* ---- parietale e visivo ---- */
  const ss=v("ster");if(ss==="sx"||ss==="dx"){R("info","Astereognosia o agrafestesia a "+LATO[ss],"Parietale "+LATO[ALTRO[ss]],"Solo se la sensibilità elementare è conservata.");segno("astereognosia o agrafestesia a "+LATO[ss],ALTRO[ss])}
- const ba=[["sim","simultanagnosia"],["rea","atassia ottica o aprassia oculare"]].filter(x=>v(x[0])==="alt").map(x=>x[1]);
- if(ba.length===2)R("info","Sindrome di Bálint, anche parziale","Parieto-occipitale bilaterale",(v("esordio")==="lento"?"Con esordio graduale pensa all'atrofia corticale posteriore.":"Nell'acuto pensa a infarti di confine e PRES.")+" Escludi un grave deficit visivo."),nomi.push("elementi di sindrome di Bálint");
+ const ba=[["sim","simultanagnosia"],["rea","atassia ottica"],["ocu","aprassia oculare"]].filter(x=>v(x[0])==="alt").map(x=>x[1]);
+ if(ba.length>1)R("info",ba.length===3?"Sindrome di Bálint completa":"Sindrome di Bálint parziale: "+ba.join(" e "),"Parieto-occipitale bilaterale",(v("esordio")==="lento"?"Con esordio graduale pensa all'atrofia corticale posteriore.":"Nell'acuto pensa a infarti di confine e PRES.")+" Escludi un grave deficit visivo."),nomi.push("elementi di sindrome di Bálint");
  else if(ba.length)R("",ba[0].charAt(0).toUpperCase()+ba[0].slice(1),"Parieto-occipitale","Cerca gli altri elementi della sindrome di Bálint."),nomi.push(ba[0]);
  if(v("agn")==="vis")R("info","Agnosia visiva per gli oggetti","Occipito-temporale ventrale, spesso bilaterale","Vale se l'acuità visiva è sufficiente."),nomi.push("agnosia visiva");
  if(v("vol")==="alt")R("info","Prosopoagnosia","Fusiforme, occipito-temporale destra o bilaterale","Dalla voce dovrebbe riconoscerli."),segno("prosopoagnosia","dx");
@@ -373,7 +380,7 @@ function agg(){
  const s=[];if(campo)s.push("campo visivo "+(campo==="no"?"nella norma al confronto":"ridotto a "+LATO[campo]));if(sg)s.push(sg==="ok"?"sguardo libero":"sguardo e capo deviati a "+LATO[sg]);if(est)s.push(est==="ok"?"non estinzione":"estinzione a "+LATO[est]);if(v("conta"))s.push(v("conta")==="ok"?"esplora tutta la stanza":"non esplora lo spazio a "+LATO[v("conta")]);if(v("canc"))s.push("cancellazione e bisezione "+(v("canc")==="ok"?"nella norma":"con omissioni a "+LATO[v("canc")]));if(lnt)s.push("copia e orologio "+({ok:"nella norma",dis:"disorganizzati",meta:"con omissione di una metà"})[lnt]);if(v("abb"))s.push("abbigliamento "+(v("abb")==="ok"?"corretto":"alterato"));if(v("ano"))s.push(v("ano")==="ok"?"consapevole del deficit":"scarsa consapevolezza del deficit");
  if(s.length)L.push("Spazio e consapevolezza: "+s.join("; ")+".");
  const p=[],q=(k,n,ok,ko)=>{if(v(k))p.push(n+" "+(v(k)==="ok"?ok:ko))};
- q("fa","riconoscimento delle dita","nella norma","alterato");q("ds","orientamento destra-sinistra","nella norma","alterato");q("cal","calcolo","nella norma","alterato");if(ss)p.push(ss==="ok"?"stereognosia nella norma":"astereognosia o agrafestesia a "+LATO[ss]);q("sim","visione d'insieme","nella norma","alterata");q("rea","raggiungimento sotto guida visiva","nella norma","alterato");q("agn","riconoscimento visivo degli oggetti","nella norma","alterato, conservato al tatto");q("vol","riconoscimento dei volti","nella norma","alterato");q("abu","iniziativa","nella norma","ridotta");q("lur","sequenza di Luria","nella norma","alterata");q("pre","riflesso di prensione","assente","presente");
+ q("fa","riconoscimento delle dita","nella norma","alterato");q("ds","orientamento destra-sinistra","nella norma","alterato");q("cal","calcolo","nella norma","alterato");if(ss)p.push(ss==="ok"?"stereognosia nella norma":"astereognosia o agrafestesia a "+LATO[ss]);q("sim","visione d'insieme","nella norma","alterata");q("rea","raggiungimento sotto guida visiva","nella norma","alterato");q("ocu","spostamento volontario dello sguardo sul bersaglio","nella norma","alterato");q("agn","riconoscimento visivo degli oggetti","nella norma","alterato, conservato al tatto");q("vol","riconoscimento dei volti","nella norma","alterato");q("abu","iniziativa","nella norma","ridotta");q("lur","sequenza di Luria","nella norma","alterata");q("pre","riflesso di prensione","assente","presente");
  if(p.length)L.push("Altre funzioni corticali: "+p.join("; ")+".");
  if(par)L.push(par==="no"?"Non paresi.":"Paresi a "+LATO[par]+".");
  if(nomi.length)L.push("Quadro compatibile con: "+[...new Set(nomi)].map(x=>x.charAt(0).toLowerCase()+x.slice(1)).join("; ")+".");
