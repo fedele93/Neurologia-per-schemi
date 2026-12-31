@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quanto liquor prelevare</title>
+<meta name="description" content="Volume di liquor da prelevare con la rachicentesi in base al sospetto: esami, somma dei volumi, provette, sangue da prelevare insieme e priorità se il liquor è poco.">
+<meta name="theme-color" content="#1B365D">
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5f8,#11131a);--card:light-dark(#fff,#1a1d27);--ink:light-dark(#1a1c22,#e8e9ef);
+--mute:light-dark(#5b6070,#a2a7b8);--line:light-dark(#dcdfe8,#2e3242);--acc:light-dark(#1b365d,#9db9e8);
+--accbg:light-dark(#e8eef8,#1f2a40);--warn:light-dark(#9a3412,#fdba74);--warnbg:light-dark(#fff4e8,#33241a);
+--bad:light-dark(#991b1b,#fca5a5);--badbg:light-dark(#fee2e2,#3b1a1a);
+--ok:light-dark(#166534,#86efac);--okbg:light-dark(#dcfce7,#14351f);--head:light-dark(#eef0f5,#222636)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 48px}
+header.top{padding:22px 0 6px}
+.home{font-size:.9rem;color:var(--acc);text-decoration:none}
+h1{font-size:1.7rem;line-height:1.2;margin:6px 0 6px;color:var(--acc);letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 12px;font-size:.95rem}
+.avviso{background:var(--warnbg);color:var(--warn);border-left:4px solid var(--warn);padding:10px 12px;border-radius:6px;font-size:.92rem;margin:0 0 6px}
+nav.indice{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+nav.indice a{font-size:.85rem;text-decoration:none;padding:6px 10px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--acc)}
+section{margin-top:28px;scroll-margin-top:12px}
+h2{font-size:1.25rem;margin:0 0 10px;color:var(--acc);border-bottom:2px solid var(--line);padding-bottom:6px}
+h3{font-size:1.02rem;margin:16px 0 6px}
+p{margin:8px 0}
+ul{margin:6px 0;padding-left:1.25em}
+li{margin:5px 0}
+a{color:var(--acc)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:8px 0}
+.checks{display:grid;grid-template-columns:1fr;gap:4px;margin-top:6px}
+.checks label{display:flex;align-items:flex-start;gap:10px;font-size:.95rem;color:var(--ink);margin:0;min-height:36px;padding:4px 0}
+.checks input{width:20px;height:20px;margin:2px 0 0;flex:0 0 auto}
+.gtitle{font-size:.85rem;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.03em;margin:12px 0 2px}
+.hint{font-size:.82rem;color:var(--mute);margin-top:6px}
+.out{margin-top:12px;display:grid;gap:8px}
+.r{border-radius:9px;padding:10px 12px;border-left:4px solid var(--line);background:var(--head)}
+.r b{font-size:1.05rem}
+.r.ok{background:var(--okbg);border-color:var(--ok)}
+.r.warn{background:var(--warnbg);border-color:var(--warn)}
+.r.bad{background:var(--badbg);border-color:var(--bad)}
+.r.info{background:var(--accbg);border-color:var(--acc)}
+.r small{display:block;color:var(--mute);font-size:.88rem;margin-top:3px}
+.tw{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--head);font-weight:600}
+tr:last-child td{border-bottom:0}
+table.big{font-size:.8rem}table.big th,table.big td{padding:6px 5px}
+.fonti{font-size:.85rem;color:var(--mute)}
+.fonti li{margin:4px 0}
+button{font:inherit;font-size:.9rem;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--acc);min-height:40px;cursor:pointer}
+[hidden]{display:none!important}:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{position:relative}.chip input{position:absolute;opacity:0;inset:0}
+.chip span{display:flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:22px;background:var(--card);line-height:1.25}
+.chip input:checked+span{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:600}.chip input:focus-visible+span{outline:3px solid var(--acc);outline-offset:1px}
+.sm{padding:2px 0 12px 34px}.sm span{font-size:.92rem}
+.es{border-bottom:1px solid var(--line)}.es>label{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;min-height:48px;padding:4px 0}.es>label>input{width:20px;height:20px;accent-color:var(--acc)}.es em{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tot{display:grid;grid-template-columns:3fr 2fr;gap:10px;margin:0 0 10px}.tot div{background:var(--accbg);border-radius:12px;padding:12px 14px}.tot span{display:block;color:var(--mute);font-size:.9rem}.tot b{font-size:1.35rem}.tot div:first-child b{font-size:1.9rem;color:var(--acc)}
+.pv li{margin:8px 0}.pv small{display:block;color:var(--mute)}
+input[type=number],textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;margin:6px 0 10px}textarea{line-height:1.5;resize:vertical}.lt{display:block;margin-top:16px;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}button.prim{background:var(--acc);color:var(--card);border-color:var(--acc);font-weight:600;flex:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="home" href="../index.html">← Neurologia per schemi</a>
+<h1>Quanto liquor prelevare</h1>
+<p class="sub">Scegli il sospetto: la pagina propone gli esami, somma i volumi, divide il liquor in provette e ricorda i prelievi di sangue da fare insieme.</p>
+<p class="avviso">Solo adulti. Ogni laboratorio ha i suoi minimi: i valori vengono dai manuali di altri ospedali e vanno confrontati con il tuo. I pacchetti di esami e l'ordine di priorità sono una sintesi clinica, da adattare al paziente. Prima della puntura controlla le <a href="rachicentesi.html">controindicazioni</a>.</p>
+<nav class="indice" aria-label="Sezioni"><a href="#sosp">Sospetto</a><a href="#esami">Esami</a><a href="#tot">Quanto prelevare</a><a href="#poco">Se ne hai poco</a><a href="#regole">Regole</a><a href="#tabella">Volumi e fonti</a><a href="#fonti">Fonti</a></nav>
+</header>
+
+<section id="sosp"><h2>1. Il sospetto</h2>
+<p class="hint">Puoi sceglierne più di uno: gli esami in comune si contano una volta sola.</p>
+<div class="chips" id="s"></div>
+<div class="btns"><button type="button" id="zero">Azzera</button></div>
+</section>
+
+<section id="esami"><h2>2. Gli esami</h2>
+<p class="hint">Togli o aggiungi quello che serve. I numeri sono minimo e consigliato, in mL.</p>
+<div id="e"></div>
+</section>
+
+<section id="tot"><h2>3. Quanto prelevare</h2>
+<div id="out" aria-live="polite"></div>
+<label class="lt" for="txt">Promemoria da copiare</label>
+<textarea id="txt" rows="8"></textarea>
+<div class="btns"><button type="button" class="prim" id="copia">Copia</button></div>
+</section>
+
+<section id="poco"><h2>4. Se ne hai raccolto poco</h2>
+<label class="lt" for="ml">Millilitri ottenuti</label>
+<input id="ml" type="number" inputmode="decimal" min="0" max="40" step="0.5" placeholder="es. 3">
+<div id="pr" aria-live="polite"></div>
+</section>
+
+<section id="regole"><h2>5. Regole generali</h2>
+<ul>
+<li><b>Per una puntura diagnostica prevedi 10-15 mL.</b> È la quantità standard delle linee guida tedesche. I biochimici clinici italiani (SIBioC) consigliano 6-12 mL.</li>
+<li><b>Fino a 30 mL sono ben tollerati</b> nell'adulto, se non ci sono controindicazioni. Il volume non aumenta la cefalea a 24 ore. Oltre 30 mL aumenta quella immediata.</li>
+<li><b>L'errore comune è prelevare poco.</b> In uno studio il 97% dei campioni per citologia era insufficiente.</li>
+<li><b>I minimi non si sommano alla lettera.</b> Più virus si cercano spesso sullo stesso estratto: molti laboratori chiedono 0,5 mL per l'intero pannello HSV, VZV ed enterovirus. Altri, come il Sant'Orsola di Bologna, chiedono 1 mL per ogni virus.</li>
+<li><b>In gocce:</b> 1 mL corrisponde a circa 17-25 gocce, secondo la fonte.</li>
+<li><b>Glicemia</b> nello stesso momento della puntura, sempre.</li>
+<li><b>Puntura traumatica:</b> tre provette numerate; la conta si fa sull'ultima, la meno contaminata.</li>
+<li><b>Se hai una sola provetta</b>, SIBioC indica questa priorità: microbiologia, conta delle cellule, chimica, conservazione.</li>
+<li><b>Lascia defluire il liquor</b>, senza aspirare. La pressione si misura prima di raccogliere.</li>
+<li><b>Porta le provette a mano e subito:</b> entro un'ora per le cellule, entro 30 minuti per la citologia.</li>
+<li><b>Conserva sempre un'aliquota</b> congelata: evita una seconda puntura se il primo giro è negativo.</li>
+<li>Questi volumi non valgono per il tap test dell'idrocefalo normoteso.</li>
+</ul></section>
+
+<section id="tabella"><h2>6. Volumi richiesti e fonti</h2>
+<div id="tb"></div></section>
+
+<section id="fonti"><h2>Fonti</h2>
+<h3>Linee guida e studi</h3><ul class="fonti">
+<li>Engelborghs S et al. Consensus guidelines for lumbar puncture in patients with neurological diseases. Alzheimers Dement (Amst) 2017;8:111-126. <a href="https://doi.org/10.1016/j.dadm.2017.04.007">doi</a></li>
+<li>Tumani H et al. S1 guidelines "lumbar puncture and cerebrospinal fluid analysis". Neurol Res Pract 2020;2:8. <a href="https://doi.org/10.1186/s42466-020-0051-z">doi</a></li>
+<li>Monserrate AE et al. Factors associated with the onset and persistence of post-lumbar puncture headache. JAMA Neurol 2015;72:325-332. <a href="https://doi.org/10.1001/jamaneurol.2014.3974">doi</a></li>
+<li>McGill F et al. The UK joint specialist societies guideline on the diagnosis and management of acute meningitis and meningococcal sepsis in immunocompetent adults. J Infect 2016;72:405-438. <a href="https://doi.org/10.1016/j.jinf.2016.01.007">doi</a></li>
+<li>Bernardi G et al. L'analisi del liquido cefalorachidiano. Biochim Clin 2014;38:238-254 (gruppo di studio SIBioC). <a href="https://sibiocmedlab.it/wp-content/uploads/2026/07/Lanalisi-del-liquido-cefalorachidiano.pdf">pdf</a></li>
+<li>Donovan J et al. A clinical practice guideline for tuberculous meningitis. Lancet Infect Dis 2026;26:e96-e111. <a href="https://doi.org/10.1016/S1473-3099(25)00364-0">doi</a></li>
+<li>Bahr NC et al. Improved diagnostic sensitivity for tuberculous meningitis with Xpert MTB/RIF of centrifuged CSF. Int J Tuberc Lung Dis 2015;19:1209-1215. <a href="https://doi.org/10.5588/ijtld.15.0253">doi</a></li>
+<li>Gakuru J et al. Diagnostic yield of a second lumbar puncture in tuberculous meningitis. Open Forum Infect Dis 2027;14:ofag848 (online dicembre 2026). <a href="https://doi.org/10.1093/ofid/ofag848">doi</a></li>
+<li>Le Rhun E et al. Leptomeningeal metastasis from solid tumours: EANO-ESMO Clinical Practice Guideline. ESMO Open 2023;8:101624. <a href="https://doi.org/10.1016/j.esmoop.2023.101624">doi</a></li>
+<li>Glantz MJ et al. Cerebrospinal fluid cytology in patients with cancer: minimizing false-negative results. Cancer 1998;82:733-739. <a href="https://pubmed.ncbi.nlm.nih.gov/9477107/">PubMed</a></li>
+<li>Hansson O et al. Pre-analytical protocol for measuring Alzheimer's disease biomarkers in fresh CSF. Alzheimers Dement (Amst) 2020;12:e12137. <a href="https://doi.org/10.1002/dad2.12137">doi</a></li>
+</ul>
+<h3>Laboratori e ospedali</h3><ul class="fonti">
+<li><a href="https://www.aosp.bo.it/sites/default/files/Manuale%20Modalit%C3%A0%20di%20Prelievo_%20Micro_2024.pdf">Sant'Orsola, Bologna</a>, manuale di prelievo Microbiologia, 2024</li>
+<li><a href="https://www.ospedaleniguarda.it/esami-di-laboratorio/info/380/GENOMA-ENTEROVIRUS-liquor">Niguarda, Milano</a>, schede esami: enterovirus, antigene criptococcico, esame microscopico</li>
+<li><a href="https://www.policlinico.mi.it/servizi-al-paziente/esami-di-laboratorio/info/1150/ricerca-bande-oligoclonali-liquor-">Policlinico di Milano</a>, bande oligoclonali</li>
+<li><a href="https://www.istituto-besta.it/attachments/permanent_download/informative/2/richiesta-esami-autoimmunita-neurologica-e-informativa-preparazione-e-invio-prelievi-enti-esterni">Istituto Besta, Milano</a>, autoimmunità neurologica, invio da enti esterni</li>
+<li><a href="https://asugi.sanita.fvg.it/export/sites/aas1/it/documenti/all_dao/mat_info/microbio_manuale_medici_microbio_rev01.pdf">ASUGI, Trieste</a>, manuale Microbiologia, 2023</li>
+<li><a href="https://www.aou-careggi.toscana.it/internet/wp-content/uploads/2024/05/25_elenco_-prestazioni_diagnostica_citofluorimetrica_tipizzazioni_2025.pdf">Careggi, Firenze</a>, citofluorimetria, 2025</li>
+<li><a href="https://www.cro.sanita.fvg.it/export/sites/cro/it/istituto/gamo/documenti/pdta-linfomi.pdf">CRO, Aviano</a>, PDTA linfomi</li>
+<li><a href="https://www.iss.it/documents/20126/6680103/SPEDIZIONEDICAMPIONIBIOLOGICI_rev2021.pdf/7ce05fb7-9d45-c2b6-725e-8e61845646bf?t=1644940499648">Istituto Superiore di Sanità</a>, Registro Creutzfeldt-Jakob, 2021</li>
+<li><a href="https://medicinadilaboratorio.hsr.it/static/upl/ar/artic.alzheimer.pdf">San Raffaele, Milano</a>, marcatori liquorali della malattia di Alzheimer</li>
+<li><a href="https://www.reteneuroscienze.it/wp-content/uploads/2024/05/SOP-Procedure-Preanalitiche-Liquor-Plasma-Siero.pdf">Rete IRCCS Neuroscienze</a>, procedure preanalitiche</li>
+<li><a href="https://www.gloshospitals.nhs.uk/our-services/services-we-offer/pathology/tests-and-investigations/cerebral-spinal-fluid-csf-sample-requirements/">Gloucestershire NHS</a>, <a href="https://laboratories.newcastle-hospitals.nhs.uk/test-directory/viral-csf-pcr/">Newcastle NHS</a>, <a href="https://www.nwlpathology.nhs.uk/test/autoimmune-encephalitis-antibodies-lgi1-caspr2-nmda-dppx-ampa1-2-gaba-b/">North West London Pathology</a></li>
+<li><a href="https://pathtest.mater.org.au/PathTestDisplay/Detail/211">Mater Pathology</a> (Australia), <a href="https://www.vch.ca/sites/default/files/2023-06/LumbarPuncture%20v13_October_2021.pdf">Calgary, 2021</a> (Canada), <a href="https://www.mayocliniclabs.com/test-catalog/Overview/92117">Mayo Clinic Laboratories</a> (USA)</li>
+</ul></section>
+</div>
+
+<script>
+(function(){
+"use strict";
+const $=i=>document.getElementById(i);
+/* id: nome, min, consigliato, provetta, priorità (1 = prima), siero, nota, chi chiede quanto */
+const E={
+ chi:["Cellule, proteine, glucosio, lattato",1,2,"A",1,"","","Mater: 0,5 mL per la chimica. Rete IRCCS: i primi 2 mL limpidi"],
+ bat:["Gram e coltura batterica",1,2,"B",1,"","Fai anche le emocolture","Niguarda, Bologna, Mater: almeno 1 mL"],
+ mul:["Pannello molecolare rapido (batteri, virus, criptococco)",.5,1,"C",1,"","Non centrifugare. Negativo non esclude","Il test ne usa 0,2 mL. Laboratori NHS: fino a 1 mL"],
+ vir:["PCR singoli virus",0,0,"C",2,"","Se il pannello rapido li comprende già, chiedi al laboratorio se servono anche le PCR singole","Niguarda, Gloucestershire: 0,2 mL per virus. Newcastle: 0,5 mL per HSV, VZV ed enterovirus insieme. Bologna: 1 mL per virus, 2 per enterovirus"],
+ arb:["Toscana, West Nile, encefalite da zecche (PCR e anticorpi)",1,2,"C",3,"Siero per arbovirus","In estate o dopo esposizione","Bologna: 1 mL per ogni ricerca"],
+ tbc:["Micobatteri: PCR e coltura",2,6,"B",2,"","Provetta dedicata, da centrifugare. Negativo non esclude: se il sospetto resta, ripeti la puntura","Bologna: almeno 1 mL per PCR e 1 per coltura. Trieste, Mater: 2 mL. Linea guida 2026: almeno 6 mL"],
+ cri:["Antigene criptococcico",1,1,"B",2,"Antigene criptococcico anche su siero","","Bologna: almeno 1 mL. Niguarda: 1-2 mL"],
+ mic:["Coltura per miceti",2,3,"B",3,"","","Mater: 2 mL. Calgary: 3 mL"],
+ tox:["Toxoplasma, PCR",.5,1,"C",3,"Toxoplasma IgG su siero","","Bologna: 1 mL"],
+ sif:["Sifilide: VDRL e TPHA",.5,1,"C",3,"VDRL e TPHA su siero","","Bologna: 0,5 mL"],
+ bor:["Borrelia, anticorpi e indice",.5,1,"C",4,"Siero per Borrelia, nello stesso momento","","Bologna: 0,5 mL"],
+ ban:["Bande oligoclonali, indice IgG o kappa",.5,1,"C",4,"Siero per bande oligoclonali, albumina e IgG, nello stesso momento","","Policlinico di Milano, Gloucestershire: 0,5 mL. Mater: 1 mL. Calgary: 3 mL"],
+ aut:["Anticorpi neuronali (di superficie e intracellulari)",1,2,"C",3,"Siero per anticorpi neuronali, almeno 2 mL","Per NMDAR il liquor è indispensabile","North West London: 0,5 mL. Besta: almeno 1 mL. Mayo: 4 mL, minimo 2, per il pannello esteso"],
+ cit:["Citologia",5,10,"D",4,"","In laboratorio entro 30 minuti: avvisa prima. Se negativa, ripetere una volta","EANO-ESMO: ideale oltre 10 mL, almeno 5. Gloucestershire: 5-10 mL"],
+ flu:["Citofluorimetria",2,5,"E",4,"","Accordati con il laboratorio: poche ore di stabilità. Se possibile prima dello steroide","Careggi, Gloucestershire: 2 mL. CRO: almeno 5 mL. Calgary: 2-10 mL"],
+ xan:["Xantocromia (spettrofotometria)",1,1,"F",1,"Siero per bilirubina e proteine totali","Dopo 12 ore dall'esordio. Ultima provetta, al riparo dalla luce, a mano","Gloucestershire: 1 mL"],
+ alz:["Beta-amiloide 42/40, tau, p-tau",1.5,2.5,"G",5,"","Non usare i primi 2 mL. Polipropilene a bassa adesione, riempita bene","San Raffaele: 3 aliquote da 0,5 mL. Hansson 2020: almeno 2,5 mL"],
+ pri:["RT-QuIC, 14-3-3",2,3,"G",5,"","Avvisa prima il laboratorio e segnala il rischio prionico. Liquor non ematico, congelato subito","Istituto Superiore di Sanità: 2-3 mL. Edimburgo: almeno 0,5 mL"],
+ ore:["Orexina",.5,1.5,"G",5,"","Centrifugare se ematico, congelare","Mayo: 1,5 mL, minimo 0,5"],
+ ris:["Aliquota di riserva congelata",1,2,"G",6,"","","Procedura consigliata dalle linee guida britanniche sulla meningite"]
+};
+const P={A:"Chimica e conta",B:"Microbiologia, sterile",C:"Virologia, sierologia e immunologia, sterile",D:"Citologia, provetta a parte",E:"Citofluorimetria, secondo il laboratorio",F:"Xantocromia, ultima provetta, al buio",G:"Polipropilene, da congelare o per biomarcatori"};
+const V=["HSV 1-2","VZV","Enterovirus","CMV","EBV","JCV","HHV-6"],B3=[0,1,2];
+const S=[
+ ["Meningite batterica acuta",["chi","bat","mul","ris"],[],"Se la puntura ritarda, non ritardare emocolture, desametasone e antibiotico."],
+ ["Encefalite o meningite virale",["chi","bat","mul","vir","ris"],B3,"PCR per HSV negativa nelle prime 72 ore: se il sospetto resta, continua aciclovir e ripeti."],
+ ["Encefalite autoimmune",["chi","bat","vir","ban","aut","ris"],B3,"Escludi prima le infezioni. Preleva siero e liquor prima di immunoglobuline o plasmaferesi."],
+ ["Sindrome paraneoplastica",["chi","ban","aut","cit","ris"],[],""],
+ ["Meningite tubercolare",["chi","bat","tbc","cri","ris"],[],"Non aspettare i risultati per trattare, se il sospetto è forte."],
+ ["Immunodepresso con segni neurologici",["chi","bat","mul","vir","tbc","cri","mic","tox","sif","ris"],[0,1,2,3,4,5],"Scegli in base al tipo di immunodeficit: raramente servono tutti."],
+ ["Arbovirus",["chi","bat","vir","arb","ris"],B3,""],
+ ["Sclerosi multipla",["chi","ban"],[],""],
+ ["NMOSD, MOGAD o mielite",["chi","bat","vir","ban","ris"],B3,"Anti-AQP4 e anti-MOG si cercano prima di tutto nel siero."],
+ ["Guillain-Barré o CIDP",["chi","ris"],[],"Con più di 50 cellule pensa ad altro: HIV, Borrelia, linfoma, carcinosi."],
+ ["Carcinosi meningea",["chi","cit","ris"],[],"Se possibile pungi vicino alla sede dei sintomi o della malattia in RM."],
+ ["Linfoma del sistema nervoso",["chi","cit","flu","ris"],[],"Lo steroide può rendere negativo l'esame. Il CRO di Aviano indica 15-20 mL in tutto."],
+ ["Emorragia subaracnoidea, TC negativa",["chi","xan"],[],"Conta i globuli rossi nella prima e nell'ultima provetta."],
+ ["Demenza, sospetto Alzheimer",["chi","alz","ris"],[],""],
+ ["Demenza rapida, sospetto prionico",["chi","pri","alz","vir","aut","ban","ris"],[0,1],"Cerca sempre le cause curabili: autoimmuni e infettive."],
+ ["Neurosifilide o neuroborreliosi",["chi","sif","bor","ban","ris"],[],""],
+ ["Narcolessia tipo 1",["chi","ore"],[],""]
+];
+const sel=new Set(),es=new Set(),vs=new Set();
+const n=x=>String(Math.round(x*10)/10).replace(".",",");
+const vol=(k,i)=>k==="vir"?(vs.size?(i?.5:.2)*vs.size:0):E[k][1+i];
+const nome=k=>k==="vir"?"PCR: "+[...vs].sort().map(i=>V[i]).join(", "):E[k][0];
+$("s").innerHTML=S.map((s,i)=>'<label class="chip"><input type="checkbox" data-s="'+i+'"><span>'+s[0]+'</span></label>').join("");
+$("e").innerHTML=Object.keys(E).map(k=>'<div class="es"><label><input type="checkbox" data-e="'+k+'"><span>'+(k==="vir"?"PCR singoli virus":E[k][0])+'</span><em id="v-'+k+'"></em></label>'+(k==="vir"?'<div class="chips sm" id="vv" hidden>'+V.map((v,i)=>'<label class="chip"><input type="checkbox" data-v="'+i+'"><span>'+v+'</span></label>').join("")+'</div>':"")+'</div>').join("");
+$("tb").innerHTML='<div class="tw"><table class="big"><tr><th>Esame</th><th>Min.</th><th>Consigliato</th><th>Chi chiede quanto</th></tr>'+Object.keys(E).map(k=>'<tr><td><b>'+E[k][0]+'</b></td><td>'+(k==="vir"?"0,2 a virus":n(E[k][1]))+'</td><td>'+(k==="vir"?"0,5 a virus":n(E[k][2]))+'</td><td>'+E[k][7]+'</td></tr>').join("")+'</table></div><p class="hint">Volumi in mL. "Minimo" e "consigliato" sono i valori usati dal calcolo: li ho scelti dentro gli intervalli delle fonti, tenendo conto che un esame va a volte ripetuto.</p>';
+
+function daSosp(){es.clear();vs.clear();sel.forEach(i=>{S[i][1].forEach(k=>es.add(k));S[i][2].forEach(v=>vs.add(v))});sync()}
+function sync(){
+ if(es.has("vir")&&!vs.size)B3.forEach(v=>vs.add(v));
+ document.querySelectorAll("[data-s]").forEach(e=>e.checked=sel.has(+e.dataset.s));
+ document.querySelectorAll("[data-e]").forEach(e=>e.checked=es.has(e.dataset.e));
+ document.querySelectorAll("[data-v]").forEach(e=>e.checked=vs.has(+e.dataset.v));
+ $("vv").hidden=!es.has("vir");
+ Object.keys(E).forEach(k=>{const a=vol(k,0),b=vol(k,1);$("v-"+k).textContent=k==="vir"&&!es.has("vir")?"0,2-0,5 a virus":a===b?n(a):n(a)+"-"+n(b)});
+ agg();
+}
+const L=()=>Object.keys(E).filter(k=>es.has(k));
+function agg(){
+ const l=L(),mi=l.reduce((a,k)=>a+vol(k,0),0),co=l.reduce((a,k)=>a+vol(k,1),0);
+ if(!l.length){$("out").innerHTML='<div class="r info"><b>Scegli un sospetto o un esame</b></div>';$("txt").value="";poco();return}
+ const R=(c,t,b)=>'<div class="r '+c+'"><b>'+t+'</b>'+(b?'<small>'+b+'</small>':"")+'</div>';
+ let h='<div class="tot"><div><span>Consigliato</span><b>'+n(co)+' mL</b></div><div><span>Minimo</span><b>'+n(mi)+' mL</b></div></div>';
+ if(co>30)h+=R(mi>30?"bad":"warn","Il totale consigliato supera 30 mL","Non superare 30 mL in una seduta. Togli gli esami meno probabili o programma una seconda puntura.");
+ else if(co<10)h+=R("info","Se il liquor scende bene, arriva a 10 mL","Il resto si congela come riserva.");
+ const pr=[..."ABCGEDF"].filter(p=>l.some(k=>E[k][3]===p));
+ h+='<h3>Provette, in ordine</h3><ol class="pv">'+pr.map(p=>{const q=l.filter(k=>E[k][3]===p);return '<li><b>'+P[p]+': '+n(q.reduce((a,k)=>a+vol(k,1),0))+' mL</b><small>'+q.map(k=>nome(k)+" ("+n(vol(k,1))+")").join("; ")+'</small></li>'}).join("")+'</ol>';
+ if(es.has("tbc"))h+=R("info","Micobatteri in una provetta dedicata","Tienila separata dalla coltura batterica: va centrifugata tutta.");
+ const sg=["Glicemia, nello stesso momento"];if(es.has("bat"))sg.push("Emocolture");l.forEach(k=>{if(E[k][5]&&!sg.includes(E[k][5]))sg.push(E[k][5])});
+ if([...sel].includes(8))sg.push("Anti-AQP4 e anti-MOG su siero");
+ h+='<h3>Sangue da prelevare insieme</h3><ul>'+sg.map(x=>'<li>'+x+'</li>').join("")+'</ul>';
+ const no=[...l.filter(k=>E[k][6]).map(k=>'<b>'+(k==="vir"?"PCR virus":E[k][0])+':</b> '+E[k][6]+'.'),...[...sel].sort((a,b)=>a-b).filter(i=>S[i][3]).map(i=>'<b>'+S[i][0]+':</b> '+S[i][3])];
+ if(no.length)h+='<h3>Da ricordare</h3><ul>'+no.map(x=>'<li>'+x+'</li>').join("")+'</ul>';
+ $("out").innerHTML=h;
+ $("txt").value=(sel.size?"Sospetto: "+[...sel].sort((a,b)=>a-b).map(i=>S[i][0]).join("; ")+"\n":"")+"Liquor: "+n(co)+" mL consigliati, minimo "+n(mi)+" mL"+(co>30?" (non superare 30 mL in una seduta)":"")+"\n"+pr.map((p,i)=>{const q=l.filter(k=>E[k][3]===p);return (i+1)+". "+P[p]+", "+n(q.reduce((a,k)=>a+vol(k,1),0))+" mL: "+q.map(nome).join("; ")}).join("\n")+"\nSangue: "+sg.join("; ");
+ poco();
+}
+function poco(){
+ const m=parseFloat($("ml").value.replace(",",".")),l=L();
+ if(!l.length){$("pr").innerHTML='<p class="hint">Prima scegli gli esami.</p>';return}
+ if(!(m>=0)){$("pr").innerHTML='<p class="hint">Scrivi quanto liquor hai: gli esami si assegnano per priorità, ai volumi minimi.</p>';return}
+ /* l'esame che definisce il sospetto sale di priorità */
+ const top=new Set();const chiave={3:["aut"],2:["aut","vir"],4:["tbc"],10:["cit"],11:["flu","cit"],12:["xan"],13:["alz"],14:["pri"],15:["sif","bor"],16:["ore"],7:["ban"],1:["vir"],6:["arb"]};
+ sel.forEach(i=>(chiave[i]||[]).forEach(k=>top.add(k)));
+ const o=[...l].sort((a,b)=>(b==="bat")-(a==="bat")||(top.has(a)?Math.min(E[a][4],1.5):E[a][4])-(top.has(b)?Math.min(E[b][4],1.5):E[b][4]));
+ let r=m;const si=[],nn=[];o.forEach(k=>{const v=vol(k,0);if(v<=r+1e-9){r-=v;si.push(k)}else nn.push(k)});
+ $("pr").innerHTML='<div class="r '+(nn.length?"warn":"ok")+'"><b>'+(nn.length?"Bastano per "+si.length+" esami su "+l.length:"Bastano per tutti, ai volumi minimi")+'</b>'+(nn.length?"":'<small>Avanzano '+n(r)+' mL: aumenta gli esami che rendono di più con il volume, cioè micobatteri e citologia, se richiesti.</small>')+'</div>'+(si.length?'<h3>Fai, in quest\'ordine</h3><ol>'+si.map(k=>'<li>'+nome(k)+' ('+n(vol(k,0))+' mL)</li>').join("")+'</ol>':"")+(nn.length?'<h3>Restano fuori</h3><ul>'+nn.map(k=>'<li>'+nome(k)+' (servono '+n(vol(k,0))+' mL)</li>').join("")+'</ul><p class="hint">Chiama il laboratorio: spesso accetta volumi minori, con sensibilità ridotta, e può recuperare il liquor avanzato dalla chimica. Altrimenti ripeti la puntura.</p>':"");
+}
+document.addEventListener("change",ev=>{const d=ev.target.dataset;if(!d)return;const t=(s,k)=>ev.target.checked?s.add(k):s.delete(k);
+ if(d.s){t(sel,+d.s);daSosp()}else if(d.e){t(es,d.e);if(d.e==="vir"&&!ev.target.checked)vs.clear();sync()}else if(d.v){t(vs,+d.v);if(!vs.size)es.delete("vir");sync()}});
+$("ml").addEventListener("input",poco);
+$("zero").onclick=()=>{sel.clear();$("ml").value="";daSosp()};
+$("copia").onclick=async()=>{const t=$("txt"),b=$("copia");let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.select();try{ok=document.execCommand("copy")}catch(x){}}b.textContent=ok?"Copiato":"Seleziona il testo e copialo";setTimeout(()=>b.textContent="Copia",2500)};
+sync();
+})();
+</script>
+</body>
+</html>
